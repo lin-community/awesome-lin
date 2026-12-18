@@ -29,14 +29,14 @@
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`，以及 `ansi`、`dotenv`、`semver`、`uuid` | `toml`、`yaml`、`regex`、终端表格、进度条、交互式提示 |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、DWARF 调试与 VS Code 插件 | `tree-sitter-lin`、Neovim / Zed / JetBrains 插件、`lin-pkg-template` |
-| [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux | **TLS/HTTPS**、HTTP 路由与中间件、WebSocket 包、gRPC、GraphQL |
+| [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、`router`、`url`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux | **TLS/HTTPS**、WebSocket 包、gRPC、GraphQL |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟡 早期 | WASM32 与 ES Module JS（`.mjs`）产物直出（见 `Lin Arena`、`Lin Synth`、`Pixel Studio`） | DOM / Web API 绑定、TypeScript `.d.ts` 生成器、UI 框架 |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、SDL3/Raylib/GLFW、WebGPU/Vulkan、数学库、图像/音频编解码 |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟡 早期 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出（见 `LinScope`） | MCU / 开发板 HAL 驱动、RTOS 绑定、MQTT / BLE / 传感器库 |
 | [**移动应用开发**](#移动应用开发) | 🟠 实验阶段 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`） | Kotlin / Swift / ArkTS 桥接生成器、移动端起始模板 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟠 实验阶段 | 原生可执行文件与 C FFI 宿主互操作（见 `星际打字员`） | 跨平台 GUI 库、窗口/输入抽象、字体与 2D 渲染 |
 | [**云原生与分布式系统**](#云原生与分布式系统) | 🟠 实验阶段 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log` | 消息队列（NATS/Kafka/RabbitMQ）、OpenTelemetry / Prometheus、服务发现 |
-| [**安全与密码学**](#安全与密码学) | 🟠 实验阶段 | `std.hash`（CRC32、FNV-1a、SHA-256） | HMAC/HKDF/SHA-512、AES-GCM/ChaCha20/Ed25519、TLS/X.509、JWT/OAuth2、Argon2 |
+| [**安全与密码学**](#安全与密码学) | 🟠 实验阶段 | `std.hash`（CRC32、FNV-1a、SHA-256）、`hmac`（HMAC、HKDF、SHA-384/512） | AES-GCM/ChaCha20/Ed25519、TLS/X.509、JWT/OAuth2、Argon2 |
 | [**数据库与存储**](#数据库与存储) | ⚪ 空白 | 原始 TCP 套接字（`std.net`）与 C FFI（`std.ffi`） | SQLite、PostgreSQL、MySQL、Redis、嵌入式 KV、S3 客户端、ORM / 查询构建器 |
 | [**数据、AI 与科学计算**](#数据ai-与科学计算) | ⚪ 空白 | `core.math`（无 GC 标量数学）、`std.json`、`std.rand` | 矩阵/张量与线性代数、DataFrame/Parquet、ONNX/GGUF/LLM 绑定、绘图可视化 |
 
@@ -126,13 +126,13 @@
 
 - **`std.net`** `(std)` — TCP/UDP 套接字与纯 Lin DNS，基于异步 IOCP/epoll/kqueue。
 - **`std.http`** `(std)` — 轻量 HTTP 客户端与服务端。
+- [lin-community/router](https://github.com/lin-community/router) `(pkg)` — 面向 `std.http` 的零依赖 HTTP 路由器与中间件库，支持路径参数、通配符与路由分组。`lin add lin-community/router`
+- [lin-community/url](https://github.com/lin-community/url) `(pkg)` — 纯 Lin 实现的 RFC 3986 URL、Query 参数、百分号编解码与表单解析库。`lin add lin-community/url`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| HTTP 路由与中间件 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTTP+router) |
-| URL / Query / Form 解析 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+URL+parser) |
 | WebSocket 客户端与服务端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebSocket+package) |
 | TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
 | gRPC / HTTP/2 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
@@ -265,12 +265,12 @@
 ### 已有
 
 - **`std.hash`** `(std)` — 内置 CRC32、FNV-1a 与 SHA-256。
+- [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — 纯 Lin 实现的 SHA-512、SHA-384、HMAC（SHA-256/384/512）消息认证码与 HKDF 密钥派生库。`lin add lin-community/hmac`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| HMAC / HKDF / SHA-512 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HMAC+and+SHA-512) |
 | JWT 签发与校验 / OAuth2 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
 | 密码哈希（Argon2 / bcrypt） | `pkg` 或 `ffi` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
@@ -304,13 +304,13 @@
 - **`std.encoding`** `(std)` — 内置 Hex 与 Base64 编解码。
 - [lin-community/uuid](https://github.com/lin-community/uuid) `(pkg)` — 纯 Lin 实现的 RFC 9562 UUID v4（随机）与 v7（时间有序）生成和解析。`lin add lin-community/uuid`
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — 纯 Lin 实现的 SemVer 2.0.0 解析、比较与版本约束匹配。`lin add lin-community/semver`
+- [lin-community/ulid](https://github.com/lin-community/ulid) `(pkg)` — 纯 Lin 实现的按字典序时间排序 ULID（支持单调递增生成）与 NanoID 短标识符库。`lin add lin-community/ulid`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | Glob 通配符匹配 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
-| ULID / NanoID 生成器 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ULID+and+NanoID) |
 | Markdown 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
 | 正则表达式引擎（线性时间） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
 

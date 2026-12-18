@@ -29,14 +29,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, plus `ansi`, `dotenv`, `semver`, `uuid` | `toml`, `yaml`, `regex`, tables, progress bars, interactive prompts |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, DWARF debugging, VS Code extension | `tree-sitter-lin`, Neovim / Zed / JetBrains plugins, `lin-pkg-template` |
-| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux | **TLS/HTTPS**, HTTP router & middleware, WebSocket package, gRPC, GraphQL |
+| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, `router`, `url`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux | **TLS/HTTPS**, WebSocket package, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs (see `Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, TypeScript `.d.ts` generator, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, SDL3/Raylib/GLFW, WebGPU/Vulkan, math, image/audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, MQTT / BLE / sensor libraries |
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
 | [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟠 Experimental | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log` | Message queues (NATS/Kafka/RabbitMQ), OpenTelemetry / Prometheus, service discovery |
-| [**Security & Cryptography**](#security--cryptography) | 🟠 Experimental | `std.hash` (CRC32, FNV-1a, SHA-256) | HMAC/HKDF/SHA-512, AES-GCM/ChaCha20/Ed25519, TLS/X.509, JWT/OAuth2, Argon2 |
+| [**Security & Cryptography**](#security--cryptography) | 🟠 Experimental | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (HMAC, HKDF, SHA-384/512) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, JWT/OAuth2, Argon2 |
 | [**Databases & Storage**](#databases--storage) | ⚪ Not Started | Raw TCP sockets (`std.net`) and C FFI (`std.ffi`) | SQLite, PostgreSQL, MySQL, Redis, embedded KV, S3 client, ORM / query builder |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | ⚪ Not Started | `core.math` (no-GC scalar math), `std.json`, `std.rand` | Matrix/tensor & linear algebra, DataFrame/Parquet, ONNX/GGUF/LLM bindings, plotting |
 
@@ -126,13 +126,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`std.net`** `(std)` — TCP/UDP sockets and pure-Lin DNS backed by async IOCP/epoll/kqueue netpoller.
 - **`std.http`** `(std)` — Lightweight HTTP client and server.
+- [lin-community/router](https://github.com/lin-community/router) `(pkg)` — Lightweight, zero-dependency HTTP router and middleware chain for `std.http`. `lin add lin-community/router`
+- [lin-community/url](https://github.com/lin-community/url) `(pkg)` — Pure-Lin RFC 3986 URL, query string, percent-encoding, and `application/x-www-form-urlencoded` parser and builder. `lin add lin-community/url`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| HTTP router & middleware | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTTP+router) |
-| URL / query / form parser | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+URL+parser) |
 | WebSocket client & server | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebSocket+package) |
 | TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
 | gRPC / HTTP/2 | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
@@ -265,12 +265,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - **`std.hash`** `(std)` — Built-in CRC32, FNV-1a, and SHA-256.
+- [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — Pure-Lin SHA-512, SHA-384, HMAC (SHA-256/384/512), constant-time verification, and HKDF key derivation. `lin add lin-community/hmac`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| HMAC / HKDF / SHA-512 | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HMAC+and+SHA-512) |
 | JWT sign & verify / OAuth2 | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
 | Password hashing (Argon2 / bcrypt) | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
@@ -304,13 +304,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.encoding`** `(std)` — Built-in Hex and Base64 codecs.
 - [lin-community/uuid](https://github.com/lin-community/uuid) `(pkg)` — Pure-Lin RFC 9562 UUID v4 (random) and UUID v7 (time-ordered) generator and parser. `lin add lin-community/uuid`
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — Pure-Lin SemVer 2.0.0 parser, comparator, and version constraint matcher. `lin add lin-community/semver`
+- [lin-community/ulid](https://github.com/lin-community/ulid) `(pkg)` — Pure-Lin lexicographically sortable ULID (with monotonic generator) and URL-safe NanoID generator. `lin add lin-community/ulid`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | Glob pattern matcher | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
-| ULID / NanoID generator | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ULID+and+NanoID) |
 | Markdown parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
 | Regular expressions (linear-time) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
 

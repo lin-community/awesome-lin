@@ -27,7 +27,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
-| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, plus `ansi`, `dotenv`, `semver`, `uuid` | `toml`, `yaml`, `regex`, tables, progress bars, interactive prompts |
+| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, plus `ansi`, `table`, `progress`, `dotenv`, `toml`, `csv`, `glob`, `tar`, `semver`, `uuid`, `ulid` | `yaml`, `regex`, interactive prompts / TUI |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, DWARF debugging, VS Code extension | `tree-sitter-lin`, Neovim / Zed / JetBrains plugins, `lin-pkg-template` |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, `router`, `url`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux | **TLS/HTTPS**, WebSocket package, gRPC, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs (see `Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, TypeScript `.d.ts` generator, UI framework |
@@ -35,8 +35,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, MQTT / BLE / sensor libraries |
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
-| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟠 Experimental | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log` | Message queues (NATS/Kafka/RabbitMQ), OpenTelemetry / Prometheus, service discovery |
-| [**Security & Cryptography**](#security--cryptography) | 🟠 Experimental | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (HMAC, HKDF, SHA-384/512) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, JWT/OAuth2, Argon2 |
+| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟠 Experimental | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` | Message queues (NATS/Kafka/RabbitMQ), OpenTelemetry, service discovery |
+| [**Security & Cryptography**](#security--cryptography) | 🟠 Experimental | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (HMAC, HKDF, SHA-384/512), `jwt` (HS256/384/512) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2/OIDC, Argon2 |
 | [**Databases & Storage**](#databases--storage) | ⚪ Not Started | Raw TCP sockets (`std.net`) and C FFI (`std.ffi`) | SQLite, PostgreSQL, MySQL, Redis, embedded KV, S3 client, ORM / query builder |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | ⚪ Not Started | `core.math` (no-GC scalar math), `std.json`, `std.rand` | Matrix/tensor & linear algebra, DataFrame/Parquet, ONNX/GGUF/LLM bindings, plotting |
 
@@ -90,13 +90,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.cli`** `(std)` — Built-in command-line argument parsing.
 - **`std.log`** `(std)` — Built-in structured logging.
 - [lin-community/ansi](https://github.com/lin-community/ansi) `(pkg)` — Zero-dependency ANSI terminal colors, 24-bit TrueColor, and escape-sequence stripping. `lin add lin-community/ansi`
+- [lin-community/table](https://github.com/lin-community/table) `(pkg)` — Zero-dependency terminal table formatter with ANSI-aware CJK visual width alignment and multiple border styles. `lin add lin-community/table`
+- [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — Zero-dependency terminal progress bars, smooth Unicode bars, throughput/ETA estimators, and CLI spinners. `lin add lin-community/progress`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Terminal tables & alignment | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Terminal+table+formatter) |
-| Progress bars & spinners | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Progress+bar+and+spinner) |
 | Interactive prompts / TUI | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Interactive+CLI+prompts) |
 
 ---
@@ -155,11 +155,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Cloud Native & Distributed Systems
 
+### Available
+
+- [lin-community/prometheus](https://github.com/lin-community/prometheus) `(pkg)` — Zero-dependency Prometheus text exposition format metrics (Counter, Gauge, Histogram, Summary) and `std.http` exporter. `lin add lin-community/prometheus`
+
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Prometheus metrics exporter | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Prometheus+metrics) |
 | NATS client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+NATS+client) |
 | OpenTelemetry tracing & metrics | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
 | Kafka / RabbitMQ client | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
@@ -266,12 +269,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`std.hash`** `(std)` — Built-in CRC32, FNV-1a, and SHA-256.
 - [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — Pure-Lin SHA-512, SHA-384, HMAC (SHA-256/384/512), constant-time verification, and HKDF key derivation. `lin add lin-community/hmac`
+- [lin-community/jwt](https://github.com/lin-community/jwt) `(pkg)` — Pure-Lin RFC 7519 JSON Web Token (JWT) signing, constant-time verification (HS256/HS384/HS512), claims validation, and OAuth2 Bearer helpers. `lin add lin-community/jwt`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| JWT sign & verify / OAuth2 | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+library) |
 | Password hashing (Argon2 / bcrypt) | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Argon2+%2F+bcrypt) |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
 
@@ -283,13 +286,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`std.json`** `(std)` — Built-in JSON support paired with reflection-free `@Serialize` codegen.
 - [lin-community/dotenv](https://github.com/lin-community/dotenv) `(pkg)` — Lightweight, zero-dependency `.env` parser and loader. `lin add lin-community/dotenv`
+- [lin-community/toml](https://github.com/lin-community/toml) `(pkg)` — Pure-Lin TOML v1.0 parser, document AST, path query helpers, and deterministic serializer. `lin add lin-community/toml`
+- [lin-community/csv](https://github.com/lin-community/csv) `(pkg)` — Pure-Lin RFC 4180 CSV and TSV parser, serializer, and header-mapped record codec. `lin add lin-community/csv`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| TOML parser & serializer | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TOML+parser) |
-| CSV reader & writer (RFC 4180) | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CSV+reader+and+writer) |
 | YAML 1.2 parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+YAML+parser) |
 | MessagePack / CBOR codec | `pkg` + `gen` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MessagePack+codec) |
 | Protobuf schema & codegen | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
@@ -305,12 +308,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/uuid](https://github.com/lin-community/uuid) `(pkg)` — Pure-Lin RFC 9562 UUID v4 (random) and UUID v7 (time-ordered) generator and parser. `lin add lin-community/uuid`
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — Pure-Lin SemVer 2.0.0 parser, comparator, and version constraint matcher. `lin add lin-community/semver`
 - [lin-community/ulid](https://github.com/lin-community/ulid) `(pkg)` — Pure-Lin lexicographically sortable ULID (with monotonic generator) and URL-safe NanoID generator. `lin add lin-community/ulid`
+- [lin-community/glob](https://github.com/lin-community/glob) `(pkg)` — Pure-Lin glob pattern matcher supporting `*`, `**`, `?`, character classes, brace alternation, and filesystem matching. `lin add lin-community/glob`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Glob pattern matcher | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Glob+pattern+matcher) |
 | Markdown parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Markdown+parser) |
 | Regular expressions (linear-time) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Regex+engine) |
 
@@ -318,11 +321,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Compression & Archives
 
+### Available
+
+- [lin-community/tar](https://github.com/lin-community/tar) `(pkg)` — Pure-Lin POSIX `ustar` and GNU/PAX-compatible `tar` archive reader, writer, and safe filesystem extractor. `lin add lin-community/tar`
+
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| `tar` archive reader & writer | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+tar+archive+package) |
 | `gzip` / `deflate` / `zlib` | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gzip+%2F+deflate) |
 | `zip` archive reader & writer | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+zip+archive+package) |
 

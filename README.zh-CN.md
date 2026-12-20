@@ -29,7 +29,7 @@
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`regex`、`semver`、`uuid`、`ulid` | 交互式提示 / TUI |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`packages`、`derive`、`bindgen`、`tree-sitter-lin`、`lin-pkg-template`、DWARF 调试与 VS Code 插件 | Neovim / Zed / JetBrains 插件 |
-| [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`jwt` | **TLS/HTTPS**、gRPC、GraphQL |
+| [**Web 与后端服务**](#web-与后端服务) | 🟡 早期 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`jwt`、`lin-tls`（OpenSSL 3）、`lin-grpc`（HTTP/2 与 gRPC） | `std.http` 原生 HTTPS / 纯 Lin TLS、GraphQL |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟡 早期 | WASM32 与 ES Module JS（`.mjs`）产物直出、`dts`（TS `.d.ts` 生成器）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | DOM / Web API 绑定、UI 框架 |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟡 早期 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`、`raylib`、`sdl3`（见 `Parcel Shift`、`苔光防线`） | 可复用 Godot 4 GDExtension SDK、WebGPU/Vulkan、JPEG/音频编解码 |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟡 早期 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mqtt`（见 `LinScope`） | MCU / 开发板 HAL 驱动、RTOS 绑定、CoAP / BLE / 传感器库 |
@@ -130,13 +130,14 @@
 - [lin-community/router](https://github.com/lin-community/router) `(pkg)` — 面向 `std.http` 的零依赖 HTTP 路由器与中间件库，支持路径参数、通配符与路由分组。`lin add lin-community/router`
 - [lin-community/url](https://github.com/lin-community/url) `(pkg)` — 纯 Lin 实现的 RFC 3986 URL、Query 参数、百分号编解码与表单解析库。`lin add lin-community/url`
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — 纯 Lin 实现的 RFC 6455 WebSocket 帧编解码、握手校验、分片重组与客户端/服务端库。`lin add lin-community/ws`
+- [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — 基于 OpenSSL 3 与 `std.net` 的 TLS 1.2/1.3 客户端与服务端流，支持证书/主机名校验与 ALPN。`lin add izouxv/lin-tls --as tls`
+- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(pkg)` — 基于 TLS 的 HTTP/2 与 gRPC（一元及流式）客户端/服务端库，附带 `protoc-gen-lin` 代码生成器。`lin add izouxv/lin-grpc --as grpc`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | 🟡 开发中 | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
-| gRPC / HTTP/2 | `pkg` + `gen` | 困难 | 🟡 开发中 | [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
+| 纯 Lin TLS 1.3 / `std.http` 原生 HTTPS 集成 | `pkg` 或 `std` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
 
 ---
 

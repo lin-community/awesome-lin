@@ -29,7 +29,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Interactive prompts / TUI |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
-| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt` | **TLS/HTTPS**, gRPC, GraphQL |
+| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `lin-tls` (OpenSSL 3), `lin-grpc` (HTTP/2 & gRPC) | Native `std.http` HTTPS / pure-Lin TLS, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, WebGPU/Vulkan, JPEG/audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, CoAP / BLE / sensor libraries |
@@ -130,13 +130,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/router](https://github.com/lin-community/router) `(pkg)` — Lightweight, zero-dependency HTTP router and middleware chain for `std.http`. `lin add lin-community/router`
 - [lin-community/url](https://github.com/lin-community/url) `(pkg)` — Pure-Lin RFC 3986 URL, query string, percent-encoding, and form-urlencoded parser and builder. `lin add lin-community/url`
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — Pure-Lin RFC 6455 WebSocket frame codec, handshake verifier, fragmentation assembler, and `std.net` client/server. `lin add lin-community/ws`
+- [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — TLS 1.2 and 1.3 client/server streams over `std.net` using OpenSSL 3 with certificate verification and ALPN. `lin add izouxv/lin-tls --as tls`
+- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(pkg)` — HTTP/2 and gRPC (unary & streaming) client/server library over TLS with `protoc-gen-lin` code generator. `lin add izouxv/lin-grpc --as grpc`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| TLS 1.3 / HTTPS | `pkg` or `ffi` | Hard | 🟡 WIP | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
-| gRPC / HTTP/2 | `pkg` + `gen` | Hard | 🟡 WIP | [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) · [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
+| Pure-Lin TLS 1.3 / native `std.http` HTTPS | `pkg` or `std` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
 
 ---
 

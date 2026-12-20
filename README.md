@@ -31,7 +31,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `lin-tls` (OpenSSL 3), `lin-grpc` (HTTP/2 & gRPC) | Native `std.http` HTTPS / pure-Lin TLS, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
-| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, WebGPU/Vulkan, JPEG/audio codecs |
+| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3`, `wgpu`, `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, Vulkan/OpenGL, pure-Lin JPEG/WebP & audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, CoAP / BLE / sensor libraries |
 | [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512), `argon2` (Argon2id/i/d) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2 |
 | [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟡 Early | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter, `nats` client | Kafka/RabbitMQ, OpenTelemetry, service discovery |
@@ -231,15 +231,20 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/png](https://github.com/lin-community/png) `(pkg)` — Pure-Lin PNG image encoder and decoder supporting 8-bit color types and all 5 filters. `lin add lin-community/png`
 - [lin-community/raylib](https://github.com/lin-community/raylib) `(ffi)` — Raylib 5 dynamic FFI bindings and idiomatic 2D/3D graphics, input, and audio wrapper for Lin. `lin add lin-community/raylib`
 - [lin-community/sdl3](https://github.com/lin-community/sdl3) `(ffi)` — SDL3 core C API dynamic FFI bindings and idiomatic Lin wrappers for windowing, events, 2D rendering, audio, and timers. `lin add lin-community/sdl3`
+- [lin-community/wgpu](https://github.com/lin-community/wgpu) `(ffi)` — WebGPU (`wgpu-native`) C API dynamic FFI bindings and idiomatic Lin wrappers for GPU compute and rendering. `lin add lin-community/wgpu`
+- [lin-community/webp](https://github.com/lin-community/webp) `(ffi)` — WebP (`libwebp`) dynamic FFI bindings and idiomatic image encoding/decoding wrapper. `lin add lin-community/webp`
+- [lin-community/jpeg](https://github.com/lin-community/jpeg) `(ffi)` — JPEG (`libjpeg-turbo` / TurboJPEG) dynamic FFI bindings and idiomatic image encoding/decoding wrapper. `lin add lin-community/jpeg`
+- [lin-community/openal](https://github.com/lin-community/openal) `(ffi)` — OpenAL 1.1 (`OpenAL Soft`) dynamic FFI bindings and idiomatic 3D spatial audio wrappers. `lin add lin-community/openal`
+- [lin-community/miniaudio](https://github.com/lin-community/miniaudio) `(ffi)` — `miniaudio` dynamic FFI bindings and idiomatic Lin wrappers for high-level audio engine/sound playback, spatialization, and low-level audio devices. `lin add lin-community/miniaudio`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift showcase demonstrating Godot 4 GDExtension bindings, codegen, and hot updates.
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| JPEG / WebP image codec | `pkg` or `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+codec) |
-| Audio playback / DSP bindings (miniaudio, etc.) | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Audio+bindings) |
-| WebGPU / Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebGPU+%2F+Vulkan+bindings) |
+| Pure-Lin JPEG / WebP image codec | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+JPEG+%2F+WebP+codec) |
+| Pure-Lin audio codecs (WAV / FLAC / OGG / MP3) & DSP | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+audio+codecs) |
+| Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vulkan+%2F+OpenGL+bindings) |
 | Reusable Godot 4 GDExtension SDK | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
 
 ---

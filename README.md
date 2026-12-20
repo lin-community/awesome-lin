@@ -23,9 +23,9 @@ English | [简体中文](README.zh-CN.md)
 
 ## Ecosystem Goals & Acceptance Criteria
 
-Lin is positioned as **one concise language for full-stack native development**: GC + value semantics by default, fast compilation, a single pure-Native backend, zero external toolchains, 22 cross-compilation targets, with `unsafe` / `@NoGC` / `bare` / FFI as opt-in escape hatches. The domains and Wanted priorities in this list follow that positioning rather than chasing breadth for its own sake.
+Lin is positioned as **one concise language for full-stack native development**: GC + value semantics by default, fast compilation, a single pure-Native backend, zero external toolchains, multi-target cross-compilation, with `unsafe` / `@NoGC` / `bare` / FFI as opt-in escape hatches. The domains and Wanted priorities in this list follow that positioning rather than chasing breadth for its own sake.
 
-- **End-to-end mainline**: a real full-stack path must work and be deployable in pure Lin — HTTP gateway/API (`std.http`, `router`, `web-api`, `webui`), realtime connections (`ws`), databases (`postgres`, `mysql`, `mongo`, `redis`, `s3`), serialization (`std.json`, `protobuf`, `yaml`, `toml`, `csv`, `msgpack`), security & compression (`crypto`, `tls`, `hmac`, `jwt`, `gzip`, `tar`), and observability (`prometheus`, `otel`). Acceptance is a runnable end-to-end example, not just "the package compiles".
+- **End-to-end mainline**: a real full-stack path must work and be deployable in pure Lin — server-side HTTP gateway/API (`std.http`, `router`), frontend (`web`, `web-api`, `webui`), realtime connections (`ws`), databases (`postgres`, `mysql`, `mongo`, `redis`, `s3`), serialization (`std.json`, `protobuf`, `yaml`, `toml`, `csv`, `msgpack`), security & compression (`crypto`, `tls`, `hmac`, `jwt`, `gzip`, `tar`), and observability (`prometheus`, `otel`). Acceptance is a runnable end-to-end example, not just "the package compiles".
 - **Coverage aligned with strengths**: prioritize Wanted items directly tied to Lin's strengths (web/backend, databases, protocols, serialization, compression, observability, embedded, cross-platform bridges); avoid chasing every domain and avoid duplicating what `std` already provides.
 - **Consistent quality gate**: a usable package passes `lin fmt --check`, `lin check --deny-warnings`, and `lin test --no-cache`, respects the pure-Lin boundary (FFI packages keep the corresponding pure-Lin target listed), and ships a clear README, examples, and tests; versions and releases live in [`packages`](https://linlang-dev.github.io/packages/).
 - **Finish before expanding**: stabilize and publish packages that already cover a capability before adding new ones; prefer shared foundation packages over duplicate implementations.
@@ -437,6 +437,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [LinScope](https://github.com/mogud/scope) — Dual-channel oscilloscope firmware with fixed-point FFT and live waveform rendering on bare-metal RISC-V.
 - [RV32 Emulator](https://github.com/mogud/rv32) — RISC-V (`RV32IM`) emulator written in Lin with an ELF loader, UART, timer, and framebuffer.
 - [Star Typist](https://github.com/mogud/type) — Native Windows typing trainer with staged exercises, custom word lists, and live charts.
+
+### Official Examples
+
+- [HTTP Server](https://github.com/linlang-dev/lin/tree/main/examples/http_server) — Minimal HTTP/1.1 server built on `std.http`.
+- [Static File Server](https://github.com/linlang-dev/lin/tree/main/examples/static_server) — Zero-dependency pure-Lin static file HTTP server CLI (`std.cli` / `std.http` / `std.fs`) with MIME and path-safety tests.
+- [Shared Plugin](https://github.com/linlang-dev/lin/tree/main/examples/shared_plugin) — `bare` + `shared` zero-runtime C ABI dynamic library example (`@Export`).
+- [Bare-Metal RV32](https://github.com/linlang-dev/lin/tree/main/examples/bare_riscv32) — `bare` + `unsafe` RISC-V bare-metal UART output example.
+- [Mobile Library](https://github.com/linlang-dev/lin/tree/main/examples/mobile_lib) — `shared` mobile library example targeting Android, OHOS, iOS, and the iOS simulator.
 
 ---
 

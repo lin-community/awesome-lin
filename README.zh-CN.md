@@ -23,9 +23,9 @@
 
 ## 生态目标与验收标准
 
-Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认 GC + 值语义、快编译、单一纯 Native 后端、零外部工具链、22 目标交叉编译，并以 `unsafe` / `@NoGC` / `bare` / FFI 作为按需逃生舱。本清单的领域划分与缺失项优先级围绕这一目标组织，不追求语言能力面面俱到。
+Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认 GC + 值语义、快编译、单一纯 Native 后端、零外部工具链、多目标交叉编译，并以 `unsafe` / `@NoGC` / `bare` / FFI 作为按需逃生舱。本清单的领域划分与缺失项优先级围绕这一目标组织，不追求语言能力面面俱到。
 
-- **主线可跑通**：能用纯 Lin 完成并部署一条真实全栈链路——HTTP 网关/API（`std.http`、`router`、`web-api`、`webui`）、实时连接（`ws`）、数据库（`postgres`、`mysql`、`mongo`、`redis`、`s3`）、序列化（`std.json`、`protobuf`、`yaml`、`toml`、`csv`、`msgpack`）、安全与压缩（`crypto`、`tls`、`hmac`、`jwt`、`gzip`、`tar`）、可观测性（`prometheus`、`otel`）。验收以可运行的端到端示例为准，而不是「包能编译」。
+- **主线可跑通**：能用纯 Lin 完成并部署一条真实全栈链路——服务端 HTTP 网关/API（`std.http`、`router`）、前端（`web`、`web-api`、`webui`）、实时连接（`ws`）、数据库（`postgres`、`mysql`、`mongo`、`redis`、`s3`）、序列化（`std.json`、`protobuf`、`yaml`、`toml`、`csv`、`msgpack`）、安全与压缩（`crypto`、`tls`、`hmac`、`jwt`、`gzip`、`tar`）、可观测性（`prometheus`、`otel`）。验收以可运行的端到端示例为准，而不是「包能编译」。
 - **覆盖对齐定位**：优先补全与 Lin 强项直接相关的缺失项（Web/后端、数据库、协议、序列化、压缩、可观测性、嵌入式、跨端桥接），不追求大而全，不重复 `std` 已提供的能力。
 - **质量门槛统一**：对外可用的包须通过 `lin fmt --check`、`lin check --deny-warnings`、`lin test --no-cache`，保持纯 Lin 边界（FFI 包同时保留对应纯 Lin 目标），并提供清晰的 README、示例与测试；版本与发布以 [`packages`](https://linlang-dev.github.io/packages/) 为准。
 - **先收尾再扩张**：已具备可用能力的包先完成发布与稳定化，再新增覆盖；优先复用共享基础包，避免重复实现。
@@ -437,6 +437,14 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [LinScope](https://github.com/mogud/scope) — 双通道 RV32IM 裸机示波器固件，内置定点 FFT 与实时波形渲染。
 - [RV32 裸机模拟器](https://github.com/mogud/rv32) — 用 Lin 实现的 RISC-V（`RV32IM`）模拟器，支持 ELF 加载、串口、计时器与图形输出。
 - [星际打字员（Star Typist）](https://github.com/mogud/type) — Windows 原生打字训练应用，支持分阶段练习、自定义词库与实时统计图表。
+
+### 官方示例
+
+- [HTTP 服务](https://github.com/linlang-dev/lin/tree/main/examples/http_server) — 基于 `std.http` 的最小 HTTP/1.1 服务示例。
+- [静态文件服务器](https://github.com/linlang-dev/lin/tree/main/examples/static_server) — 零依赖纯 Lin 静态文件 HTTP 服务 CLI（`std.cli` / `std.http` / `std.fs`），含 MIME 与路径安全测试。
+- [共享插件](https://github.com/linlang-dev/lin/tree/main/examples/shared_plugin) — `bare` + `shared` 模式的零运行时 C ABI 动态库示例（`@Export`）。
+- [裸机 RV32](https://github.com/linlang-dev/lin/tree/main/examples/bare_riscv32) — `bare` + `unsafe` 模式的 RISC-V 裸机 UART 输出示例。
+- [移动端库](https://github.com/linlang-dev/lin/tree/main/examples/mobile_lib) — 面向 Android、OHOS、iOS 与 iOS 模拟器的 `shared` 移动端库示例。
 
 ---
 

@@ -94,6 +94,17 @@
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — 零依赖终端进度条、高精度平滑进度渲染、吞吐率/剩余时间估算与加载动画（Spinner）库。`lin add lin-community/progress`
 - [lin-community/prompt](https://github.com/lin-community/prompt) `(pkg)` — 纯 Lin 交互式 CLI 提示与 TUI 组件库（Input、Password、Confirm、Select、MultiSelect、FuzzySelect），支持 VT100/ANSI 按键解码与无头测试。`lin add lin-community/prompt`
 
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| REPL / 交互式求值 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+REPL) |
+| 静态站点生成器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Static+site+generator) |
+| 假数据生成器（Faker） | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Faker) |
+| 日志增强（轮转、多 sink、采样） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Logging+enhancements) |
+| Git 客户端库 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Git+client) |
+
 ---
 
 ## 编辑器与工具链
@@ -115,6 +126,10 @@
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | JetBrains IDE 插件 | `tool` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
+| 静态检查 / Lint 工具 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Static+analysis+and+lint) |
+| 测试增强（断言、Mock、属性测试、Fuzz、快照） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Testing+enhancements) |
+| 依赖审计 / 漏洞扫描 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Dependency+audit) |
+| 浏览器自动化（Headless） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Headless+browser+automation) |
 
 ---
 
@@ -137,6 +152,10 @@
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | `std.http` 原生 HTTPS 集成 | `std` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+std.http+HTTPS) |
+| 完整 Web 框架（表单 / multipart、Session、静态文件、OpenAPI） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-stack+web+framework) |
+| 模板引擎 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Template+engine) |
+| 生产级 HTTP 客户端（连接池、重试、chunked、流式） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Production+HTTP+client) |
+| GraphQL 客户端 / 服务端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+GraphQL) |
 
 ---
 
@@ -150,6 +169,17 @@
 - [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — 基于 `std.net` 的纯 Lin RESP2/RESP3 Redis 客户端库，支持流式编解码与常用命令封装。`lin add lin-community/redis`
 - [lin-community/s3](https://github.com/lin-community/s3) `(pkg)` — 纯 Lin S3 兼容对象存储客户端，支持 AWS Signature Version 4 签名、预签名 URL 与 XML 响应解析。`lin add lin-community/s3`
 
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| ORM / 查询构建器 / 数据库迁移 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ORM+and+migrations) |
+| MongoDB 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MongoDB+client) |
+| ClickHouse / DuckDB 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ClickHouse+and+DuckDB+clients) |
+| 嵌入式 KV 存储 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Embedded+KV+store) |
+| 全文检索客户端（Meilisearch / Elasticsearch） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-text+search+client) |
+| memcached 客户端 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+memcached+client) |
+
 ---
 
 ## 云原生与分布式系统
@@ -161,6 +191,19 @@
 - [lin-community/nats](https://github.com/lin-community/nats) `(pkg)` — 基于 `std.net` 的纯 Lin NATS 文本协议客户端库，提供解耦的流式编解码器与消息头支持。`lin add lin-community/nats`
 - [lin-community/kafka](https://github.com/lin-community/kafka) `(pkg)` — 纯 Lin Apache Kafka 二进制协议客户端，支持 CRC32C、RecordBatch v2、Produce/Fetch/Metadata/Admin/Consumer Group API 与生产者/消费者封装。`lin add lin-community/kafka`
 - [lin-community/amqp](https://github.com/lin-community/amqp) `(pkg)` — 纯 Lin AMQP 0-9-1（RabbitMQ）协议编解码与 TCP 客户端，支持字段表、发布确认与消费者。`lin add lin-community/amqp`
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| 服务发现与配置中心（etcd / Consul / Nacos） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Service+discovery+and+config+center) |
+| 分布式锁 / Raft 共识 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Distributed+lock+and+Raft) |
+| 云 SDK（AWS SQS / SES / DynamoDB、GCP、Azure） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cloud+SDKs) |
+| 文件监听（fsnotify） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+File+watching) |
+| SSH 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SSH+client) |
+| 邮件发送（SMTP / IMAP） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Email+SMTP+and+IMAP) |
+| 后台任务队列 / cron 调度 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Background+job+queue) |
+| 进程守护 / 信号管理 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Process+supervisor) |
 
 ---
 
@@ -236,6 +279,10 @@
 | 纯 Lin 音频编解码（WAV / FLAC / OGG / MP3）与 DSP | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+audio+codecs) |
 | Vulkan / OpenGL 绑定 | `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vulkan+%2F+OpenGL+bindings) |
 | 可复用 Godot 4 GDExtension SDK | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
+| 图像处理（resize / crop / 滤镜） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+processing) |
+| ffmpeg 绑定（视频编解码） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ffmpeg+bindings) |
+| QR / 条码生成与识别 | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+QR+and+barcode) |
+| 物理引擎 / ECS | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Physics+engine+and+ECS) |
 
 ---
 
@@ -270,6 +317,10 @@
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | DataFrame / Parquet 库 | `pkg` 或 `ffi` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
+| 高精度十进制 / 大数（Decimal / BigInt） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Decimal+and+BigInt) |
+| 分词器（tiktoken 类） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Tokenizer) |
+| 向量库 / 嵌入存储（RAG） | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vector+store) |
+| 绘图可视化 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Plotting+and+visualization) |
 
 ---
 
@@ -285,6 +336,17 @@
 - [lin-community/gm](https://github.com/lin-community/gm) `(pkg)` — 纯 Lin 国密套件（SM2、SM3、SM4），支持 HMAC/PBKDF2/HKDF-SM3、SM4 ECB/CBC/CTR/GCM 与 SM2 签名加密。`lin add lin-community/gm`
 - [lin-community/pqc](https://github.com/lin-community/pqc) `(pkg)` — 纯 Lin 后量子密码库：FIPS 202（SHA-3、SHAKE）、FIPS 203（ML-KEM-512/768/1024）与 FIPS 204（ML-DSA-44/65/87）。`lin add lin-community/pqc`
 
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| OAuth2 / OIDC 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OAuth2+%2F+OIDC+client) |
+| WebAuthn / Passkeys | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebAuthn+%2F+Passkeys) |
+| JWT 非对称算法（RS / ES / EdDSA）与 JWKS | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+asymmetric+algorithms+and+JWKS) |
+| RSA / ECDSA 签名 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+RSA+%2F+ECDSA+signing) |
+| ACME（Let's Encrypt）客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ACME+client) |
+| 系统 keyring / 密钥存储 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+System+keyring) |
+
 ---
 
 ## 配置与序列化
@@ -298,6 +360,13 @@
 - [lin-community/yaml](https://github.com/lin-community/yaml) `(pkg)` — 纯 Lin 实现的 YAML 1.2 解析器、多文档加载器、序列化器与 JSON 互转库。`lin add lin-community/yaml`
 - [lin-community/msgpack](https://github.com/lin-community/msgpack) `(pkg)` — 纯 Lin 实现的 MessagePack 与 RFC 8949 CBOR 二进制序列化编解码及 JSON 互转库。`lin add lin-community/msgpack`
 - [lin-community/protobuf](https://github.com/lin-community/protobuf) `(pkg, gen)` — 纯 Lin Protocol Buffers（proto2/proto3）二进制编解码器、`.proto` Schema 解析器与 `std.gen` 源码生成器。`lin add lin-community/protobuf`
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| 统一配置加载器（env 覆盖、热重载） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Unified+config+loader) |
+| JSON Schema 校验 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JSON+Schema+validation) |
 
 ---
 
@@ -314,6 +383,20 @@
 - [lin-community/markdown](https://github.com/lin-community/markdown) `(pkg)` — 纯 Lin 实现的 CommonMark 与 GFM Markdown AST 解析器、防 XSS HTML 渲染器与目录提取库。`lin add lin-community/markdown`
 - [lin-community/regex](https://github.com/lin-community/regex) `(pkg)` — 基于 Thompson NFA 与 PikeVM 的纯 Lin 零依赖线性时间正则表达式引擎。`lin add lin-community/regex`
 
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| XML 解析器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+XML+parser) |
+| HTML 解析器与 CSS 选择器 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTML+parser+and+CSS+selectors) |
+| 字符编码转换（GBK / UTF-16 / Latin-1）与 Unicode 规范化 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Character+encodings+and+Unicode+normalization) |
+| 时间与时区库（tzdata、cron 表达式、人类可读时间） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Time+and+timezone+library) |
+| diff / patch | `pkg` | 简单 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Diff+and+patch) |
+| 语法高亮 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Syntax+highlighting) |
+| PDF 生成与解析 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PDF+generation+and+parsing) |
+| xlsx / Office 文档读写 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+xlsx+and+Office+documents) |
+
 ---
 
 ## 压缩与归档
@@ -326,6 +409,12 @@
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — 纯 Lin 零依赖 LZ4 块与帧压缩解压库（内置 xxHash32 校验）。`lin add lin-community/lz4`
 - [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — 基于动态加载的 Zstandard（`libzstd`）绑定与惯用压缩/解压封装库。`lin add lin-community/zstd`
 - [lin-community/zstd-pure](https://github.com/lin-community/zstd-pure) `(pkg)` — 纯 Lin RFC 8878 Zstandard（`zstd`）压缩与解压库（内置 XXH64 校验）。`lin add lin-community/zstd-pure --as zstd`
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| brotli 压缩 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+brotli+compression) |
 
 ---
 

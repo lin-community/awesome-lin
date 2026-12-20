@@ -28,7 +28,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Interactive prompts / TUI |
-| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `packages`, `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `lin-tls` (OpenSSL 3), `lin-grpc` (HTTP/2 & gRPC) | Native `std.http` HTTPS / pure-Lin TLS, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, WebGPU/Vulkan, JPEG/audio codecs |
@@ -107,6 +107,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`lin lsp` & VS Code Extension** `(tool)` — Built-in language server (go-to-definition, references, rename, completion, `@When` dimming) and `.vsix` extension shipped in [Lin Releases](https://github.com/linlang-dev/lin/releases/latest).
 - **`lin fmt` / `lin test` / `lin bench` / `lin doc`** `(tool)` — Formatter, parallel cached test runner, benchmark suite, and offline HTML/Markdown API doc generator.
+- **`lin toolchain` / `lin self update` / `lin search --pure`** `(tool)` — Built-in multi-version toolchain manager (`[package].lin` transparent delegation), SHA-256 verified self-updater, and pure-Lin package discovery.
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter grammar and editor queries (`highlights`, `folds`, `indents`, `locals`, `tags`) verified against 100% of the Lin compiler and stdlib.
 - [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — Official GitHub template repository for creating, testing, and publishing Lin community packages.
 - [lin-community/bindgen](https://github.com/lin-community/bindgen) `(tool)` — Pure-Lin C header to `std.ffi` binding generator supporting static `@Extern` and dynamic `CFunc` modes via built-in C parser or Clang AST JSON. `lin add lin-community/bindgen`

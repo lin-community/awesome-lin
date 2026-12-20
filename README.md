@@ -21,6 +21,19 @@ English | [简体中文](README.zh-CN.md)
 > [`packages`](https://linlang-dev.github.io/packages/) is the official, complete package registry and source of truth for versions (`lin search` / `lin add` / `lin publish`).
 > **This repository** is organized by **standard industry domains** to reflect Lin's full-stack ambition — showing both what exists today and what is **still missing** (including empty fields), so contributors can clearly see where to make an impact.
 
+## Ecosystem Goals & Acceptance Criteria
+
+Lin is positioned as **one concise language for full-stack native development**: GC + value semantics by default, fast compilation, a single pure-Native backend, zero external toolchains, 22 cross-compilation targets, with `unsafe` / `@NoGC` / `bare` / FFI as opt-in escape hatches. The domains and Wanted priorities in this list follow that positioning rather than chasing breadth for its own sake.
+
+- **End-to-end mainline**: a real full-stack path must work and be deployable in pure Lin — HTTP gateway/API (`std.http`, `router`, `web-api`, `webui`), realtime connections (`ws`), databases (`postgres`, `mysql`, `mongo`, `redis`, `s3`), serialization (`std.json`, `protobuf`, `yaml`, `toml`, `csv`, `msgpack`), security & compression (`crypto`, `tls`, `hmac`, `jwt`, `gzip`, `tar`), and observability (`prometheus`, `otel`). Acceptance is a runnable end-to-end example, not just "the package compiles".
+- **Coverage aligned with strengths**: prioritize Wanted items directly tied to Lin's strengths (web/backend, databases, protocols, serialization, compression, observability, embedded, cross-platform bridges); avoid chasing every domain and avoid duplicating what `std` already provides.
+- **Consistent quality gate**: a usable package passes `lin fmt --check`, `lin check --deny-warnings`, and `lin test --no-cache`, respects the pure-Lin boundary (FFI packages keep the corresponding pure-Lin target listed), and ships a clear README, examples, and tests; versions and releases live in [`packages`](https://linlang-dev.github.io/packages/).
+- **Finish before expanding**: stabilize and publish packages that already cover a capability before adding new ones; prefer shared foundation packages over duplicate implementations.
+
+**Non-goals**: `std` stays a minimal set of general-purpose syscalls/APIs so pure Lin remains the default; Lin avoids HKT, type-level computation, macro systems, class inheritance, multi-track ownership, and RAII `Drop` (see [Lin design decisions](https://github.com/linlang-dev/lin/blob/main/docs/decisions.md)).
+
+---
+
 ## Are We Ready Yet?
 
 Rated conservatively by **ecosystem maturity** (not just compiler target support). Click any domain to jump to its available items and wanted list:
@@ -30,14 +43,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Full-screen TUI framework |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, `skills`, `lin.nvim`, `zed-lin`, DWARF debugging, VS Code extension | JetBrains plugin |
 | [**Web & Backend Services**](#web--backend-services) | 🟢 Usable | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `tls` (pure-Lin TLS 1.3 & HTTPS), `grpc` (pure-Lin HTTP/2 & gRPC), `lin-tls` / `lin-grpc` (FFI) | Native `std.http` HTTPS integration, GraphQL |
-| [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟢 Usable | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), `web` (DOM/Canvas/Fetch/Audio + SSR), `loom` (zero-VDOM Vapor-style reactive UI framework + `.loom` SFC), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | Component libraries & Vite/bundler plugins |
-| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3`, `wgpu`, `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, Vulkan/OpenGL, pure-Lin JPEG/WebP & audio codecs |
-| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt`, `coap` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, BLE / sensor libraries |
+| [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟢 Usable | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), `web` (DOM/Canvas/Fetch/Audio + SSR), `web-api` (browser Web API JS/WASM bridge), `webui` (reactive Signals/VDOM/SSR/hydration), `loom` (zero-VDOM Vapor-style reactive UI framework + `.loom` SFC), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | Bundler / Vite plugins |
+| [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `image` (pure-Lin JPEG/WebP), `audio` (pure-Lin WAV/FLAC/OGG & DSP), `raylib`, `sdl3`, `wgpu`, `gfx-ffi` (Vulkan/OpenGL), `godot` (GDExtension SDK), `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | ffmpeg bindings, MP3 codec, physics/ECS |
+| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mcu-hal` (STM32F4/ESP32-C3/RP2040 HAL), `mqtt`, `coap` (see `LinScope`) | RTOS bindings, BLE / sensor libraries |
 | [**Security & Cryptography**](#security--cryptography) | 🟢 Usable | `std.hash`, `hmac`, `jwt`, `argon2`, `crypto` (AES-GCM, ChaCha20-Poly1305, X25519, Ed25519), `gm` (SM2/SM3/SM4), `pqc` (ML-KEM, ML-DSA, SHA-3), `tls` (TLS 1.3 & X.509) | OAuth2 / OIDC helper |
 | [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟢 Usable | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus`, `otel` (OpenTelemetry), `nats`, `kafka`, `amqp` (RabbitMQ), `protobuf`, `grpc` | Service discovery / Consul / etcd |
-| [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
-| [**Desktop & GUI**](#desktop--gui) | 🟡 Early | Native executables, C FFI host interop, `glfw` (window/input), `dialogs` (native file dialogs, notifications & system tray) (see `Star Typist`) | Cross-platform GUI library, font & 2D layout |
-| [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟡 Early | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand`, `llm` (OpenAI-compatible), `llama` (`llama.cpp`), `onnxruntime` | DataFrame/Parquet, plotting |
+| [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`), `android-bridge` (JNI/Kotlin), `ios-bridge` (Swift/XCFramework), `ohos-bridge` (ArkTS/NAPI) generators & starter templates | Mobile UI bindings / app demos |
+| [**Desktop & GUI**](#desktop--gui) | 🟡 Early | Native executables, C FFI host interop, `glfw` (window/input), `dialogs` (native file dialogs, notifications & system tray), `gui` (immediate-mode GUI, layout, widgets & software rasterizer) (see `Star Typist`) | Native window backends, font shaping |
+| [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟡 Early | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `dataframe` (DataFrame/Series, CSV/NDJSON, Parquet), `csv`, `std.json`, `std.rand`, `llm` (OpenAI-compatible), `llama` (`llama.cpp`), `onnxruntime` | Plotting, Decimal / BigInt |
 | [**Databases & Storage**](#databases--storage) | 🟢 Usable | `postgres` (pure-Lin v3.0), `mysql` (pure-Lin), `mongo` (pure-Lin MongoDB 8.0+), `sqlite` (FFI), `redis` (RESP2/RESP3 + pool), `s3` (AWS SigV4 object storage) | Embedded KV, ORM / query builder |
 
 **Legend**
@@ -50,6 +63,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Contents
 
+- [Ecosystem Goals & Acceptance Criteria](#ecosystem-goals--acceptance-criteria)
 - [Official & Core](#official--core)
 - **Industry Domains**
   - [CLI & Developer Tools](#cli--developer-tools)
@@ -214,6 +228,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **WASM32 & ES Module JS Backends** `(tool)` — Built-in `--target wasm32-wasi`, `wasm32-none`, and `js` / `js-web` / `js-none` (`.mjs`) with `@Export` and `@Extern` `globalThis` interop.
 - [lin-community/dts](https://github.com/lin-community/dts) `(gen)` — Pure-Lin `std.gen` TypeScript `.d.ts` declaration generator for WebAssembly and ES Module JS exports. `lin add lin-community/dts`
 - [lin-community/web](https://github.com/lin-community/web) `(pkg)` — Zero-dependency browser Web API bindings (DOM, Events, Window, Canvas, Fetch, WebSocket, Audio, URL) and native headless DOM/SSR runtime. `lin add lin-community/web`
+- [lin-community/web-api](https://github.com/lin-community/web-api) `(pkg)` — Pure-Lin browser Web APIs command protocol and JS/WASM host bridge for DOM, Canvas 2D, Fetch, WebAudio, Storage, and Timers. `lin add lin-community/web-api`
+- [lin-community/webui](https://github.com/lin-community/webui) `(pkg)` — Pure-Lin reactive Web UI component framework with Signals, keyed VDOM diff/patch, XSS-safe SSR HTML rendering, and JS/WASM hydration. `lin add lin-community/webui`
 - [lin-community/loom](https://github.com/lin-community/loom) `(pkg)` — Zero-VDOM fine-grained reactive web UI framework inspired by Vue 3 Vapor Mode, with Signals, keyed `For`, `Router`, `.loom` SFC compiler (`loomc`), and live-reload dev server. `lin add lin-community/loom`
 
 ---
@@ -223,14 +239,9 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - **Zero-Toolchain Mobile Targets** `(tool)` — Built-in cross-compilation to Android (`aarch64`/`x86_64`, 16KB-aligned `.so`), OpenHarmony (`aarch64`/`riscv64`/`loongarch64`), and iOS / Simulator (`.a`/`.dylib`).
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Android (JNI / Kotlin) bridge & template | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Android+Kotlin+bridge) |
-| iOS (Swift / XCFramework) bridge & template | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+iOS+Swift+bridge) |
-| OpenHarmony (ArkTS / NAPI) bridge | `gen` + `tool` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenHarmony+ArkTS+bridge) |
+- [lin-community/android-bridge](https://github.com/lin-community/android-bridge) `(gen)` — Pure-Lin `std.gen` Android JNI C glue and Kotlin bridge generator with 16KB-aligned Gradle/NDK starter template. `lin add lin-community/android-bridge`
+- [lin-community/ios-bridge](https://github.com/lin-community/ios-bridge) `(gen)` — Pure-Lin `std.gen` iOS C umbrella header, Clang modulemap, and Swift bridge generator with SwiftPM/XCFramework starter template. `lin add lin-community/ios-bridge`
+- [lin-community/ohos-bridge](https://github.com/lin-community/ohos-bridge) `(gen)` — Pure-Lin `std.gen` OpenHarmony (ArkTS / Node-API) native bridge code generator with HAR starter templates. `lin add lin-community/ohos-bridge`
 
 ---
 
@@ -240,12 +251,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - [lin-community/glfw](https://github.com/lin-community/glfw) `(ffi)` — GLFW 3.4 dynamic FFI bindings and idiomatic Lin wrappers for cross-platform windowing, input, clipboard, monitors, and high-resolution timing. `lin add lin-community/glfw`
 - [lin-community/dialogs](https://github.com/lin-community/dialogs) `(ffi)` — Cross-platform native file dialogs, message boxes, desktop notifications, and system tray bindings via `std.ffi` dynamic loading. `lin add lin-community/dialogs`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Cross-platform GUI library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+GUI+library) |
+- [lin-community/gui](https://github.com/lin-community/gui) `(pkg)` — Pure-Lin renderer-agnostic immediate-mode GUI library with flex/grid layout, themes, widgets, DrawList, and software RGBA rasterizer. `lin add lin-community/gui`
 
 ---
 
@@ -257,23 +263,24 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`std.ffi`** `(std)` — C ABI interop, `@Extern`, `@Export`, `@ReprC`, and `GcHandle` for embedding Lin in external hosts.
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — Pure-Lin 2D/3D/4D vectors, 3x3 and 4x4 transformation matrices, quaternions, and AABB geometry math. `lin add lin-community/vecmath`
 - [lin-community/png](https://github.com/lin-community/png) `(pkg)` — Pure-Lin PNG image encoder and decoder supporting 8-bit color types and all 5 filters. `lin add lin-community/png`
+- [lin-community/image](https://github.com/lin-community/image) `(pkg)` — Pure-Lin JPEG (baseline) and WebP Lossless (VP8L) image codec with RGBA8 pixel buffer manipulation and transforms. `lin add lin-community/image`
+- [lin-community/audio](https://github.com/lin-community/audio) `(pkg)` — Pure-Lin audio buffer, RIFF WAVE, FLAC lossless codec, Ogg container, and DSP pipeline (filters, resampling, FFT, effects). `lin add lin-community/audio`
 - [lin-community/raylib](https://github.com/lin-community/raylib) `(ffi)` — Raylib 5 dynamic FFI bindings and idiomatic 2D/3D graphics, input, and audio wrapper for Lin. `lin add lin-community/raylib`
 - [lin-community/sdl3](https://github.com/lin-community/sdl3) `(ffi)` — SDL3 core C API dynamic FFI bindings and idiomatic Lin wrappers for windowing, events, 2D rendering, audio, and timers. `lin add lin-community/sdl3`
 - [lin-community/wgpu](https://github.com/lin-community/wgpu) `(ffi)` — WebGPU (`wgpu-native`) C API dynamic FFI bindings and idiomatic Lin wrappers for GPU compute and rendering. `lin add lin-community/wgpu`
+- [lin-community/gfx-ffi](https://github.com/lin-community/gfx-ffi) `(ffi)` — Dynamic `std.ffi` bindings for Vulkan 1.3 and OpenGL 4.6 with pure-Lin vertex layout and 4x4 matrix helpers. `lin add lin-community/gfx-ffi`
 - [lin-community/webp](https://github.com/lin-community/webp) `(ffi)` — WebP (`libwebp`) dynamic FFI bindings and idiomatic image encoding/decoding wrapper. `lin add lin-community/webp`
 - [lin-community/jpeg](https://github.com/lin-community/jpeg) `(ffi)` — JPEG (`libjpeg-turbo` / TurboJPEG) dynamic FFI bindings and idiomatic image encoding/decoding wrapper. `lin add lin-community/jpeg`
 - [lin-community/openal](https://github.com/lin-community/openal) `(ffi)` — OpenAL 1.1 (`OpenAL Soft`) dynamic FFI bindings and idiomatic 3D spatial audio wrappers. `lin add lin-community/openal`
 - [lin-community/miniaudio](https://github.com/lin-community/miniaudio) `(ffi)` — `miniaudio` dynamic FFI bindings and idiomatic Lin wrappers for high-level audio engine/sound playback, spatialization, and low-level audio devices. `lin add lin-community/miniaudio`
+- [lin-community/godot](https://github.com/lin-community/godot) `(ffi, gen)` — Godot 4 GDExtension 4.2–4.4 C ABI SDK, math/Variant types, extension registry, and `std.gen` binding & `.gdextension` manifest generator. `lin add lin-community/godot`
 - [mogud/lin-godot](https://github.com/mogud/lin-godot) — Parcel Shift showcase demonstrating Godot 4 GDExtension bindings, codegen, and hot updates.
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Pure-Lin JPEG / WebP image codec | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+JPEG+%2F+WebP+codec) |
-| Pure-Lin audio codecs (WAV / FLAC / OGG / MP3) & DSP | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+audio+codecs) |
-| Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vulkan+%2F+OpenGL+bindings) |
-| Reusable Godot 4 GDExtension SDK | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
+| Pure-Lin MP3 audio codec | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+MP3+codec) |
 | Image processing (resize / crop / filters) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+processing) |
 | ffmpeg bindings (video codecs) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ffmpeg+bindings) |
 | QR / barcode generation & recognition | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+QR+and+barcode) |
@@ -287,14 +294,9 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`core.arch` / `core.mmio` / `core.sync`** `(std)` — Bare-metal register access, interrupts, atomics, and `@NoGC` primitives for RV32IMFD, RV64IMFD, and ARM Cortex-M.
 - [lin-community/draw2d](https://github.com/lin-community/draw2d) `(pkg)` — Zero-dependency 2D software framebuffer, `@NoGC` raster primitives (RGB565/RGBA8888/Mono1), clipping, and built-in bitmap font renderer. `lin add lin-community/draw2d`
+- [lin-community/mcu-hal](https://github.com/lin-community/mcu-hal) `(pkg)` — Pure-Lin zero-GC bare-metal MCU/board HAL with STM32F4, ESP32-C3, and RP2040 drivers and board presets. `lin add lin-community/mcu-hal`
 - [lin-community/mqtt](https://github.com/lin-community/mqtt) `(pkg)` — Pure-Lin MQTT 3.1.1 and MQTT 5.0 packet codec and TCP client library built on `std.net`. `lin add lin-community/mqtt`
 - [lin-community/coap](https://github.com/lin-community/coap) `(pkg)` — Pure-Lin RFC 7252 CoAP IoT protocol binary codec, RFC 7959 Block1/Block2 options, and `std.net` UDP client/server. `lin add lin-community/coap`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| MCU / board HAL packages (STM32, ESP32-C3, RP2040, etc.) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
 
 ---
 
@@ -303,6 +305,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - [lin-community/linalg](https://github.com/lin-community/linalg) `(pkg)` — Pure-Lin dense Vector, Matrix, and N-dimensional Tensor linear algebra library (LU, QR, Cholesky, linear solvers, and eigensolvers). `lin add lin-community/linalg`
+- [lin-community/dataframe](https://github.com/lin-community/dataframe) `(pkg)` — Pure-Lin columnar `DataFrame`/`Series` with CSV/NDJSON codecs and Apache Parquet reader/writer (Thrift Compact, RLE/bit-packing, Snappy). `lin add lin-community/dataframe`
 - [lin-community/llm](https://github.com/lin-community/llm) `(pkg)` — Pure-Lin OpenAI-compatible LLM HTTP API client with chat completions, tool calling, embeddings, model listing, and SSE streaming. `lin add lin-community/llm`
 - [lin-community/llama](https://github.com/lin-community/llama) `(ffi)` — `llama.cpp` C API dynamic FFI bindings and idiomatic Lin wrappers for local LLM inference. `lin add lin-community/llama`
 - [lin-community/onnxruntime](https://github.com/lin-community/onnxruntime) `(ffi)` — ONNX Runtime C API dynamic FFI bindings and idiomatic Lin wrappers for ML inference. `lin add lin-community/onnxruntime`
@@ -311,7 +314,6 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| DataFrame / Parquet library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
 | Arbitrary-precision decimal / big integers (Decimal / BigInt) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Decimal+and+BigInt) |
 | Tokenizer (tiktoken-like) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Tokenizer) |
 | Vector store / embeddings storage (RAG) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vector+store) |
@@ -371,6 +373,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **`std.strings`** `(std)` — Built-in string helpers and `StringBuilder`.
 - **`std.encoding`** `(std)` — Built-in Hex and Base64 codecs.
+- [lin-community/bytes](https://github.com/lin-community/bytes) `(pkg)` — Pure-Lin binary encoding, hex, byte-slice, and ASCII utilities (endianness I/O, hex codec, slice append/find, case folding). `lin add lin-community/bytes`
 - [lin-community/uuid](https://github.com/lin-community/uuid) `(pkg)` — Pure-Lin RFC 9562 UUID v4 (random) and UUID v7 (time-ordered) generator and parser. `lin add lin-community/uuid`
 - [lin-community/ulid](https://github.com/lin-community/ulid) `(pkg)` — Pure-Lin lexicographically sortable ULID (with monotonic generator) and URL-safe NanoID generator. `lin add lin-community/ulid`
 - [lin-community/semver](https://github.com/lin-community/semver) `(pkg)` — Pure-Lin SemVer 2.0.0 parser, comparator, and version constraint matcher. `lin add lin-community/semver`

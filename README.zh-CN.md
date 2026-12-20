@@ -136,7 +136,7 @@
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | TLS 1.3 / HTTPS | `pkg` 或 `ffi` | 困难 | 🟡 开发中 | [izouxv/lin-tls](https://github.com/izouxv/lin-tls) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+TLS+1.3+%2F+HTTPS) |
-| gRPC / HTTP/2 | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
+| gRPC / HTTP/2 | `pkg` + `gen` | 困难 | 🟡 开发中 | [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) · [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+gRPC+package) |
 
 ---
 

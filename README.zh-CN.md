@@ -38,7 +38,7 @@
 | [**移动应用开发**](#移动应用开发) | 🟠 实验阶段 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`） | Kotlin / Swift / ArkTS 桥接生成器、移动端起始模板 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟡 早期 | 原生可执行文件、C FFI 宿主互操作、`glfw`（窗口与输入）、`dialogs`（原生文件对话框、通知与系统托盘）（见 `星际打字员`） | 跨平台 GUI 库、字体与 2D 排版 |
 | [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟡 早期 | `core.math`、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | DataFrame/Parquet、绘图可视化 |
-| [**数据库与存储**](#数据库与存储) | 🟢 可用 | `postgres`（纯 Lin v3.0）、`mysql`（纯 Lin）、`sqlite`（FFI）、`redis`（RESP2/RESP3）、`s3`（AWS SigV4 对象存储） | 嵌入式 KV、ORM / 查询构建器 |
+| [**数据库与存储**](#数据库与存储) | 🟢 可用 | `postgres`（纯 Lin v3.0）、`mysql`（纯 Lin）、`mongo`（纯 Lin MongoDB 8.0+）、`sqlite`（FFI）、`redis`（RESP2/RESP3 + 连接池）、`s3`（AWS SigV4 对象存储） | 嵌入式 KV、ORM / 查询构建器 |
 
 **图例**
 
@@ -165,8 +165,9 @@
 
 - [lin-community/postgres](https://github.com/lin-community/postgres) `(pkg)` — 纯 Lin PostgreSQL v3.0 协议客户端，支持 SCRAM-SHA-256/MD5 认证、扩展参数化查询、预处理语句、事务与连接池。`lin add lin-community/postgres`
 - [lin-community/mysql](https://github.com/lin-community/mysql) `(pkg)` — 纯 Lin MySQL 协议客户端，支持 `mysql_native_password`、`caching_sha2_password`、预处理语句、事务与连接池。`lin add lin-community/mysql`
+- [lin-community/mongo](https://github.com/lin-community/mongo) `(pkg)` — 纯 Lin 实现的 MongoDB 8.0+ 驱动，内置 BSON 编解码、SCRAM-SHA-256 认证、有界连接池、CRUD、跨集合批写与快照事务。`lin add lin-community/mongo`
 - [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — 基于 `std.ffi` 动态加载的 SQLite3 绑定库，支持预处理语句、类型化绑定与事务。`lin add lin-community/sqlite`
-- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — 基于 `std.net` 的纯 Lin RESP2/RESP3 Redis 客户端库，支持流式编解码与常用命令封装。`lin add lin-community/redis`
+- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — 基于 `std.net` 的纯 Lin RESP2/RESP3 Redis 客户端库，支持流式编解码、常用命令封装与有界连接池。`lin add lin-community/redis`
 - [lin-community/s3](https://github.com/lin-community/s3) `(pkg)` — 纯 Lin S3 兼容对象存储客户端，支持 AWS Signature Version 4 签名、预签名 URL 与 XML 响应解析。`lin add lin-community/s3`
 
 ### 缺失 / 求补全
@@ -174,7 +175,6 @@
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | ORM / 查询构建器 / 数据库迁移 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ORM+and+migrations) |
-| MongoDB 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MongoDB+client) |
 | ClickHouse / DuckDB 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ClickHouse+and+DuckDB+clients) |
 | 嵌入式 KV 存储 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Embedded+KV+store) |
 | 全文检索客户端（Meilisearch / Elasticsearch） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-text+search+client) |

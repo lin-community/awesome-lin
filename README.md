@@ -38,7 +38,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟡 Early | Native executables, C FFI host interop, `glfw` (window/input), `dialogs` (native file dialogs, notifications & system tray) (see `Star Typist`) | Cross-platform GUI library, font & 2D layout |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟡 Early | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand`, `llm` (OpenAI-compatible), `llama` (`llama.cpp`), `onnxruntime` | DataFrame/Parquet, plotting |
-| [**Databases & Storage**](#databases--storage) | 🟢 Usable | `postgres` (pure-Lin v3.0), `mysql` (pure-Lin), `sqlite` (FFI), `redis` (RESP2/RESP3), `s3` (AWS SigV4 object storage) | Embedded KV, ORM / query builder |
+| [**Databases & Storage**](#databases--storage) | 🟢 Usable | `postgres` (pure-Lin v3.0), `mysql` (pure-Lin), `mongo` (pure-Lin MongoDB 8.0+), `sqlite` (FFI), `redis` (RESP2/RESP3 + pool), `s3` (AWS SigV4 object storage) | Embedded KV, ORM / query builder |
 
 **Legend**
 
@@ -165,8 +165,9 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - [lin-community/postgres](https://github.com/lin-community/postgres) `(pkg)` — Pure-Lin PostgreSQL v3.0 wire protocol client with SCRAM-SHA-256/MD5/cleartext auth, extended parameterized queries, prepared statements, transactions, and connection pooling. `lin add lin-community/postgres`
 - [lin-community/mysql](https://github.com/lin-community/mysql) `(pkg)` — Pure-Lin MySQL wire protocol client with `mysql_native_password`, `caching_sha2_password`, prepared statements, transactions, and connection pooling. `lin add lin-community/mysql`
+- [lin-community/mongo](https://github.com/lin-community/mongo) `(pkg)` — Pure-Lin MongoDB 8.0+ wire protocol driver with BSON codec, SCRAM-SHA-256 auth, connection pooling, CRUD, bulk writes, and snapshot transactions. `lin add lin-community/mongo`
 - [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — SQLite3 FFI bindings via `std.ffi` dynamic loading with prepared statements, typed bindings, and transactions. `lin add lin-community/sqlite`
-- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — Pure-Lin RESP2/RESP3 Redis client library built on `std.net` with streaming codec and command wrappers. `lin add lin-community/redis`
+- [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — Pure-Lin RESP2/RESP3 Redis client library built on `std.net` with streaming codec, command wrappers, and bounded connection pooling. `lin add lin-community/redis`
 - [lin-community/s3](https://github.com/lin-community/s3) `(pkg)` — Pure-Lin S3-compatible object storage client with AWS Signature Version 4 signing, presigned URLs, and XML response parsing. `lin add lin-community/s3`
 
 ### Wanted
@@ -174,7 +175,6 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | ORM / query builder / database migrations | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ORM+and+migrations) |
-| MongoDB client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MongoDB+client) |
 | ClickHouse / DuckDB clients | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ClickHouse+and+DuckDB+clients) |
 | Embedded KV store | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Embedded+KV+store) |
 | Full-text search client (Meilisearch / Elasticsearch) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-text+search+client) |

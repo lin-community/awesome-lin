@@ -27,18 +27,18 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
-| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Interactive prompts / TUI |
+| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Full-screen TUI framework |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
 | [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `lin-tls` (OpenSSL 3), `lin-grpc` (HTTP/2 & gRPC) | Native `std.http` HTTPS / pure-Lin TLS, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3`, `wgpu`, `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, Vulkan/OpenGL, pure-Lin JPEG/WebP & audio codecs |
-| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, CoAP / BLE / sensor libraries |
+| [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt`, `coap` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, BLE / sensor libraries |
 | [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512), `argon2` (Argon2id/i/d) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2 |
 | [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟡 Early | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter, `nats` client | Kafka/RabbitMQ, OpenTelemetry, service discovery |
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
-| [**Desktop & GUI**](#desktop--gui) | 🟠 Experimental | Native executables and C FFI host interop (see `Star Typist`) | Cross-platform GUI library, window/input abstraction, font & 2D rendering |
-| [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟠 Experimental | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand` | DataFrame/Parquet, ONNX/llama.cpp bindings, LLM HTTP client, plotting |
-| [**Databases & Storage**](#databases--storage) | 🟡 Early | `sqlite` (FFI bindings with prepared statements & transactions), `redis` (RESP2/RESP3 client) | PostgreSQL, MySQL, embedded KV, S3 client, ORM / query builder |
+| [**Desktop & GUI**](#desktop--gui) | 🟡 Early | Native executables, C FFI host interop, `glfw` (window/input), `dialogs` (native file dialogs, notifications & system tray) (see `Star Typist`) | Cross-platform GUI library, font & 2D layout |
+| [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟡 Early | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand`, `llm` (OpenAI-compatible), `llama` (`llama.cpp`), `onnxruntime` | DataFrame/Parquet, plotting |
+| [**Databases & Storage**](#databases--storage) | 🟡 Early | `sqlite` (FFI bindings with prepared statements & transactions), `redis` (RESP2/RESP3 client), `s3` (AWS SigV4 object storage client) | PostgreSQL, MySQL, embedded KV, ORM / query builder |
 
 **Legend**
 
@@ -92,12 +92,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/ansi](https://github.com/lin-community/ansi) `(pkg)` — Zero-dependency ANSI terminal colors, 24-bit TrueColor, and escape-sequence stripping. `lin add lin-community/ansi`
 - [lin-community/table](https://github.com/lin-community/table) `(pkg)` — Zero-dependency terminal table formatter with ANSI-aware CJK visual width alignment and multiple border styles. `lin add lin-community/table`
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — Zero-dependency terminal progress bars, smooth Unicode bars, throughput/ETA estimators, and CLI spinners. `lin add lin-community/progress`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Interactive prompts / TUI | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Interactive+CLI+prompts) |
+- [lin-community/prompt](https://github.com/lin-community/prompt) `(pkg)` — Pure-Lin interactive CLI prompts and TUI components (Input, Password, Confirm, Select, MultiSelect, FuzzySelect) with VT100/ANSI key decoding and headless testing. `lin add lin-community/prompt`
 
 ---
 
@@ -150,6 +145,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — SQLite3 FFI bindings via `std.ffi` dynamic loading with prepared statements, typed bindings, and transactions. `lin add lin-community/sqlite`
 - [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — Pure-Lin RESP2/RESP3 Redis client library built on `std.net` with streaming codec and command wrappers. `lin add lin-community/redis`
+- [lin-community/s3](https://github.com/lin-community/s3) `(pkg)` — Pure-Lin S3-compatible object storage client with AWS Signature Version 4 signing, presigned URLs, and XML response parsing. `lin add lin-community/s3`
 
 ### Wanted
 
@@ -157,7 +153,6 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :---: | :---: | :--- |
 | PostgreSQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
 | MySQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
-| S3-compatible object storage client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+S3+client) |
 
 ---
 
@@ -211,12 +206,15 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Desktop & GUI
 
+### Available
+
+- [lin-community/glfw](https://github.com/lin-community/glfw) `(ffi)` — GLFW 3.4 dynamic FFI bindings and idiomatic Lin wrappers for cross-platform windowing, input, clipboard, monitors, and high-resolution timing. `lin add lin-community/glfw`
+- [lin-community/dialogs](https://github.com/lin-community/dialogs) `(ffi)` — Cross-platform native file dialogs, message boxes, desktop notifications, and system tray bindings via `std.ffi` dynamic loading. `lin add lin-community/dialogs`
+
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Cross-platform window & input library | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+window+library) |
-| System tray & native file dialogs | `ffi` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+dialogs+and+tray) |
 | Cross-platform GUI library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cross-platform+GUI+library) |
 
 ---
@@ -256,13 +254,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - **`core.arch` / `core.mmio` / `core.sync`** `(std)` — Bare-metal register access, interrupts, atomics, and `@NoGC` primitives for RV32IMFD, RV64IMFD, and ARM Cortex-M.
 - [lin-community/draw2d](https://github.com/lin-community/draw2d) `(pkg)` — Zero-dependency 2D software framebuffer, `@NoGC` raster primitives (RGB565/RGBA8888/Mono1), clipping, and built-in bitmap font renderer. `lin add lin-community/draw2d`
 - [lin-community/mqtt](https://github.com/lin-community/mqtt) `(pkg)` — Pure-Lin MQTT 3.1.1 and MQTT 5.0 packet codec and TCP client library built on `std.net`. `lin add lin-community/mqtt`
+- [lin-community/coap](https://github.com/lin-community/coap) `(pkg)` — Pure-Lin RFC 7252 CoAP IoT protocol binary codec, RFC 7959 Block1/Block2 options, and `std.net` UDP client/server. `lin add lin-community/coap`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | MCU / board HAL packages (STM32, ESP32-C3, RP2040, etc.) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MCU+HAL+package) |
-| CoAP IoT client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+CoAP+client) |
 
 ---
 
@@ -271,13 +269,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - [lin-community/linalg](https://github.com/lin-community/linalg) `(pkg)` — Pure-Lin dense Vector, Matrix, and N-dimensional Tensor linear algebra library (LU, QR, Cholesky, linear solvers, and eigensolvers). `lin add lin-community/linalg`
+- [lin-community/llm](https://github.com/lin-community/llm) `(pkg)` — Pure-Lin OpenAI-compatible LLM HTTP API client with chat completions, tool calling, embeddings, model listing, and SSE streaming. `lin add lin-community/llm`
+- [lin-community/llama](https://github.com/lin-community/llama) `(ffi)` — `llama.cpp` C API dynamic FFI bindings and idiomatic Lin wrappers for local LLM inference. `lin add lin-community/llama`
+- [lin-community/onnxruntime](https://github.com/lin-community/onnxruntime) `(ffi)` — ONNX Runtime C API dynamic FFI bindings and idiomatic Lin wrappers for ML inference. `lin add lin-community/onnxruntime`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| ONNX Runtime / llama.cpp bindings | `ffi` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ONNX+%2F+llama.cpp+bindings) |
-| OpenAI / LLM HTTP API client | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+LLM+HTTP+client) |
 | DataFrame / Parquet library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
 
 ---

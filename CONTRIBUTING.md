@@ -14,6 +14,8 @@
    ```
 4. **Open a PR:** Add your entry to `README.md` (and `README.zh-CN.md` if convenient). If it fulfills a **Wanted** item, move it out of the Wanted table and mention `Closes #<issue>` in the PR.
 
+> **Using an AI coding assistant?** Install the [`lin-publish`](https://github.com/lin-community/skills/blob/main/skills/lin-publish/SKILL.md) skill (`npx skills add lin-community/skills`) so your agent follows the full `packages` + `awesome-lin` workflow automatically.
+
 ## How to Claim or Request a Wanted Item
 
 - Open an issue using the **Wanted Package / Tool** template (or click **Open issue** next to an item in the README).
@@ -34,3 +36,5 @@
 3. **保持条目精简：** 不要在清单中写版本号或下载量（这些以 `packages` 为准）。
 4. **提 PR 更新清单：** 编辑 `README.md`（建议同步更新 `README.zh-CN.md`）。如果补全了某个「缺失 / 求补全」项，请将其从缺失表移至「已有」并在 PR 中关联 `Closes #<issue>`。
 5. **认领规则：** 在对应 Issue 下留言并附上你的仓库链接即可认领；若 **14 天**内无可见代码或进展，可能会重新开放给其他贡献者。
+
+> **使用 AI 编程助手？** 可安装社区 [`lin-publish`](https://github.com/lin-community/skills/blob/main/skills/lin-publish/SKILL.md) 技能（`npx skills add lin-community/skills`），让 AI 自动遵循 `packages` 与 `awesome-lin` 的完整流程。

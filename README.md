@@ -111,6 +111,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/tree-sitter-lin](https://github.com/lin-community/tree-sitter-lin) `(tool)` — Tree-sitter grammar and editor queries (`highlights`, `folds`, `indents`, `locals`, `tags`) verified against 100% of the Lin compiler and stdlib.
 - [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — Official GitHub template repository for creating, testing, and publishing Lin community packages.
 - [lin-community/bindgen](https://github.com/lin-community/bindgen) `(tool)` — Pure-Lin C header to `std.ffi` binding generator supporting static `@Extern` and dynamic `CFunc` modes via built-in C parser or Clang AST JSON. `lin add lin-community/bindgen`
+- [lin-community/skills](https://github.com/lin-community/skills) `(tool)` — Official community Agent Skills (`SKILL.md`) helping AI coding assistants follow Lin package publishing (`packages`) and ecosystem (`awesome-lin`) workflows.
 
 ### Wanted
 

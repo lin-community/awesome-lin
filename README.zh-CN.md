@@ -131,13 +131,14 @@
 - [lin-community/url](https://github.com/lin-community/url) `(pkg)` — 纯 Lin 实现的 RFC 3986 URL、Query 参数、百分号编解码与表单解析库。`lin add lin-community/url`
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — 纯 Lin 实现的 RFC 6455 WebSocket 帧编解码、握手校验、分片重组与客户端/服务端库。`lin add lin-community/ws`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — 基于 OpenSSL 3 与 `std.net` 的 TLS 1.2/1.3 客户端与服务端流，支持证书/主机名校验与 ALPN。`lin add izouxv/lin-tls --as tls`
-- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(pkg)` — 基于 TLS 的 HTTP/2 与 gRPC（一元及流式）客户端/服务端库，附带 `protoc-gen-lin` 代码生成器。`lin add izouxv/lin-grpc --as grpc`
+- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — 基于 OpenSSL 3 与 `nghttp2` 的 HTTP/2 与 gRPC（一元及流式）客户端/服务端库，附带 `protoc-gen-lin` 代码生成器。`lin add izouxv/lin-grpc --as grpc`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
 | 纯 Lin TLS 1.3 / `std.http` 原生 HTTPS 集成 | `pkg` 或 `std` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
+| 纯 Lin HTTP/2 与 gRPC | `pkg` + `gen` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+gRPC+package) |
 
 ---
 
@@ -334,6 +335,12 @@
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — 纯 Lin 实现的 ZIP 归档读写库，支持 Store 与 Deflate 压缩。`lin add lin-community/zip`
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — 纯 Lin 零依赖 LZ4 块与帧压缩解压库（内置 xxHash32 校验）。`lin add lin-community/lz4`
 - [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — 基于动态加载的 Zstandard（`libzstd`）绑定与惯用压缩/解压封装库。`lin add lin-community/zstd`
+
+### 缺失 / 求补全
+
+| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
+| :--- | :---: | :---: | :---: | :--- |
+| 纯 Lin `zstd` 压缩 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+zstd+compression) |
 
 ---
 

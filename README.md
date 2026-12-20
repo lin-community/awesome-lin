@@ -131,13 +131,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/url](https://github.com/lin-community/url) `(pkg)` — Pure-Lin RFC 3986 URL, query string, percent-encoding, and form-urlencoded parser and builder. `lin add lin-community/url`
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — Pure-Lin RFC 6455 WebSocket frame codec, handshake verifier, fragmentation assembler, and `std.net` client/server. `lin add lin-community/ws`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — TLS 1.2 and 1.3 client/server streams over `std.net` using OpenSSL 3 with certificate verification and ALPN. `lin add izouxv/lin-tls --as tls`
-- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(pkg)` — HTTP/2 and gRPC (unary & streaming) client/server library over TLS with `protoc-gen-lin` code generator. `lin add izouxv/lin-grpc --as grpc`
+- [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — HTTP/2 and gRPC (unary & streaming) client/server library over OpenSSL 3 and `nghttp2` with `protoc-gen-lin` code generator. `lin add izouxv/lin-grpc --as grpc`
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | Pure-Lin TLS 1.3 / native `std.http` HTTPS | `pkg` or `std` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
+| Pure-Lin HTTP/2 & gRPC | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+gRPC+package) |
 
 ---
 
@@ -334,6 +335,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — Pure-Lin ZIP archive reader and writer with Store and Deflate support. `lin add lin-community/zip`
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — Pure-Lin, zero-dependency LZ4 block and frame compression library with xxHash32. `lin add lin-community/lz4`
 - [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — Zstandard (`libzstd`) FFI bindings and idiomatic compression/decompression wrapper for Lin via dynamic loading. `lin add lin-community/zstd`
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| Pure-Lin `zstd` compression | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+zstd+compression) |
 
 ---
 

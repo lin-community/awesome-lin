@@ -30,7 +30,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Full-screen TUI framework |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, `skills`, `lin.nvim`, `zed-lin`, DWARF debugging, VS Code extension | JetBrains plugin |
 | [**Web & Backend Services**](#web--backend-services) | 🟢 Usable | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `tls` (pure-Lin TLS 1.3 & HTTPS), `grpc` (pure-Lin HTTP/2 & gRPC), `lin-tls` / `lin-grpc` (FFI) | Native `std.http` HTTPS integration, GraphQL |
-| [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
+| [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟢 Usable | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), `web` (DOM/Canvas/Fetch/Audio + SSR), `loom` (zero-VDOM Vapor-style reactive UI framework + `.loom` SFC), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | Component libraries & Vite/bundler plugins |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3`, `wgpu`, `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, Vulkan/OpenGL, pure-Lin JPEG/WebP & audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt`, `coap` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, BLE / sensor libraries |
 | [**Security & Cryptography**](#security--cryptography) | 🟢 Usable | `std.hash`, `hmac`, `jwt`, `argon2`, `crypto` (AES-GCM, ChaCha20-Poly1305, X25519, Ed25519), `gm` (SM2/SM3/SM4), `pqc` (ML-KEM, ML-DSA, SHA-3), `tls` (TLS 1.3 & X.509) | OAuth2 / OIDC helper |
@@ -213,13 +213,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 - **WASM32 & ES Module JS Backends** `(tool)` — Built-in `--target wasm32-wasi`, `wasm32-none`, and `js` / `js-web` / `js-none` (`.mjs`) with `@Export` and `@Extern` `globalThis` interop.
 - [lin-community/dts](https://github.com/lin-community/dts) `(gen)` — Pure-Lin `std.gen` TypeScript `.d.ts` declaration generator for WebAssembly and ES Module JS exports. `lin add lin-community/dts`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| DOM / Web API bindings (Canvas, Fetch, Audio) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DOM+%2F+Web+API+bindings) |
-| Web UI component framework | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Web+UI+framework) |
+- [lin-community/web](https://github.com/lin-community/web) `(pkg)` — Zero-dependency browser Web API bindings (DOM, Events, Window, Canvas, Fetch, WebSocket, Audio, URL) and native headless DOM/SSR runtime. `lin add lin-community/web`
+- [lin-community/loom](https://github.com/lin-community/loom) `(pkg)` — Zero-VDOM fine-grained reactive web UI framework inspired by Vue 3 Vapor Mode, with Signals, keyed `For`, `Router`, `.loom` SFC compiler (`loomc`), and live-reload dev server. `lin add lin-community/loom`
 
 ---
 

@@ -28,17 +28,17 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
 | [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `dotenv`, `toml`, `yaml`, `csv`, `glob`, `regex`, `semver`, `uuid`, `ulid` | Full-screen TUI framework |
-| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, DWARF debugging, VS Code extension | Neovim / Zed / JetBrains plugins |
-| [**Web & Backend Services**](#web--backend-services) | 🟡 Early | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `lin-tls` (OpenSSL 3), `lin-grpc` (HTTP/2 & gRPC) | Native `std.http` HTTPS / pure-Lin TLS, GraphQL |
+| [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `bindgen`, `tree-sitter-lin`, `lin-pkg-template`, `skills`, `lin.nvim`, `zed-lin`, DWARF debugging, VS Code extension | JetBrains plugin |
+| [**Web & Backend Services**](#web--backend-services) | 🟢 Usable | `std.http`/`net`, M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `jwt`, `tls` (pure-Lin TLS 1.3 & HTTPS), `grpc` (pure-Lin HTTP/2 & gRPC), `lin-tls` / `lin-grpc` (FFI) | Native `std.http` HTTPS integration, GraphQL |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟡 Early | WASM32 & ES Module JS (`.mjs`) outputs, `dts` (TypeScript `.d.ts` generator), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | DOM / Web API bindings, UI framework |
 | [**Games, Graphics & Audio**](#games-graphics--audio) | 🟡 Early | `--shared`/`--static`, zero-JIT `.lbc` hot updates, `std.ffi`, `std.gen`, `vecmath`, `draw2d`, `png`, `raylib`, `sdl3`, `wgpu`, `webp`, `jpeg`, `openal`, `miniaudio` (see `Parcel Shift`, `Mosslight Defense`) | Reusable Godot 4 GDExtension SDK, Vulkan/OpenGL, pure-Lin JPEG/WebP & audio codecs |
 | [**Embedded, IoT & Bare-Metal**](#embedded-iot--bare-metal) | 🟡 Early | `bare` mode, `core.*`, RV32/64 & Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` firmware, `draw2d` (`@NoGC`), `mqtt`, `coap` (see `LinScope`) | MCU / board HAL drivers, RTOS bindings, BLE / sensor libraries |
-| [**Security & Cryptography**](#security--cryptography) | 🟡 Early | `std.hash` (CRC32, FNV-1a, SHA-256), `hmac` (SHA-384/512, HMAC, HKDF), `jwt` (HS256/384/512), `argon2` (Argon2id/i/d) | AES-GCM/ChaCha20/Ed25519, TLS/X.509, OAuth2 |
-| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟡 Early | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus` metrics exporter, `nats` client | Kafka/RabbitMQ, OpenTelemetry, service discovery |
+| [**Security & Cryptography**](#security--cryptography) | 🟢 Usable | `std.hash`, `hmac`, `jwt`, `argon2`, `crypto` (AES-GCM, ChaCha20-Poly1305, X25519, Ed25519), `gm` (SM2/SM3/SM4), `pqc` (ML-KEM, ML-DSA, SHA-3), `tls` (TLS 1.3 & X.509) | OAuth2 / OIDC helper |
+| [**Cloud Native & Distributed**](#cloud-native--distributed-systems) | 🟢 Usable | Zero-libc `FROM scratch` Linux binaries, M:N concurrency, `std.log`, `prometheus`, `otel` (OpenTelemetry), `nats`, `kafka`, `amqp` (RabbitMQ), `protobuf`, `grpc` | Service discovery / Consul / etcd |
 | [**Mobile Development**](#mobile-development) | 🟠 Experimental | Zero-NDK/Xcode compilation to Android (16KB `.so`), OHOS, iOS & Simulator (`.a`/`.dylib`) | Kotlin / Swift / ArkTS bridge generators, mobile starter templates |
 | [**Desktop & GUI**](#desktop--gui) | 🟡 Early | Native executables, C FFI host interop, `glfw` (window/input), `dialogs` (native file dialogs, notifications & system tray) (see `Star Typist`) | Cross-platform GUI library, font & 2D layout |
 | [**Data, AI & Scientific**](#data-ai--scientific-computing) | 🟡 Early | `core.math`, `linalg` (Vector/Matrix/Tensor, LU/QR/Cholesky/eigen), `csv`, `std.json`, `std.rand`, `llm` (OpenAI-compatible), `llama` (`llama.cpp`), `onnxruntime` | DataFrame/Parquet, plotting |
-| [**Databases & Storage**](#databases--storage) | 🟡 Early | `sqlite` (FFI bindings with prepared statements & transactions), `redis` (RESP2/RESP3 client), `s3` (AWS SigV4 object storage client) | PostgreSQL, MySQL, embedded KV, ORM / query builder |
+| [**Databases & Storage**](#databases--storage) | 🟢 Usable | `postgres` (pure-Lin v3.0), `mysql` (pure-Lin), `sqlite` (FFI), `redis` (RESP2/RESP3), `s3` (AWS SigV4 object storage) | Embedded KV, ORM / query builder |
 
 **Legend**
 
@@ -107,13 +107,13 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/lin-pkg-template](https://github.com/lin-community/lin-pkg-template) `(tool)` — Official GitHub template repository for creating, testing, and publishing Lin community packages.
 - [lin-community/bindgen](https://github.com/lin-community/bindgen) `(tool)` — Pure-Lin C header to `std.ffi` binding generator supporting static `@Extern` and dynamic `CFunc` modes via built-in C parser or Clang AST JSON. `lin add lin-community/bindgen`
 - [lin-community/skills](https://github.com/lin-community/skills) `(tool)` — Official community Agent Skills (`SKILL.md`) helping AI coding assistants follow Lin package publishing (`packages`) and ecosystem (`awesome-lin`) workflows.
+- [lin-community/lin.nvim](https://github.com/lin-community/lin.nvim) `(tool)` — Official community Neovim plugin for Lin (LSP, Tree-sitter queries, filetype defaults, and CLI commands).
+- [lin-community/zed-lin](https://github.com/lin-community/zed-lin) `(tool)` — Lin language extension for Zed (Tree-sitter grammar and `lin lsp`).
 
 ### Wanted
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Neovim plugin / LSP config | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
-| Zed extension | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
 | JetBrains IDE plugin | `tool` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
 
 ---
@@ -127,6 +127,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/router](https://github.com/lin-community/router) `(pkg)` — Lightweight, zero-dependency HTTP router and middleware chain for `std.http`. `lin add lin-community/router`
 - [lin-community/url](https://github.com/lin-community/url) `(pkg)` — Pure-Lin RFC 3986 URL, query string, percent-encoding, and form-urlencoded parser and builder. `lin add lin-community/url`
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — Pure-Lin RFC 6455 WebSocket frame codec, handshake verifier, fragmentation assembler, and `std.net` client/server. `lin add lin-community/ws`
+- [lin-community/tls](https://github.com/lin-community/tls) `(pkg)` — Pure-Lin RFC 8446 TLS 1.3 client, server, X.509 v3 certificate verifier, X25519MLKEM768 post-quantum hybrid key exchange, and HTTPS/1.1 client. `lin add lin-community/tls`
+- [lin-community/grpc](https://github.com/lin-community/grpc) `(pkg)` — Pure-Lin RFC 9113 HTTP/2, RFC 7541 HPACK (with Huffman coding), and gRPC client/server over h2c. `lin add lin-community/grpc`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — TLS 1.2 and 1.3 client/server streams over `std.net` using OpenSSL 3 with certificate verification and ALPN. `lin add izouxv/lin-tls --as tls`
 - [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — HTTP/2 and gRPC (unary & streaming) client/server library over OpenSSL 3 and `nghttp2` with `protoc-gen-lin` code generator. `lin add izouxv/lin-grpc --as grpc`
 
@@ -134,8 +136,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
-| Pure-Lin TLS 1.3 / native `std.http` HTTPS | `pkg` or `std` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
-| Pure-Lin HTTP/2 & gRPC | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+gRPC+package) |
+| Native `std.http` HTTPS integration | `std` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+std.http+HTTPS) |
 
 ---
 
@@ -143,16 +144,11 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ### Available
 
+- [lin-community/postgres](https://github.com/lin-community/postgres) `(pkg)` — Pure-Lin PostgreSQL v3.0 wire protocol client with SCRAM-SHA-256/MD5/cleartext auth, extended parameterized queries, prepared statements, transactions, and connection pooling. `lin add lin-community/postgres`
+- [lin-community/mysql](https://github.com/lin-community/mysql) `(pkg)` — Pure-Lin MySQL wire protocol client with `mysql_native_password`, `caching_sha2_password`, prepared statements, transactions, and connection pooling. `lin add lin-community/mysql`
 - [lin-community/sqlite](https://github.com/lin-community/sqlite) `(ffi)` — SQLite3 FFI bindings via `std.ffi` dynamic loading with prepared statements, typed bindings, and transactions. `lin add lin-community/sqlite`
 - [lin-community/redis](https://github.com/lin-community/redis) `(pkg)` — Pure-Lin RESP2/RESP3 Redis client library built on `std.net` with streaming codec and command wrappers. `lin add lin-community/redis`
 - [lin-community/s3](https://github.com/lin-community/s3) `(pkg)` — Pure-Lin S3-compatible object storage client with AWS Signature Version 4 signing, presigned URLs, and XML response parsing. `lin add lin-community/s3`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| PostgreSQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
-| MySQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
 
 ---
 
@@ -161,14 +157,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ### Available
 
 - [lin-community/prometheus](https://github.com/lin-community/prometheus) `(pkg)` — Zero-dependency Prometheus text exposition format metrics (`Counter`, `Gauge`, `Histogram`, `Summary`) and `std.http` exporter. `lin add lin-community/prometheus`
+- [lin-community/otel](https://github.com/lin-community/otel) `(pkg)` — Pure-Lin OpenTelemetry SDK (W3C Trace Context, Tracing, Metrics) and OTLP/HTTP JSON v1.3 exporter. `lin add lin-community/otel`
 - [lin-community/nats](https://github.com/lin-community/nats) `(pkg)` — Pure-Lin NATS text protocol client library built on `std.net` with decoupled streaming codec and header support. `lin add lin-community/nats`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| OpenTelemetry tracing & metrics | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
-| Kafka / RabbitMQ client | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
+- [lin-community/kafka](https://github.com/lin-community/kafka) `(pkg)` — Pure-Lin Apache Kafka binary wire protocol client with CRC32C, RecordBatch v2, Produce/Fetch/Metadata/Admin/Consumer-Group APIs, and Producer/Consumer helpers. `lin add lin-community/kafka`
+- [lin-community/amqp](https://github.com/lin-community/amqp) `(pkg)` — Pure-Lin AMQP 0-9-1 (RabbitMQ) wire protocol codec and TCP client with field tables, publisher confirms, and consumers. `lin add lin-community/amqp`
 
 ---
 
@@ -289,12 +281,9 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/hmac](https://github.com/lin-community/hmac) `(pkg)` — Pure-Lin SHA-512, SHA-384, HMAC (SHA-256/384/512), constant-time verification, and HKDF key derivation. `lin add lin-community/hmac`
 - [lin-community/jwt](https://github.com/lin-community/jwt) `(pkg)` — Pure-Lin RFC 7519 JSON Web Token (JWT) signing, constant-time verification (HS256/HS384/HS512), claims validation, and Bearer helpers. `lin add lin-community/jwt`
 - [lin-community/argon2](https://github.com/lin-community/argon2) `(pkg)` — Pure-Lin RFC 9106 Argon2id/Argon2i/Argon2d password hashing and PHC string format library. `lin add lin-community/argon2`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
+- [lin-community/crypto](https://github.com/lin-community/crypto) `(pkg)` — Pure-Lin modern cryptography primitives: AES-128/192/256-GCM, ChaCha20-Poly1305, XChaCha20-Poly1305, X25519, Ed25519, SHA-256/512, HMAC, HKDF, and PBKDF2. `lin add lin-community/crypto`
+- [lin-community/gm](https://github.com/lin-community/gm) `(pkg)` — Pure-Lin Chinese national cryptography (SM2, SM3, SM4) suite with HMAC/PBKDF2/HKDF-SM3, SM4 ECB/CBC/CTR/GCM, and SM2 signing and encryption. `lin add lin-community/gm`
+- [lin-community/pqc](https://github.com/lin-community/pqc) `(pkg)` — Pure-Lin Post-Quantum Cryptography: FIPS 202 (SHA-3, SHAKE), FIPS 203 (ML-KEM-512/768/1024), and FIPS 204 (ML-DSA-44/65/87). `lin add lin-community/pqc`
 
 ---
 
@@ -308,12 +297,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/csv](https://github.com/lin-community/csv) `(pkg)` — Pure-Lin RFC 4180 CSV and TSV parser, serializer, and header-mapped record codec. `lin add lin-community/csv`
 - [lin-community/yaml](https://github.com/lin-community/yaml) `(pkg)` — Pure-Lin YAML 1.2 Core Schema parser, multi-document loader, serializer, and `std.json` bridge. `lin add lin-community/yaml`
 - [lin-community/msgpack](https://github.com/lin-community/msgpack) `(pkg)` — Pure-Lin MessagePack and RFC 8949 CBOR binary serialization codecs with `std.json` interoperability. `lin add lin-community/msgpack`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Protobuf schema & codegen | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
+- [lin-community/protobuf](https://github.com/lin-community/protobuf) `(pkg, gen)` — Pure-Lin Protocol Buffers (proto2/proto3) binary wire codec, `.proto` schema parser, and `std.gen` source code generator. `lin add lin-community/protobuf`
 
 ---
 
@@ -341,12 +325,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/zip](https://github.com/lin-community/zip) `(pkg)` — Pure-Lin ZIP archive reader and writer with Store and Deflate support. `lin add lin-community/zip`
 - [lin-community/lz4](https://github.com/lin-community/lz4) `(pkg)` — Pure-Lin, zero-dependency LZ4 block and frame compression library with xxHash32. `lin add lin-community/lz4`
 - [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — Zstandard (`libzstd`) FFI bindings and idiomatic compression/decompression wrapper for Lin via dynamic loading. `lin add lin-community/zstd`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Pure-Lin `zstd` compression | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+zstd+compression) |
+- [lin-community/zstd-pure](https://github.com/lin-community/zstd-pure) `(pkg)` — Pure-Lin RFC 8878 Zstandard (`zstd`) compression and decompression library with XXH64 checksum support. `lin add lin-community/zstd-pure --as zstd`
 
 ---
 

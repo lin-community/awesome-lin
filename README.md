@@ -94,6 +94,17 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — Zero-dependency terminal progress bars, smooth Unicode bars, throughput/ETA estimators, and CLI spinners. `lin add lin-community/progress`
 - [lin-community/prompt](https://github.com/lin-community/prompt) `(pkg)` — Pure-Lin interactive CLI prompts and TUI components (Input, Password, Confirm, Select, MultiSelect, FuzzySelect) with VT100/ANSI key decoding and headless testing. `lin add lin-community/prompt`
 
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| REPL / interactive evaluation | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+REPL) |
+| Static site generator | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Static+site+generator) |
+| Fake data generator (Faker) | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Faker) |
+| Logging enhancements (rotation, multi-sink, sampling) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Logging+enhancements) |
+| Git client library | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Git+client) |
+
 ---
 
 ## Editors & Tooling
@@ -115,6 +126,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Neovim plugin / LSP config | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Neovim+plugin) |
 | Zed extension | `tool` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Zed+extension) |
 | JetBrains IDE plugin | `tool` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JetBrains+plugin) |
+| Static analysis / lint tool | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Static+analysis+and+lint) |
+| Testing enhancements (assertions, mocks, property tests, fuzzing, snapshots) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Testing+enhancements) |
+| Dependency audit / vulnerability scanning | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Dependency+audit) |
+| Headless browser automation | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Headless+browser+automation) |
 
 ---
 
@@ -136,6 +151,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :---: | :---: | :--- |
 | Pure-Lin TLS 1.3 / native `std.http` HTTPS | `pkg` or `std` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+TLS+1.3+%2F+HTTPS) |
 | Pure-Lin HTTP/2 & gRPC | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+gRPC+package) |
+| Full web framework (forms / multipart, sessions, static files, OpenAPI) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-stack+web+framework) |
+| Template engine | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Template+engine) |
+| Production HTTP client (pooling, retries, chunked, streaming) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Production+HTTP+client) |
+| GraphQL client / server | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+GraphQL) |
 
 ---
 
@@ -153,6 +172,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :---: | :---: | :--- |
 | PostgreSQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PostgreSQL+client) |
 | MySQL client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MySQL+client) |
+| ORM / query builder / database migrations | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ORM+and+migrations) |
+| MongoDB client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+MongoDB+client) |
+| ClickHouse / DuckDB clients | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ClickHouse+and+DuckDB+clients) |
+| Embedded KV store | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Embedded+KV+store) |
+| Full-text search client (Meilisearch / Elasticsearch) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Full-text+search+client) |
+| memcached client | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+memcached+client) |
 
 ---
 
@@ -169,6 +194,14 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | :--- | :---: | :---: | :---: | :--- |
 | OpenTelemetry tracing & metrics | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OpenTelemetry+SDK) |
 | Kafka / RabbitMQ client | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Kafka+%2F+RabbitMQ+client) |
+| Service discovery & config center (etcd / Consul / Nacos) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Service+discovery+and+config+center) |
+| Distributed lock / Raft consensus | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Distributed+lock+and+Raft) |
+| Cloud SDKs (AWS SQS / SES / DynamoDB, GCP, Azure) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Cloud+SDKs) |
+| File watching (fsnotify) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+File+watching) |
+| SSH client | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SSH+client) |
+| Email (SMTP / IMAP) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Email+SMTP+and+IMAP) |
+| Background job queue / cron scheduling | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Background+job+queue) |
+| Process supervisor / signal handling | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Process+supervisor) |
 
 ---
 
@@ -244,6 +277,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Pure-Lin audio codecs (WAV / FLAC / OGG / MP3) & DSP | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+audio+codecs) |
 | Vulkan / OpenGL bindings | `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vulkan+%2F+OpenGL+bindings) |
 | Reusable Godot 4 GDExtension SDK | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Godot+4+GDExtension+SDK) |
+| Image processing (resize / crop / filters) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Image+processing) |
+| ffmpeg bindings (video codecs) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ffmpeg+bindings) |
+| QR / barcode generation & recognition | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+QR+and+barcode) |
+| Physics engine / ECS | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Physics+engine+and+ECS) |
 
 ---
 
@@ -278,6 +315,10 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | DataFrame / Parquet library | `pkg` or `ffi` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DataFrame+%2F+Parquet) |
+| Arbitrary-precision decimal / big integers (Decimal / BigInt) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Decimal+and+BigInt) |
+| Tokenizer (tiktoken-like) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Tokenizer) |
+| Vector store / embeddings storage (RAG) | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Vector+store) |
+| Plotting & visualization | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Plotting+and+visualization) |
 
 ---
 
@@ -295,6 +336,12 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | AES-GCM / ChaCha20-Poly1305 / Ed25519 | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Modern+crypto+primitives) |
+| OAuth2 / OIDC client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+OAuth2+%2F+OIDC+client) |
+| WebAuthn / Passkeys | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+WebAuthn+%2F+Passkeys) |
+| JWT asymmetric algorithms (RS / ES / EdDSA) & JWKS | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JWT+asymmetric+algorithms+and+JWKS) |
+| RSA / ECDSA signing | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+RSA+%2F+ECDSA+signing) |
+| ACME (Let's Encrypt) client | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+ACME+client) |
+| System keyring / secret storage | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+System+keyring) |
 
 ---
 
@@ -314,6 +361,8 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | Protobuf schema & codegen | `pkg` + `gen` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Protobuf+codegen) |
+| Unified config loader (env overrides, hot reload) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Unified+config+loader) |
+| JSON Schema validation | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+JSON+Schema+validation) |
 
 ---
 
@@ -329,6 +378,20 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 - [lin-community/glob](https://github.com/lin-community/glob) `(pkg)` — Pure-Lin glob pattern matcher supporting `*`, `**`, `?`, character classes, brace alternation, and filesystem matching. `lin add lin-community/glob`
 - [lin-community/markdown](https://github.com/lin-community/markdown) `(pkg)` — Pure-Lin CommonMark and GFM Markdown AST parser, safe HTML renderer, and heading/TOC extractor. `lin add lin-community/markdown`
 - [lin-community/regex](https://github.com/lin-community/regex) `(pkg)` — Pure-Lin, zero-dependency, linear-time regular expression engine using Thompson NFA and PikeVM. `lin add lin-community/regex`
+
+
+### Wanted
+
+| Item | Scope | Difficulty | Status | Claim / Discuss |
+| :--- | :---: | :---: | :---: | :--- |
+| XML parser | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+XML+parser) |
+| HTML parser & CSS selectors | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+HTML+parser+and+CSS+selectors) |
+| Character encodings (GBK / UTF-16 / Latin-1) & Unicode normalization | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Character+encodings+and+Unicode+normalization) |
+| Time & timezone library (tzdata, cron expressions, human-readable time) | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Time+and+timezone+library) |
+| diff / patch | `pkg` | Easy | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Diff+and+patch) |
+| Syntax highlighting | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Syntax+highlighting) |
+| PDF generation & parsing | `pkg` | Hard | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+PDF+generation+and+parsing) |
+| xlsx / Office document I/O | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+xlsx+and+Office+documents) |
 
 ---
 
@@ -347,6 +410,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 | Item | Scope | Difficulty | Status | Claim / Discuss |
 | :--- | :---: | :---: | :---: | :--- |
 | Pure-Lin `zstd` compression | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Pure-Lin+zstd+compression) |
+| brotli compression | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+brotli+compression) |
 
 ---
 

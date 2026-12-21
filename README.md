@@ -426,6 +426,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Showcase Projects
 
+- [api-gateway-example](https://github.com/lin-community/api-gateway-example) — Pure-Lin API gateway showcase built on `std.http` and community packages: `router` routing/middleware, JWT Bearer auth, gzip negotiation, Prometheus metrics, ULID request IDs, and `.env` config.
 - [Lin Arena](https://github.com/mogud/arena) ([Live Demo](https://mogud.github.io/arena/)) — Multiplayer space racer sharing one flight simulation across the browser WASM client and native Lin WebSocket server.
 - [Lin Synth](https://github.com/mogud/synth) ([Live Demo](https://mogud.github.io/synth/)) — Four-track synthesizer and step sequencer with a real-time audio engine shared across desktop and web.
 - [Pixel Studio](https://github.com/mogud/pixel) ([Live Demo](https://mogud.github.io/pixel/)) — Browser pixel art studio switching between WebAssembly and JavaScript builds of the same Lin source.

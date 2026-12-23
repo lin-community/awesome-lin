@@ -461,8 +461,9 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 ## Showcase Projects
 
 - [api-gateway-example](https://github.com/lin-community/api-gateway-example) — Pure-Lin API gateway showcase built on `std.http` and community packages: `router` routing/middleware, JWT Bearer auth, gzip negotiation, Prometheus metrics, ULID request IDs, and `.env` config.
-- [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — Full-stack enterprise RBAC admin system built with pure-Lin backend (`web-kit`, `db`, `orm`, `grove`, `xlsx`, `kv`, `shared-wasm`, optional MySQL) and Vue 3 + TypeScript + Vite single-binary frontend hosting.
+- [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — Full-stack enterprise RBAC admin system built with pure-Lin backend (`web-kit`, `db`, `orm`, `grove`, `xlsx`, `kv`, `sysinfo`, optional `keyring` vault, `shared-wasm`, optional MySQL) and Vue 3 + TypeScript + Vite single-binary frontend hosting.
 - [local-ai-desk](https://github.com/lin-community/local-ai-desk) — Cross-platform local AI RAG + MCP desktop showcase (`grove.desktop`, `grove-webview`, `dialogs`, `agent`, `vec-index`, `mcp`, `kv`) with Vue 3 + TypeScript + Vite Lin Cyan Editorial light/dark dual theme.
+- [ops-tui](https://github.com/lin-community/ops-tui) — Zero-FFI full-screen terminal operations dashboard (`tui`, `sysinfo`, `grove.http`) featuring Overview/Endpoints/Logs tabs, Lin Cyan Editorial theme, and `NO_COLOR` support.
 - [secure-core-multiplatform](https://github.com/lin-community/secure-core-multiplatform) — Cross-platform cryptographic core showcase (`gm`, `pqc`, `tls`, `kv`, `bridge-core`) targeting Android (16KB `.so`), iOS (`.a`/XCFramework), and OpenHarmony (`.so`).
 - [Lin Arena](https://github.com/mogud/arena) ([Live Demo](https://mogud.github.io/arena/)) — Multiplayer space racer sharing one flight simulation across the browser WASM client and native Lin WebSocket server.
 - [Lin Synth](https://github.com/mogud/synth) ([Live Demo](https://mogud.github.io/synth/)) — Four-track synthesizer and step sequencer with a real-time audio engine shared across desktop and web.

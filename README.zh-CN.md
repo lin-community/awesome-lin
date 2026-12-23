@@ -461,8 +461,9 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 ## 实战案例
 
 - [api-gateway-example](https://github.com/lin-community/api-gateway-example) — 基于 `std.http` 与社区包的纯 Lin API 网关实战示例：`router` 路由与中间件、JWT Bearer 鉴权、gzip 响应协商、Prometheus 指标、ULID 请求 ID 与 `.env` 配置。
-- [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — 企业级全栈 RBAC 后台管理系统：纯 Lin 后端（`web-kit`、`db`、`orm`、`grove`、`xlsx`、`kv`、`shared-wasm`，可选 MySQL）与 Vue 3 + TypeScript + Vite 单二进制前端托管。
+- [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — 企业级全栈 RBAC 后台管理系统：纯 Lin 后端（`web-kit`、`db`、`orm`、`grove`、`xlsx`、`kv`、`sysinfo`、可选 `keyring` 密钥库、`shared-wasm`，可选 MySQL）与 Vue 3 + TypeScript + Vite 单二进制前端托管。
 - [local-ai-desk](https://github.com/lin-community/local-ai-desk) — 跨平台本地 AI RAG + MCP 桌面样板应用（`grove.desktop`、`grove-webview`、`dialogs`、`agent`、`vec-index`、`mcp`、`kv`），配 Vue 3 + TypeScript + Vite Lin Cyan Editorial 亮/暗双主题。
+- [ops-tui](https://github.com/lin-community/ops-tui) — 零 FFI 全屏运维监控终端看板（`tui`、`sysinfo`、`grove.http`），内置 Overview/Endpoints/Logs 三视图、Lin Cyan Editorial 主题与 `NO_COLOR` 支持。
 - [secure-core-multiplatform](https://github.com/lin-community/secure-core-multiplatform) — 跨平台密码学核心实战样板（`gm`、`pqc`、`tls`、`kv`、`bridge-core`），覆盖 Android（16KB `.so`）、iOS（`.a`/XCFramework）与 OpenHarmony（`.so`）。
 - [Lin Arena](https://github.com/mogud/arena)（[在线体验](https://mogud.github.io/arena/)）— 多人太空竞速，浏览器 WASM 客户端与原生 Lin WebSocket 服务器共用同一套飞行模拟逻辑。
 - [Lin Synth](https://github.com/mogud/synth)（[在线体验](https://mogud.github.io/synth/)）— 四轨合成器与步进音序器，桌面端与浏览器共用同一套实时音频内核。

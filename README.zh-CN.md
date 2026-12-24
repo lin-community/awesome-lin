@@ -42,7 +42,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`create-lin`、`ssg`、`faker`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`regex`、`semver`、`uuid`、`ulid` | REPL、Git 客户端 |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`prop-test`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、DWARF 调试与 VS Code 插件 | JetBrains 插件、静态 Lint |
-| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`jwt`、`grove`（20 个纯 Lin 模块）、`web-kit`（企业级应用骨架）、`openapi`（OpenAPI 3.1 与 Swagger UI）、`graphql`、`tls`（纯 Lin TLS 1.3 与 HTTPS）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | `std.http` 原生 HTTPS 集成 |
+| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`jwt`、`grove`（27 个纯 Lin 模块）、`web-kit`（企业级应用骨架）、`openapi`（OpenAPI 3.1 与 Swagger UI）、`graphql`、`tls`（纯 Lin TLS 1.3 与 HTTPS）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | `std.http` 原生 HTTPS 集成 |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`web-api`（浏览器 Web API 命令协议与 JS/WASM 宿主桥接）、`webui`（Signals 响应式、带 Key VDOM 与 SSR 水合）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`、`image`（纯 Lin JPEG/WebP）、`qr`、`gltf`（glTF 2.0 / GLB 加载器）、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`（纯 Lin WAV/FLAC/OGG 与 DSP）、`mp3`（纯 Lin MP3 解码）、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`（Vulkan/OpenGL）、`godot`（GDExtension SDK）、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | ffmpeg 绑定 |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mcu-hal`（STM32F4/ESP32-C3/RP2040 HAL）、`mqtt`、`coap`、`modbus`（`@NoGC` RTU/TCP）、`can`（`@NoGC` CAN/CAN-FD 与 DBC）、`tsdb-ring`（`@NoGC` 边缘时序环形缓冲）（见 `LinScope`） | RTOS 绑定、BLE / 传感器库 |
@@ -109,7 +109,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — 零依赖终端进度条、高精度平滑进度渲染、吞吐率/剩余时间估算与加载动画（Spinner）库。`lin add lin-community/progress`
 - [lin-community/prompt](https://github.com/lin-community/prompt) `(pkg)` — 纯 Lin 交互式 CLI 提示与 TUI 组件库（Input、Password、Confirm、Select、MultiSelect、FuzzySelect），支持 VT100/ANSI 按键解码与无头测试。`lin add lin-community/prompt`
 - [lin-community/tui](https://github.com/lin-community/tui) `(pkg)` — 零依赖纯 Lin 全屏终端 UI 框架：Elm 单向数据流、2D `ScreenBuffer` ANSI 差分渲染与 Sans-IO VT100/SGR 鼠标输入解码。`lin add lin-community/tui`
-- [lin-community/create-lin](https://github.com/lin-community/create-lin) `(tool)` — 零依赖离线 Lin 项目脚手架 CLI，内置 `api`、`crud`、`fullstack` 与 `desktop` 预设模板。`lin add lin-community/create-lin`
+- [lin-community/create-lin](https://github.com/lin-community/create-lin) `(tool)` — 零依赖离线 Lin 项目脚手架 CLI，内置 `api`、`crud`、`fullstack`、`desktop`、`tui` 与 `mcp` 预设模板。`lin install lin-community/create-lin`
 - [lin-community/ssg](https://github.com/lin-community/ssg) `(pkg)` — 纯 Lin 静态站点生成器，整合 `markdown` 与 `highlight`，支持 sitemap/RSS 与防符号链接穿越静态复制。`lin add lin-community/ssg`
 - [lin-community/faker](https://github.com/lin-community/faker) `(pkg)` — 确定性的零依赖假数据生成库（支持 `en` / `zh-CN`），使用注入式 RNG。`lin add lin-community/faker`
 
@@ -136,7 +136,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [lin-community/skills](https://github.com/lin-community/skills) `(tool)` — 官方社区 Agent Skills（`SKILL.md`）集合，帮助 AI 编程助手遵循 Lin 包发布（`packages`）与生态收录（`awesome-lin`）流程。
 - [lin-community/lin.nvim](https://github.com/lin-community/lin.nvim) `(tool)` — 官方社区 Neovim 插件（内置 `lin lsp`、Tree-sitter 查询、文件类型默认配置与 CLI 命令）。
 - [lin-community/zed-lin](https://github.com/lin-community/zed-lin) `(tool)` — Zed 编辑器 Lin 语言扩展（集成 Tree-sitter 语法高亮与 `lin lsp`）。
-- [lin-community/lin-audit](https://github.com/lin-community/lin-audit) `(pkg, tool)` — 纯 Lin 静态依赖与源码卫生审计工具（扫描 `lin.toml`/`lin.lock`、密钥与 FFI 边界，支持 JSON/SARIF 输出）。`lin add lin-community/lin-audit`
+- [lin-community/lin-audit](https://github.com/lin-community/lin-audit) `(pkg, tool)` — 纯 Lin 静态依赖与源码卫生审计工具（扫描 `lin.toml`/`lin.lock`、密钥与 FFI 边界，支持 JSON/SARIF 输出）。`lin install lin-community/lin-audit`
 - [lin-community/prop-test](https://github.com/lin-community/prop-test) `(pkg)` — 零依赖纯 Lin 属性测试框架：确定性 SplitMix64 随机生成、自动用例收缩（Shrink）与状态机模型检验。`lin add lin-community/prop-test`
 - [lin-community/cdp](https://github.com/lin-community/cdp) `(pkg)` — 纯 Lin Chrome DevTools Protocol（CDP）客户端，支持环回 HTTP Target 发现与 WebSocket JSON-RPC 通信。`lin add lin-community/cdp`
 
@@ -160,7 +160,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [lin-community/ws](https://github.com/lin-community/ws) `(pkg)` — 纯 Lin 实现的 RFC 6455 WebSocket 帧编解码、握手校验、分片重组与客户端/服务端库。`lin add lin-community/ws`
 - [lin-community/tls](https://github.com/lin-community/tls) `(pkg)` — 纯 Lin RFC 8446 TLS 1.3 客户端/服务端、X.509 v3 证书校验、X25519MLKEM768 后量子混合密钥交换与 HTTPS/1.1 客户端。`lin add lin-community/tls`
 - [lin-community/grpc](https://github.com/lin-community/grpc) `(pkg)` — 纯 Lin RFC 9113 HTTP/2、RFC 7541 HPACK（含 Huffman 编码）与基于 h2c 的 gRPC 客户端/服务端。`lin add lin-community/grpc`
-- [lin-community/grove](https://github.com/lin-community/grove) `(pkg)` — 纯 Lin 一站式高层开发套件（20 个模块）：HTTP/HTTPS 客户端、Web 框架、轮转日志、桌面壳核（`grove.desktop`）、统一配置与 CLI 工具箱、图像与文字渲染、日期时间、HTML DOM/选择器、模板、校验、CSV、任务、ID、安全文件、密码学与归档工具。`lin add lin-community/grove`
+- [lin-community/grove](https://github.com/lin-community/grove) `(pkg)` — 纯 Lin 一站式高层开发套件（27 个模块）：HTTP/HTTPS 客户端、Web 框架（原生 HTTPS/SSE/WS）、轮转/异步日志、桌面壳核（`grove.desktop`）、统一配置与 CLI 工具箱、图像与文字渲染、日期时间、HTML DOM/选择器、模板、校验、CSV、任务、ID、安全文件、密码学、归档、正则、WebSocket、TLS 策略、十进制高精度、XML、XLSX 与国密 `grove.gm`（SM2/SM3/SM4）。`lin add lin-community/grove`
 - [lin-community/web-kit](https://github.com/lin-community/web-kit) `(pkg)` — 架在 `grove.web` 之上的纯 Lin 零反射、白盒抗扫描企业级应用骨架框架（`sprout` 更名继任包）。`lin add lin-community/web-kit`
 - [lin-community/sprout](https://github.com/lin-community/sprout) `(pkg)` — 已废弃，由 `web-kit` 接替；新项目请使用 `lin-community/web-kit`。`lin add lin-community/sprout`
 - [lin-community/openapi](https://github.com/lin-community/openapi) `(pkg)` — 纯 Lin 零依赖 OpenAPI 3.1 文档构建器：支持严格校验、确定性 JSON 序列化与防 XSS Swagger UI 页面渲染。`lin add lin-community/openapi`

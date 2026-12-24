@@ -168,7 +168,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [lin-community/engine-io](https://github.com/lin-community/engine-io) `(pkg)` — 纯 Lin 实现的 Engine.IO v4 服务端传输层：HTTP 长轮询、WebSocket、心跳、二进制消息与 polling 到 WebSocket 升级。`lin add lin-community/engine-io`
 - [lin-community/socket-io](https://github.com/lin-community/socket-io) `(pkg)` — 纯 Lin 实现的 Socket.IO v5 服务端事件层：命名空间、房间、事件、确认回调、二进制事件与确定性 Sans-IO 核心。`lin add lin-community/socket-io`
 - [lin-community/rudp](https://github.com/lin-community/rudp) `(pkg)` — 纯 Lin 可靠 UDP 会话层：无状态 cookie 握手、包确认、可靠/不可靠通道、RTT/RTO、保活、限速与确定性链路模拟器。`lin add lin-community/rudp`
-- [lin-community/smart-socket](https://github.com/lin-community/smart-socket) `(pkg)` — 纯 Lin 高性能 TCP/TLS 会话引擎：Sans-IO 读写缓冲、零拷贝压缩、背压与原子指标快照。`lin add lin-community/smart-socket`
+- [lin-community/smart-socket](https://github.com/lin-community/smart-socket) `(pkg)` — 纯 Lin 高性能 TCP/TLS/UDP 会话引擎：不可变 `SharedBytes` 零拷贝广播、SIMD `ReadBuffer` 扫描、分片有序 UDP 虚拟会话、类型安全 `SwitchableProtocol` 动态协议升级、COW `SessionHub` 快照与原子指标快照。`lin add lin-community/smart-socket`
 - [lin-community/smart-mqtt](https://github.com/lin-community/smart-mqtt) `(pkg)` — 纯 Lin 单二进制轻量 MQTT 3.1.1/5.0 Broker（Mosquitto 平替 + 可内嵌库）：通配符订阅树、`$SYS` 隔离、Retain/遗嘱、TLS 1.3 与 `SharedBytes` 零拷贝扇出。`lin add lin-community/smart-mqtt`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — 基于 OpenSSL 3 与 `std.net` 的 TLS 1.2/1.3 客户端与服务端流，支持证书/主机名校验与 ALPN。`lin add izouxv/lin-tls --as tls`
 - [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — 基于 OpenSSL 3 与 `nghttp2` 的 HTTP/2 与 gRPC（一元及流式）客户端/服务端库，附带 `protoc-gen-lin` 代码生成器。`lin add izouxv/lin-grpc --as grpc`
@@ -464,7 +464,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 ## 实战案例
 
-- [api-gateway-example](https://github.com/lin-community/api-gateway-example) — 基于 `std.http` 与社区包的纯 Lin API 网关实战示例：`router` 路由与中间件、JWT Bearer 鉴权、gzip 响应协商、Prometheus 指标、ULID 请求 ID 与 `.env` 配置。
+- [api-gateway-example](https://github.com/lin-community/api-gateway-example) — 双平面纯 Lin API 网关实战标杆：L7 HTTP 控制平面（`router`、HS256 JWT、智能 gzip、Prometheus、ULID、`.env`）+ L4 TCP 实时推送平面（`smart-socket` `SharedBytes` 零拷贝房间广播）。
 - [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — 企业级全栈 RBAC 后台管理系统：纯 Lin 后端（`web-kit`、`db`、`orm`、`grove`、`xlsx`、`kv`、`sysinfo`、可选 `keyring` 密钥库、`shared-wasm`，可选 MySQL）与 Vue 3 + TypeScript + Vite 单二进制前端托管。
 - [local-ai-desk](https://github.com/lin-community/local-ai-desk) — 跨平台本地 AI RAG + MCP 桌面样板应用（`grove.webview`、`grove-webview`、`dialogs`、`agent`、`vec-index`、`mcp`、`kv`），配 Vue 3 + TypeScript + Vite Lin Cyan Editorial 亮/暗双主题。
 - [ops-tui](https://github.com/lin-community/ops-tui) — 零 FFI 全屏运维监控终端看板（`tui`、`sysinfo`、`grove.http`），内置 Overview/Endpoints/Logs 三视图、Lin Cyan Editorial 主题与 `NO_COLOR` 支持。

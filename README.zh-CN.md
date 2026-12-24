@@ -45,7 +45,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 | [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`（企业级应用骨架）、`openapi`（OpenAPI 3.1 与 Swagger UI）、`graphql`、`tls`（纯 Lin TLS 1.3 与 HTTPS）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | `std.http` 原生 HTTPS 集成 |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`web-api`（浏览器 Web API 命令协议与 JS/WASM 宿主桥接）、`webui`（Signals 响应式、带 Key VDOM 与 SSR 水合）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`png`、`image`（纯 Lin JPEG/WebP）、`qr`、`barcode`（QR V1-40 与 1D 编解码/扫描）、`gltf`（glTF 2.0 / GLB 加载器）、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`（纯 Lin WAV/FLAC/OGG 与 DSP）、`mp3`（纯 Lin MP3 解码）、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`（Vulkan/OpenGL）、`godot`（GDExtension SDK）、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | ffmpeg 绑定 |
-| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mcu-hal`（STM32F4/ESP32-C3/RP2040 HAL）、`mqtt`、`coap`、`modbus`（`@NoGC` RTU/TCP）、`can`（`@NoGC` CAN/CAN-FD 与 DBC）、`tsdb-ring`（`@NoGC` 边缘时序环形缓冲）（见 `LinScope`） | RTOS 绑定、BLE / 传感器库 |
+| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mcu-hal`（STM32F4/ESP32-C3/RP2040 HAL）、`mqtt`、`coap`、`modbus`（`@NoGC` RTU/TCP）、`can`（`@NoGC` CAN/CAN-FD 与 DBC）、`tsdb-ring`（`@NoGC` 边缘时序环形缓冲）（见 `edge-aiot-replay`、`LinScope`） | RTOS 绑定、BLE / 传感器库 |
 | [**安全与密码学**](#安全与密码学) | 🟢 可用 | `std.hash`、`hmac`、`jwt`、`oauth2`（OAuth 2.0 / OIDC）、`auth-extra`（HOTP/TOTP 与 BCrypt 迁移）、`webauthn`、`argon2`、`keyring`、`asn1`（DER/PEM 与 X.509 CSR）、`rsa`（RSA/ECDSA 签名）、`crypto`（AES-GCM、ChaCha20-Poly1305、X25519、Ed25519）、`gm`（国密 SM2/SM3/SM4）、`tlcp`（GM/T 0024）、`pqc`（ML-KEM、ML-DSA、SHA-3）、`tls`（TLS 1.3 与 X.509）、`acme`（ACME v2） | 第三方密码审计、HSM/PKCS#11 |
 | [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`（OpenTelemetry）、`nats`、`kafka`、`amqp`（RabbitMQ）、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`（UDP/DoT/DoH）、`etcd`、`nacos`（Nacos/Consul）、`k8s`、`aws`（SQS/DynamoDB/SES）、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | SSH、Raft 共识 |
 | [**移动应用开发**](#移动应用开发) | 🟡 早期 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`）、`bridge-core`、`android-bridge`（JNI/Kotlin）、`ios-bridge`（Swift/XCFramework）、`ohos-bridge`（ArkTS/NAPI）生成器与起始模板（见 `secure-core-multiplatform`） | 移动端 UI 绑定 / 应用示例 |
@@ -234,7 +234,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| 分布式锁 / Raft 共识 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Distributed+lock+and+Raft) |
+| Raft 共识 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Raft+consensus) |
 | SSH 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SSH+client) |
 
 ---
@@ -270,7 +270,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 - [lin-community/glfw](https://github.com/lin-community/glfw) `(ffi)` — 基于 `std.ffi` 动态加载的 GLFW 3.4 绑定与惯用封装，覆盖跨平台窗口管理、输入回调、剪贴板、多显示器查询与高精度计时。`lin add lin-community/glfw`
 - [lin-community/dialogs](https://github.com/lin-community/dialogs) `(ffi)` — 基于 `std.ffi` 动态加载的跨平台原生文件对话框、消息框、桌面通知与系统托盘绑定库。`lin add lin-community/dialogs`
-- [lin-community/grove-webview](https://github.com/lin-community/grove-webview) `(ffi)` — 面向 `grove.desktop` 的跨平台轻量原生 WebView FFI 插件（WebView2 / WKWebView / WebKit2GTK），基于 `dynload` 动态加载。`lin add lin-community/grove-webview`
+- [lin-community/grove-webview](https://github.com/lin-community/grove-webview) `(ffi)` — 面向 `grove.webview` 的跨平台轻量原生 WebView FFI 插件（WebView2 / WKWebView / WebKit2GTK），基于 `dynload` 动态加载。`lin add lin-community/grove-webview`
 - [lin-community/gui](https://github.com/lin-community/gui) `(pkg)` — 纯 Lin 渲染器无关的即时模式跨平台 GUI 库，内置弹性/网格布局引擎、明暗主题、完整控件集、DrawList 命令流与软件 RGBA 光栅化器。`lin add lin-community/gui`
 - [lin-community/font](https://github.com/lin-community/font) `(pkg)` — 纯 Lin 实现的 TrueType（`glyf`/`loca`）字体解析、字形轮廓提取与确定性抗锯齿软件光栅化库，支持 `cmap` format 4/12 与严格校验。`lin add lin-community/font`
 - [lin-community/text](https://github.com/lin-community/text) `(pkg)` — 纯 Lin 实现的 2D 文本布局与 Skyline 字形图集底座（自动换行、对齐、富文本 span、quad/UV 渲染列表），基于 `font` 包构建。`lin add lin-community/text`
@@ -285,7 +285,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - **`std.ffi`** `(std)` — C ABI 互操作、`@Extern`、`@Export`、`@ReprC` 与 `GcHandle`。
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — 纯 Lin 实现的 2D/3D/4D 向量、3x3/4x4 变换矩阵、四元数与包围盒几何数学库。`lin add lin-community/vecmath`
 - [lin-community/png](https://github.com/lin-community/png) `(pkg)` — 纯 Lin 实现的 PNG 图像编解码库，支持常见 8 位色彩类型与全部 5 种扫描行滤波器。`lin add lin-community/png`
-- [lin-community/image](https://github.com/lin-community/image) `(pkg)` — 纯 Lin 实现的 JPEG（基线）与无损 WebP（VP8L）图像编解码与 RGBA8 像素缓冲处理库。`lin add lin-community/image`
+- [lin-community/image](https://github.com/lin-community/image) `(pkg)` — 纯 Lin 实现的 PNG、JPEG（基线）与无损 WebP（VP8L）图像编解码与 RGBA8 像素缓冲处理库。`lin add lin-community/image`
 - [lin-community/qr](https://github.com/lin-community/qr) `(pkg)` — 纯 Lin 零依赖 ISO/IEC 18004 QR Code 与 Code128 条码编码器，支持 SVG/ASCII/RGBA 输出。`lin add lin-community/qr`
 - [lin-community/barcode](https://github.com/lin-community/barcode) `(pkg)` — 零依赖纯 Lin ZXing 级二维码（V1-40）与 1D 条码（EAN/UPC/Code128/GS1-128/Code39/Code93/ITF/Codabar）编解码引擎，含 SIMD 自适应二值化、透视畸变定位纠错、业务载荷协议与安全 SVG/ASCII/RGBA 渲染器。`lin add lin-community/barcode`
 - [lin-community/gltf](https://github.com/lin-community/gltf) `(pkg)` — 纯 Lin、零依赖的 glTF 2.0 / GLB 静态网格加载器，支持访问器解码、节点变换、PBR 材质、纹理与严格安全上限下的 GPU 无关输出。`lin add lin-community/gltf`
@@ -465,10 +465,11 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 - [api-gateway-example](https://github.com/lin-community/api-gateway-example) — 基于 `std.http` 与社区包的纯 Lin API 网关实战示例：`router` 路由与中间件、JWT Bearer 鉴权、gzip 响应协商、Prometheus 指标、ULID 请求 ID 与 `.env` 配置。
 - [ruoyi-lin](https://github.com/lin-community/ruoyi-lin) — 企业级全栈 RBAC 后台管理系统：纯 Lin 后端（`web-kit`、`db`、`orm`、`grove`、`xlsx`、`kv`、`sysinfo`、可选 `keyring` 密钥库、`shared-wasm`，可选 MySQL）与 Vue 3 + TypeScript + Vite 单二进制前端托管。
-- [local-ai-desk](https://github.com/lin-community/local-ai-desk) — 跨平台本地 AI RAG + MCP 桌面样板应用（`grove.desktop`、`grove-webview`、`dialogs`、`agent`、`vec-index`、`mcp`、`kv`），配 Vue 3 + TypeScript + Vite Lin Cyan Editorial 亮/暗双主题。
+- [local-ai-desk](https://github.com/lin-community/local-ai-desk) — 跨平台本地 AI RAG + MCP 桌面样板应用（`grove.webview`、`grove-webview`、`dialogs`、`agent`、`vec-index`、`mcp`、`kv`），配 Vue 3 + TypeScript + Vite Lin Cyan Editorial 亮/暗双主题。
 - [ops-tui](https://github.com/lin-community/ops-tui) — 零 FFI 全屏运维监控终端看板（`tui`、`sysinfo`、`grove.http`），内置 Overview/Endpoints/Logs 三视图、Lin Cyan Editorial 主题与 `NO_COLOR` 支持。
 - [grove-pulse](https://github.com/lin-community/grove-pulse) — 串联 `grove` 套件的纯 Lin 站点健康巡检标杆示例：HTML SEO/XSS 报告、Canvas PNG 状态卡、终端看板与 Ed25519 签名归档打包器。
 - [secure-core-multiplatform](https://github.com/lin-community/secure-core-multiplatform) — 跨平台密码学核心实战样板（`gm`、`pqc`、`tls`、`kv`、`bridge-core`），覆盖 Android（16KB `.so`）、iOS（`.a`/XCFramework）与 OpenHarmony（`.so`）。
+- [edge-aiot-replay](https://github.com/lin-community/edge-aiot-replay) — 工业边缘 AIoT 回放实战样板：共享 `--bare`/`@NoGC` `modbus`/`can` 解析核、有界 `tsdb-ring` 断网补传、`(deviceId,bootEpoch,seq)` 精确去重与可降级只读诊断。
 - [Lin Arena](https://github.com/mogud/arena)（[在线体验](https://mogud.github.io/arena/)）— 多人太空竞速，浏览器 WASM 客户端与原生 Lin WebSocket 服务器共用同一套飞行模拟逻辑。
 - [Lin Synth](https://github.com/mogud/synth)（[在线体验](https://mogud.github.io/synth/)）— 四轨合成器与步进音序器，桌面端与浏览器共用同一套实时音频内核。
 - [Pixel Studio](https://github.com/mogud/pixel)（[在线体验](https://mogud.github.io/pixel/)）— 浏览器像素画工作室，可在同一份 Lin 源码的 WebAssembly 与 JavaScript 构建间实时切换。

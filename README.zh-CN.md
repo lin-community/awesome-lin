@@ -470,6 +470,12 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 - [grove-pulse](https://github.com/lin-community/grove-pulse) — 串联 `grove` 套件的纯 Lin 站点健康巡检标杆示例：HTML SEO/XSS 报告、Canvas PNG 状态卡、终端看板与 Ed25519 签名归档打包器。
 - [secure-core-multiplatform](https://github.com/lin-community/secure-core-multiplatform) — 跨平台密码学核心实战样板（`gm`、`pqc`、`tls`、`kv`、`bridge-core`），覆盖 Android（16KB `.so`）、iOS（`.a`/XCFramework）与 OpenHarmony（`.so`）。
 - [edge-aiot-replay](https://github.com/lin-community/edge-aiot-replay) — 工业边缘 AIoT 回放实战样板：共享 `--bare`/`@NoGC` `modbus`/`can` 解析核、有界 `tsdb-ring` 断网补传、`(deviceId,bootEpoch,seq)` 精确去重与可降级只读诊断。
+- [voxel-craft](https://github.com/lin-community/voxel-craft) — 纯 Lin 3D 体素沙盒实战案例（`render3d`、贪心网格化、DDA 射线拾取、确定性 WASM 与可选桌面 OpenGL）。
+- [stage3d-sandbox](https://github.com/lin-community/stage3d-sandbox) — 纯 Lin 3D 骨骼地形与物理沙盒实战案例（`render3d`、`physics3d`、`gltf` 蒙皮、BVH 拾取、WASM 与桌面端）。
+- [iron-bastion](https://github.com/lin-community/iron-bastion) — 纯 Lin 可破坏坦克竞技场与双人确定性 WebSocket 帧同步实战案例（`ecs`、`physics2d`、`smart-socket`、回放与 WASM）。
+- [jump-quest](https://github.com/lin-community/jump-quest) — 纯 Lin 2D 精准平台跳跃实战案例，支持土狼时间、跳跃缓冲、幽灵回放与确定性 WASM。
+- [media-pdf-studio](https://github.com/lin-community/media-pdf-studio) — 纯 Lin 多媒体容器、SIMD YUV/缩放与 PDF 检视工作台实战案例（`media`、`pdf`、`pdf-gen`、WASM）。
+- [neon-survivor-2d](https://github.com/lin-community/neon-survivor-2d) — 纯 Lin 2D 弹幕割草生存游戏实战案例，支持千级实体同屏（`ecs`、`draw2d`、`audio-mixer`、确定性 WASM 与桌面端）。
 - [Lin Arena](https://github.com/mogud/arena)（[在线体验](https://mogud.github.io/arena/)）— 多人太空竞速，浏览器 WASM 客户端与原生 Lin WebSocket 服务器共用同一套飞行模拟逻辑。
 - [Lin Synth](https://github.com/mogud/synth)（[在线体验](https://mogud.github.io/synth/)）— 四轨合成器与步进音序器，桌面端与浏览器共用同一套实时音频内核。
 - [Pixel Studio](https://github.com/mogud/pixel)（[在线体验](https://mogud.github.io/pixel/)）— 浏览器像素画工作室，可在同一份 Lin 源码的 WebAssembly 与 JavaScript 构建间实时切换。

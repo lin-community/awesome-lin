@@ -12,10 +12,13 @@
 
 ---
 
-> **使用本蓝图前必读：**
+> **使用本蓝图前必读（分批开放认领与三道防 PR 爆炸闸门）：**
 > - **单库沉淀优先，绝不把通用核埋死在单个案例里**：纵轴 `T1–T8` 的每一项能力均沉淀为严格遵守 `L1 → L4` 无环分层（`scripts/check_lv.py`）的独立社区单库，让横轴 `V1–V8` 多个行业反复复用同一底座，实现乘数效应。
-> - **8 大行业矩阵与 16 个核心旗舰仅为「种子池」，绝非生态天花板**：非常欢迎社区开发者通过 [认领蓝图 / 自由脑补提案 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) **自由脑补并提出任意全新的纯 Lin 单库、垂直行业协议或创新业务场景**！
-> - **先上架索引再入「已有」**：本页列出的是规划与开放认领蓝图（尚未入录 [`README.zh-CN.md`](README.zh-CN.md) 的「已有」表）；所有新包必须在发布并确认上架 [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) 后，再提 PR 收录至首页「已有」。
+> - **分批开放认领（`Phase 3-A` 首批仅开放 12 个最高复用底座单库）**：为防止低质量占位 PR 洪泛与首页画大饼，首批结构化认领**仅开放下方 12 个最高复用底座单库**；其余 `T1–T8` 扩展库与 8 大行业场景（`V1–V8`）定位为 **「长期全景参考池 / 成品 Showcase 展厅（只收已跑通成品，不在 `README.zh-CN.md` 设缺失催交占位表）」**，同时持续欢迎社区通过 [认领蓝图 / 自由脑补提案 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) 自由提案全新单库或行业应用！
+> - **三道防 PR 爆炸闸门**：
+>   1. **先上架索引再提 1 行收录 PR**：必须先发布并确认上架 [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) 索引，才允许向 `awesome-lin` 提交 1 行收录 PR（直接挡掉空壳与假仓）；
+>   2. **先开 Issue 认领 + 强制勾选 5 项硬自检（严禁盲提占位 PR）**：必须先通过 `claim_roadmap.yml` 开 Issue 认领并强制勾选 5 项硬自检（三件套+`--race`、`@Bench`、真实外部对拍或无头 `Mock*`、LV DAG `check_lv.py`、安全合规红线），盲提占位 PR 将被直接关闭；
+>   3. **14 天无可见可编译进展自动释放认领**：连续 **14 天**无可见可编译提交即自动释放认领。
 
 ---
 
@@ -71,9 +74,30 @@ flowchart LR
 
 ---
 
-## 纵轴（`T1–T8`）：开放认领的可复用 LV 单库清单
+## Phase 3-A · 首批开放认领底座单库（仅限 12 个最高复用核心）
 
-全部单库须遵守五层无环架构（`L0 → L1 → L2 → L3 → L4`，可通过 `python3 scripts/check_lv.py` 验证）。`L4` 硬件 FFI 适配库统一基于 `lin-community/dynload >=0.1.5` 并内置确定性无头 `Mock*` 驱动，确保无物理硬件的 CI 100% 绿灯。
+为保证评审质量、避免 PR 爆炸，首批结构化认领**仅开放以下 12 个最高杠杆底座单库**（首页 `README.zh-CN.md` 保持极简高优缺口表，不堆砌占位）：
+
+| # | 单库名 | LV 层级 | 所属域 | 核心可复用能力 | 主要下游复用场景 |
+| :-: | :--- | :---: | :---: | :--- | :--- |
+| **1** | `erasure` | **L1** | `T1` | `@NoGC` SIMD `GF(2^8)` Reed-Solomon 纠删码 + XOR FEC（仅公开数据流） | `lin-s3`、`lin-link`、`iot-media-hub`、`lin-bastion` |
+| **2** | `text-rope` | **L1** | `T1` | Piece Table / Rope O(log N) 大文档文本缓冲核 | `lin-pad`、`lin-workspace`、`lin-office`、`gui-kit`(`CodeEditor`) |
+| **3** | `storage-kit` | **L2** | `T2` | 4KB/8KB Page Cache、CRC32C WAL、崩溃恢复、Segment/Compaction、零 GC 扁平 Arena + Web IndexedDB 适配 | `lindb`、`lin-mq`、`lin-search`、`lin-s3`、`lin-olap`、`lin-tsdb` |
+| **4** | `gui-kit` | **L2** | `T4` | 基于 `gui`/`draw2d`/`font`/`text` 的原生桌面全套 UI 控件与主题 | `lin-bastion`(PC)、`lin-pixel-studio`、`lin-studio-engine`、`lin-card-studio`、`lin-emu`、`lin-pad`、`lin-browser-core` |
+| **5** | `loom-ui` | **L2** | `T4` | 基于 `loom`/`web` 的纯 Lin Web 响应式 UI 组件库与 RBAC 布局 | `lin-bastion`(Web)、`lin-cloud`、`iot-media-hub`、`local-ai-desk`、`lin-workspace`、`lin-smart-home` |
+| **6** | `media-player` | **L2** | `T4` | 纯 Lin `@NoGC` PTS 主时钟同步音视频播放器核（桌面/Web/手机三端） | `iot-media-hub`、三端音乐视频播放器、轻量剪辑、`lin-workspace` |
+| **7** | `vt100` | **L2** | `T5` | VT100 / xterm-256color 终端仿真状态机与网格缓冲核 | `lin-bastion` WebSSH/PC 终端、本地终端与 TUI 工具 |
+| **8** | `geo` | **L2** | `T7` | 坐标投影、GeoHash/H3、R-Tree、MVT 矢量瓦片与路网算路 | `lin-maps-nav`、`lin-commerce-lbs`、海洋 AIS 电子海图 |
+| **9** | `lin-link` | **L3** | `T3` | 纯 Lin ICE-lite/STUN/TURN 打洞 + `rudp`+`smux`+`lz4`+`erasure` FEC + AEAD | `lin-bastion`(模式 B 远控)、`iot-media-hub`、`p2p-sync`、`lin-tunnel` |
+| **10** | `rtsp` | **L3** | `T4` | RTSP/RTMP/RTP/RTCP/SDP/ONVIF/GB/T 28181 推拉流与国标信令 | `iot-media-hub`、`lin-smart-home`、边缘 NVR |
+| **11** | `smartcard` | **L3** | `T8` | 合规全标准 ISO 7816/14443/15693/FeliCa/NDEF/EMV/PBOC/PIV/FIDO2 协议核（严禁破解克隆） | `lin-card-studio`、`lin-bastion` PIV/FIDO2、`lin-kms` 硬件根 |
+| **12** | `serial` | **L4** | `T8` | 基于 `dynload >=0.1.5` 的跨平台 UART/RS-232/RS-485 串口驱动 + 确定性 `MockSerialPort` | 工业 SCADA/Modbus RTU、光储充 EMS、海洋 NMEA、`lin-smart-home` |
+
+---
+
+## 纵轴（`T1–T8`）：长期可复用 LV 单库全景参考池
+
+除上述 Phase 3-A 首批 12 个单库外，其余 `T1–T8` 单库作为**长期架构参考池**（新包须先上架 `linlang-dev/packages` 索引后再提 1 行收录 PR 进入首页 `README.zh-CN.md`）。全部单库须遵守五层无环架构（`L0 → L1 → L2 → L3 → L4`，可通过 `python3 scripts/check_lv.py` 验证）。`L4` 硬件 FFI 适配库统一基于 `lin-community/dynload >=0.1.5` 并内置确定性无头 `Mock*` 驱动，确保无物理硬件的 CI 100% 绿灯。
 
 | 技术能力域 | L1 纯底层（0/极简依赖） | L2 核心引擎与双端 UI 组件库 | L3 领域协议与「可嵌入库+单二进制」核心 | L4 `dynload` 硬件 FFI（含无头 Mock） |
 | :--- | :--- | :--- | :--- | :--- |
@@ -88,7 +112,9 @@ flowchart LR
 
 ---
 
-## 横轴（`V1–V8`）：8 大行业场景种子池
+## 横轴（`V1–V8`）：长期全景参考池 / 成品 Showcase 展厅
+
+> **展厅规则（只收已跑通成品，不设缺失催交占位表）**：以下 8 大行业场景矩阵作为**长期全景参考池与成品 Showcase 展厅**，**不在首页 `README.zh-CN.md` 设立缺失占位表**。无论源自下方种子池还是源自**社区自由脑补的全新行业创意**，只要基于可复用 `T1–T8` 单库跑通并满足 6 条硬验收标准，均欢迎以成品形式入驻 Showcase Projects！
 
 以下场景全部通过组装上述 `T1–T8` 单库实现，覆盖 **6 端全景（云端服务端 Native · 边缘/CDN/Serverless · Web `loom-ui`/WASM · 原生桌面 `gui-kit` · 手机三端 Android/iOS/OHOS · 嵌入式裸机 MCU）**：
 

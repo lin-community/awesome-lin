@@ -12,10 +12,13 @@ English | [简体中文](ROADMAP.zh-CN.md)
 
 ---
 
-> **How to use this roadmap:**
+> **How to use this roadmap (Staged Claims & Anti-PR-Flood Governance):**
 > - **Build reusable libraries first — never trap general-purpose cores inside a single showcase.** Every capability along the vertical axis (`T1–T8`) belongs to a clean `L1 → L4` single-purpose package with zero circular dependencies, so multiple industries (`V1–V8`) compose and amplify the same foundation.
-> - **The 8 industry matrices & 16 flagship seeds below are a starting seed pool, NOT a ceiling.** Community contributors are warmly encouraged to **brainstorm and propose brand-new pure-Lin libraries, niche protocols, or vertical applications** using the [Roadmap Claim / Free Proposal template](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml).
-> - **Registry-first discipline:** Items listed here are roadmap targets (not yet listed as `Available` in [`README.md`](README.md)). A package moves to `Available` in `README.md` only **after** it is published and indexed on [`linlang-dev/packages`](https://linlang-dev.github.io/packages/).
+> - **Staged Opening (`Phase 3-A` First Batch = 12 Libraries Only):** To prevent low-quality placeholder PR floods, active roadmap claiming opens in controlled waves — **Phase 3-A opens only the 12 highest-reuse foundation libraries below**. All other `T1–T8` libraries and the 8 industry matrices (`V1–V8`) serve as a **Long-Term Reference Pool / Finished Showcase Gallery** (accepting runnable finished products only — no Wanted placeholder tables in `README.md`), while community contributors remain warmly welcome to **brainstorm and propose brand-new ideas** via the [Roadmap Claim / Free Proposal issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml).
+> - **Three Anti-PR-Flood Gates:**
+>   1. **Registry-First (1-Line Listing PR Only):** Publish and confirm indexing on [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) **before** opening a 1-line listing PR to `awesome-lin` (blocks empty shells);
+>   2. **Issue Claim + 5 Mandatory Hard Self-Checks (No Blind Placeholder PRs):** Open an issue via `claim_roadmap.yml` and check all 5 hard self-checks (`fmt`/`check`/`test --race`, `@Bench`, real external interop or headless `Mock*`, LV DAG `check_lv.py`, safety/compliance redlines) before starting — blind placeholder PRs are rejected;
+>   3. **14-Day Auto-Release Rule:** Claims with no visible, compilable progress for **14 days** are automatically reopened.
 
 ---
 
@@ -71,9 +74,30 @@ flowchart LR
 
 ---
 
-## Vertical Axis (`T1–T8`): Claimable Reusable LV Libraries
+## Phase 3-A · First Open Claim Batch (12 Highest-Reuse Foundation Libraries)
 
-All libraries must follow the five-layer DAG (`L0 → L1 → L2 → L3 → L4`, zero cycles, verified via `python3 scripts/check_lv.py`). FFI hardware adapters in `L4` must use `lin-community/dynload >=0.1.5` and include a deterministic headless `Mock*` implementation so CI passes without physical hardware.
+Only these **12 high-leverage foundation libraries** are open for structured Phase 3-A roadmap claims (keeping review quality high and avoiding PR sprawl; `README.md` Wanted tables stay minimal):
+
+| # | Library | LV Layer | Domain | Core Reusable Capability | Primary Downstream Consumers |
+| :-: | :--- | :---: | :---: | :--- | :--- |
+| **1** | `erasure` | **L1** | `T1` | `@NoGC` SIMD `GF(2^8)` Reed-Solomon erasure coding + XOR FEC (public data streams only) | `lin-s3`, `lin-link`, `iot-media-hub`, `lin-bastion` |
+| **2** | `text-rope` | **L1** | `T1` | Piece Table / Rope O(log N) large-document text buffer | `lin-pad`, `lin-workspace`, `lin-office`, `gui-kit` (`CodeEditor`) |
+| **3** | `storage-kit` | **L2** | `T2` | 4KB/8KB Page Cache, CRC32C WAL, crash recovery, Segment/Compaction, zero-GC flat Arena + Web IndexedDB adapter | `lindb`, `lin-mq`, `lin-search`, `lin-s3`, `lin-olap`, `lin-tsdb` |
+| **4** | `gui-kit` | **L2** | `T4` | Native desktop UI widget kit & themes on `gui`/`draw2d`/`font`/`text` | `lin-bastion` (PC), `lin-pixel-studio`, `lin-studio-engine`, `lin-card-studio`, `lin-emu`, `lin-pad`, `lin-browser-core` |
+| **5** | `loom-ui` | **L2** | `T4` | Pure-Lin reactive Web UI kit & RBAC layout on `loom`/`web` | `lin-bastion` (Web), `lin-cloud`, `iot-media-hub`, `local-ai-desk`, `lin-workspace`, `lin-smart-home` |
+| **6** | `media-player` | **L2** | `T4` | Pure-Lin `@NoGC` PTS master-clock A/V player core (desktop/Web/mobile) | `iot-media-hub`, NLE / music-video player, `lin-workspace` |
+| **7** | `vt100` | **L2** | `T5` | VT100 / xterm-256color terminal emulator state machine & grid buffer | `lin-bastion` WebSSH/PC terminal, local terminal & TUI tools |
+| **8** | `geo` | **L2** | `T7` | Coordinate projections, GeoHash/H3, R-Tree, MVT vector tiles & road routing | `lin-maps-nav`, `lin-commerce-lbs`, Marine AIS charts |
+| **9** | `lin-link` | **L3** | `T3` | Pure-Lin ICE-lite/STUN/TURN NAT traversal + `rudp`+`smux`+`lz4`+`erasure` FEC + AEAD | `lin-bastion` (Mode B remote desktop), `iot-media-hub`, `p2p-sync`, `lin-tunnel` |
+| **10** | `rtsp` | **L3** | `T4` | RTSP/RTMP/RTP/RTCP/SDP/ONVIF/GB28181 ingest & streaming codec | `iot-media-hub`, `lin-smart-home`, edge NVR |
+| **11** | `smartcard` | **L3** | `T8` | Standards-compliant ISO 7816/14443/15693/FeliCa/NDEF/EMV/PBOC/PIV/FIDO2 core (no cracking/cloning) | `lin-card-studio`, `lin-bastion` PIV/FIDO2, `lin-kms` hardware root |
+| **12** | `serial` | **L4** | `T8` | Cross-platform UART/RS-232/RS-485 via `dynload >=0.1.5` + deterministic `MockSerialPort` | Industrial SCADA/Modbus RTU, Solar EMS, Marine NMEA, `lin-smart-home` |
+
+---
+
+## Vertical Axis (`T1–T8`): Full Long-Term Reusable LV Library Reference Pool
+
+Beyond the 12 Phase 3-A libraries above, all remaining `T1–T8` libraries below form our **long-term architectural reference pool** (published libraries enter `README.md` only after indexing on `linlang-dev/packages`). All libraries must follow the five-layer DAG (`L0 → L1 → L2 → L3 → L4`, zero cycles, verified via `python3 scripts/check_lv.py`). FFI hardware adapters in `L4` must use `lin-community/dynload >=0.1.5` and include a deterministic headless `Mock*` implementation so CI passes without physical hardware.
 
 | Domain | L1 Pure Primitives (`0`/minimal deps) | L2 Core Engines & Dual-UI Kits | L3 Domain Protocols & Embeddable Service Cores | L4 `dynload` Hardware FFI (with Headless Mock) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -88,7 +112,9 @@ All libraries must follow the five-layer DAG (`L0 → L1 → L2 → L3 → L4`, 
 
 ---
 
-## Horizontal Axis (`V1–V8`): Industry Scenario Seed Pool
+## Horizontal Axis (`V1–V8`): Long-Term Reference Pool & Finished Showcase Gallery
+
+> **Gallery Policy (No Placeholder Tables):** The 8 industry scenario matrices below are a **Long-Term Reference Pool & Finished Showcase Gallery** — they are **not** listed as Wanted placeholder tables in `README.md`. Any finished, runnable end-to-end project (from this seed pool or from a **brand-new community brainstorm**) that composes reusable `T1–T8` libraries and passes the 6 acceptance criteria is welcome to join Showcase Projects!
 
 All scenarios below compose the reusable `T1–T8` libraries above and target 6 platforms (**Server Native · Edge/CDN/Serverless · Web `loom-ui`/WASM · Desktop `gui-kit` · Mobile Android/iOS/OHOS · Bare-Metal MCU**).
 

@@ -9,7 +9,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-[**官网**](https://linlang-dev.github.io/lin/) · [**用户手册**](https://linlang-dev.github.io/lin/guide/) · [**API 文档**](https://linlang-dev.github.io/lin/docs/) · [**包索引**](https://linlang-dev.github.io/packages/) · [**缺失项 / 认领**](https://github.com/lin-community/awesome-lin/issues)
+[**官网**](https://linlang-dev.github.io/lin/) · [**用户手册**](https://linlang-dev.github.io/lin/guide/) · [**API 文档**](https://linlang-dev.github.io/lin/docs/) · [**包索引**](https://linlang-dev.github.io/packages/) · [**双维蓝图**](ROADMAP.zh-CN.md) · [**缺失项 / 认领**](https://github.com/lin-community/awesome-lin/issues)
 
 [English](README.md) | 简体中文
 
@@ -520,7 +520,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 
 ## 如何参与贡献
 
-1. **挑选或提出项目**：浏览上方的「缺失 / 求补全」表格，或提交一个 [Wanted Package Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml)。
+1. **挑选或提出项目**：浏览上方的「缺失 / 求补全」表格或 [**纵横双维能力网蓝图（`T1–T8 × V1–V8`）**](ROADMAP.zh-CN.md)（可复用 LV 单库 + 8 大行业种子池），然后提交一个 [Wanted Package Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml) 或 [认领蓝图 / 自由脑补提案 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml)（非常欢迎跳出种子池自由提案新库或新业务场景！）。
 2. **认领任务**：在对应 Issue 下回复并附上你的仓库链接。认领后若 **14 天**内无可见代码或进展，可能会重新开放给其他贡献者。
 3. **开发并发布**：编写测试并通过 `lin test`，运行 `lin publish --dry-run` 验证后发布到 [`packages`](https://linlang-dev.github.io/packages/)。
 4. **更新清单**：提一个简短 PR，将条目从「缺失 / 求补全」移到「已有」（欢迎同步更新 `README.md` 与 `README.zh-CN.md`）。

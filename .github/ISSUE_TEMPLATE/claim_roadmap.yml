@@ -1,0 +1,81 @@
+name: Roadmap Claim / Free Proposal (2D Capability Mesh)
+description: Claim a T1-T8 library or V1-V8 industry scenario from ROADMAP.md, or propose a brand-new library/application idea.
+title: "Roadmap: "
+labels: ["roadmap", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the **Lin Community 2D Capability Mesh (`T1-T8 x V1-V8`)**!
+        The 8 industry matrices & 16 flagship seeds in `ROADMAP.md` / `ROADMAP.zh-CN.md` are a starting seed pool — you are warmly encouraged to either **claim an existing item** or **brainstorm a brand-new library or industry scenario**.
+        Please note our **14-day auto-release rule** (claims with no visible commits/updates for 14 days may be reopened) and **registry-first rule** (publish to `linlang-dev/packages` before moving to `Available` in `README`).
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Submission Mode / 提交模式
+      options:
+        - "Claim an existing ROADMAP single-purpose library (T1-T8)"
+        - "Claim an existing ROADMAP industry flagship scenario (V1-V8)"
+        - "Community Free Proposal: brand-new reusable library"
+        - "Community Free Proposal: brand-new industry scenario / application"
+    validations:
+      required: true
+  - type: input
+    id: target_name
+    attributes:
+      label: Package / Scenario Name (目标单库或场景名称)
+      description: Lowercase repository/package name if applicable (e.g. `erasure`, `storage-kit`, `lin-edge`, or your new proposal name).
+      placeholder: "e.g. storage-kit or my-new-lin-pkg"
+    validations:
+      required: true
+  - type: dropdown
+    id: domain_layer
+    attributes:
+      label: Technical Domain & LV Layer (所属能力域与 LV 层级)
+      options:
+        - "L1 Pure Primitive (zero/minimal deps, @NoGC-first)"
+        - "L2 Core Engine / Dual-UI Kit (pure-Lin facade)"
+        - "L3 Domain Protocol / Embeddable Service Core"
+        - "L4 Hardware FFI Adapter (dynload >=0.1.5 + headless Mock)"
+        - "Showcase / End-to-End Industry Composition (V1-V8 or New Vertical)"
+    validations:
+      required: true
+  - type: textarea
+    id: reuse_plan
+    attributes:
+      label: Reusable Dependencies & Deduplication Plan (复用既有单库与去重说明)
+      description: Which existing L0-L3 libraries will this build on? If proposing a new item, explain why it does not duplicate an existing package.
+      placeholder: |
+        - Builds on: ...
+        - Deduplication / scope boundary: ...
+    validations:
+      required: true
+  - type: textarea
+    id: mvp_and_interop
+    attributes:
+      label: MVP Scope & Real-World Interop Plan (MVP 范围与真实外部工具/标准向量对拍方案)
+      description: Outline concrete v0.1 deliverables, explicit non-goals, and the external tools or published RFC/ISO/NIST/open-source vectors used for verification.
+      placeholder: |
+        - Must support (v0.1): ...
+        - Explicit non-goals: ...
+        - Real-world interop / test vectors: ...
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Repository URL (optional at proposal time; required once claiming)
+      placeholder: "https://github.com/<owner>/<repo>"
+    validations:
+      required: false
+  - type: checkboxes
+    id: redlines
+    attributes:
+      label: Engineering, Compliance & Governance Checklist (必选承诺)
+      options:
+        - label: "I agree to the 6 acceptance criteria in ROADMAP.md (fmt/check/test --race 0w, LV layering check_lv.py, @Bench, bilingual README, zero path = deps / zero local absolute paths)."
+          required: true
+        - label: "I agree to the safety & compliance redlines: zero benchmark cheating, overflow-safe pointer bounds, constant-time crypto without secret-indexed tables, NO unauthorized smartcard/NFC cracking or cloning, NO claim of ISO 26262 ASIL-D certification for automotive prototypes, and NO commercial copyrighted ROMs/BIOS."
+          required: true
+        - label: "I understand the 14-day inactivity auto-release policy and that packages must be indexed on linlang-dev/packages before being added to Available in README."
+          required: true

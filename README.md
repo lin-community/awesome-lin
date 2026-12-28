@@ -9,7 +9,7 @@ A curated list of **Lin** packages, tools, showcase projects, and **missing ecos
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-[**Website**](https://linlang-dev.github.io/lin/) · [**User Guide**](https://linlang-dev.github.io/lin/guide/) · [**API Docs**](https://linlang-dev.github.io/lin/docs/) · [**Package Index**](https://linlang-dev.github.io/packages/) · [**Wanted Issues**](https://github.com/lin-community/awesome-lin/issues)
+[**Website**](https://linlang-dev.github.io/lin/) · [**User Guide**](https://linlang-dev.github.io/lin/guide/) · [**API Docs**](https://linlang-dev.github.io/lin/docs/) · [**Package Index**](https://linlang-dev.github.io/packages/) · [**2D Roadmap**](ROADMAP.md) · [**Wanted Issues**](https://github.com/lin-community/awesome-lin/issues)
 
 English | [简体中文](README.zh-CN.md)
 
@@ -520,7 +520,7 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 
 ## How to Contribute
 
-1. **Pick or propose an item:** Browse the `Wanted` tables above or open a [Wanted Package issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml).
+1. **Pick or propose an item:** Browse the `Wanted` tables above or our [**2D Capability Mesh Roadmap (`T1–T8 × V1–V8`)**](ROADMAP.md) (reusable LV libraries + 8 industry seed pools), then open a [Wanted Package issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml) or a [Roadmap Claim / Free Proposal issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) (brand-new ideas outside the seed pool are always welcome!).
 2. **Claim it:** Comment on the issue with your repository link. Claims inactive for **14 days** without visible code/updates may be reopened so others can jump in.
 3. **Build & publish:** Write tests (`lin test`), test `lin publish --dry-run`, and publish to [`packages`](https://linlang-dev.github.io/packages/).
 4. **Update the list:** Open a short PR moving the entry from `Wanted` to `Available` in `README.md` (and `README.zh-CN.md` if you'd like).

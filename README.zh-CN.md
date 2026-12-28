@@ -202,6 +202,9 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/socket-io](https://github.com/lin-community/socket-io) `(pkg)` — 纯 Lin 实现的 Socket.IO v5 服务端事件层：命名空间、房间、事件、确认回调、二进制事件与确定性 Sans-IO 核心。`lin add lin-community/socket-io`
 - [lin-community/rudp](https://github.com/lin-community/rudp) `(pkg)` — 纯 Lin 可靠 UDP 会话层：无状态 cookie 握手、包确认、可靠/不可靠通道、RTT/RTO、保活、限速与确定性链路模拟器。`lin add lin-community/rudp`
 - [lin-community/smart-socket](https://github.com/lin-community/smart-socket) `(pkg)` — 纯 Lin 高性能 TCP/TLS/UDP 会话引擎：不可变 `SharedBytes` 零拷贝广播、SIMD `ReadBuffer` 扫描、分片有序 UDP 虚拟会话、类型安全 `SwitchableProtocol` 动态协议升级、COW `SessionHub` 快照与原子指标快照。`lin add lin-community/smart-socket`
+- [lin-community/smux](https://github.com/lin-community/smux) `(pkg)` — 纯 Lin 实现的流多路复用协议库，线格式严格兼容 `xtaci/smux` v1/v2，支持 `std.io` 流契约、心跳保活与 v2 窗口流控。`lin add lin-community/smux`
+- [lin-community/ip-trie](https://github.com/lin-community/ip-trie) `(pkg)` — 基于扁平 Arena 的纯 Lin 双栈 IPv4/IPv6 CIDR 最长前缀匹配树，查询路径零堆分配。`lin add lin-community/ip-trie`
+- [lin-community/mmdb](https://github.com/lin-community/mmdb) `(pkg)` — 纯 Lin MaxMind DB（`.mmdb`）GeoIP 解析器，支持 24/28/32 位记录、IPv6 树内 IPv4 查询与防环限深指针解码。`lin add lin-community/mmdb`
 - [lin-community/smart-mqtt](https://github.com/lin-community/smart-mqtt) `(pkg)` — 纯 Lin 单二进制轻量 MQTT 3.1.1/5.0 Broker（Mosquitto 平替 + 可内嵌库）：通配符订阅树、`$SYS` 隔离、Retain/遗嘱、TLS 1.3 与 `SharedBytes` 零拷贝扇出。`lin add lin-community/smart-mqtt`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — 基于 OpenSSL 3 与 `std.net` 的 TLS 1.2/1.3 客户端与服务端流，支持证书/主机名校验与 ALPN。`lin add izouxv/lin-tls --as tls`
 - [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — 基于 OpenSSL 3 与 `nghttp2` 的 HTTP/2 与 gRPC（一元及流式）客户端/服务端库，附带 `protoc-gen-lin` 代码生成器。`lin add izouxv/lin-grpc --as grpc`
@@ -399,6 +402,8 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/argon2](https://github.com/lin-community/argon2) `(pkg)` — 纯 Lin 实现的 RFC 9106 Argon2id/Argon2i/Argon2d 密码哈希与 PHC 字符串格式库。`lin add lin-community/argon2`
 - [lin-community/gm](https://github.com/lin-community/gm) `(pkg)` — 纯 Lin 国密套件（SM2、SM3、SM4），支持 HMAC/PBKDF2/HKDF-SM3、SM4 ECB/CBC/CTR/GCM 与 SM2 签名加密。`lin add lin-community/gm`
 - [lin-community/pqc](https://github.com/lin-community/pqc) `(pkg)` — 纯 Lin 后量子密码库：FIPS 202（SHA-3、SHAKE）、FIPS 203（ML-KEM-512/768/1024）与 FIPS 204（ML-DSA-44/65/87）。`lin add lin-community/pqc`
+- [lin-community/blake3](https://github.com/lin-community/blake3) `(pkg)` — 纯 Lin 实现的 BLAKE3 密码学哈希、带密钥哈希、XOF 与密钥派生库，热路径 `@NoGC` 零堆分配。`lin add lin-community/blake3`
+- [lin-community/hpke](https://github.com/lin-community/hpke) `(pkg)` — 纯 Lin 实现的 RFC 9180 混合公钥加密（HPKE）库，支持 DHKEM(X25519, HKDF-SHA256) 与 AES-GCM / ChaCha20-Poly1305。`lin add lin-community/hpke`
 - [lin-community/oauth2](https://github.com/lin-community/oauth2) `(pkg)` — 纯 Lin 实现的 Sans-IO OAuth 2.0（RFC 6749 / PKCE / RFC 8628）与 OIDC Core 客户端，内置 JWKS 缓存、ID Token 全量校验与 TLS 1.3 HTTPS 传输层。`lin add lin-community/oauth2`
 - [lin-community/auth-extra](https://github.com/lin-community/auth-extra) `(pkg)` — 纯 Lin 实现的 RFC 4226/6238 HOTP/TOTP（含 Base32、`otpauth://` URI、恢复码）与遗留 OpenBSD BCrypt 迁移助手。`lin add lin-community/auth-extra`
 - [lin-community/asn1](https://github.com/lin-community/asn1) `(pkg)` — 纯 Lin 零依赖严格 ASN.1 DER/PEM 编解码器，基于扁平 Arena TLV，内置常用 OID，支持 X.509 v3 证书摘要与 PKCS#10 CSR 构建。`lin add lin-community/asn1`

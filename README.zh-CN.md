@@ -71,27 +71,29 @@ L0  官方底座（core / std）
     ═══ 兼容 Trait 契约墙（std.io.Reader/Writer、Codec、DbDriver、ImageCodec、Compressor）═══
 
 L1  准标准纯底层（零/极简依赖、纯 Lin、优先 @NoGC、API 对齐 std 风格）
-    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes
+    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, json-schema
     • 数据格式与压缩：toml, yaml, csv, xml, msgpack, protobuf, gzip, lz4, brotli, zstd-pure, tar, zip
-    • 密码扩展与算法：asn1, pqc, argon2, gm, vecmath, linalg, noise, pathfinding, ecs
+    • 密码扩展与算法：asn1, pqc, argon2, gm, blake3, hpke, ip-trie, vecmath, linalg, noise, pathfinding, ecs
     • 并发与元编程基础：cache, resilience, supervisor, gen-kit, bridge-core
 
 L2  核心引擎与统一抽象层（L3 唯一稳定依赖面，下层可热插拔 纯Lin / std / FFI）
-    • 连接与传输引擎：smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp
-    • 数据存储门面：db (postgres/mysql/sqlite), sql-builder, orm, kv, vec-index, dataframe
-    • 多媒体/图形/UI 门面：image (jpeg/webp), audio (audio-mixer, miniaudio/openal), media, draw2d, font, text, gui, render3d, physics2d, physics3d
-    • 前端与端侧桥接：web -> loom; bridge-core -> ios-bridge, android-bridge, ohos-bridge
+    • 连接与传输引擎：smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp, smux
+    • 数据存储门面：db (DbDriver 契约), sql-builder, orm, kv, vec-index, dataframe
+    • 多媒体/图形/UI 门面：image (ImageCodec 契约), audio (AudioCodec 契约), audio-mixer, media, mp3, draw2d, font, text, gui, gltf, render3d, physics2d, physics3d
+    • 前端与端侧桥接：web -> loom; ios-bridge, android-bridge, ohos-bridge (实现 bridge-core)
     • 开箱扩展套件：grove
 
 L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
-    • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io
-    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, table, progress, prompt, tui, llm, mcp, agent, tiktoken, openapi, json-schema, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit, router
-    • 游戏/边缘与单机服务：anim, input, tilemap, replay, gltf, mp3, tsdb-ring, mcu-hal, smart-mqtt
+    • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io, mmdb
+    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, prompt, tui, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
+    • 游戏/边缘与单机服务：anim, input, tilemap, replay, tsdb-ring, mcu-hal, smart-mqtt
 
 L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
-    • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime
+    • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, dts, lin-tls, lin-grpc
     • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
+
+> **FFI 扫描豁免与同层依赖铁律**：`web` 使用 `@Extern("__lin_web_*")` 做 JS/WASM 宿主互操作，不属于 C 动态库 FFI；`bindgen` 与 `lin-audit` 仅在代码生成模板或审计规则字符串中包含 FFI 关键字，二者均保持纯 Lin。同层模块严禁双向互引或成环，共享逻辑必须下沉至更低层底座，单向同层边须严格遵循「高抽象 → 低抽象」（可通过 `python3 scripts/check_lv.py --root ..` 校验）。
 
 ---
 

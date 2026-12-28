@@ -71,27 +71,29 @@ L0  Official Foundation (core / std)
     === Compatibility Trait Wall (std.io.Reader/Writer, Codec, DbDriver, ImageCodec, Compressor) ===
 
 L1  Quasi-Standard Pure Foundations (zero/minimal deps, pure-Lin, @NoGC-first, std-aligned APIs)
-    * Identifiers / numeric / time / text: url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes
+    * Identifiers / numeric / time / text: url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, json-schema
     * Data formats & compression: toml, yaml, csv, xml, msgpack, protobuf, gzip, lz4, brotli, zstd-pure, tar, zip
-    * Crypto extensions & core algorithms: asn1, pqc, argon2, gm, vecmath, linalg, noise, pathfinding, ecs
+    * Crypto extensions & core algorithms: asn1, pqc, argon2, gm, blake3, hpke, ip-trie, vecmath, linalg, noise, pathfinding, ecs
     * Concurrency & metaprogramming core: cache, resilience, supervisor, gen-kit, bridge-core
 
 L2  Core Engines & Unified Abstraction Facades (stable surface for L3; swappable pure-Lin / std / FFI underneath)
-    * Connection & transport engines: smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp
-    * Storage facades: db (postgres/mysql/sqlite), sql-builder, orm, kv, vec-index, dataframe
-    * Media / graphics / UI facades: image (jpeg/webp), audio (audio-mixer, miniaudio/openal), media, draw2d, font, text, gui, render3d, physics2d, physics3d
-    * Web & mobile bridges: web -> loom; bridge-core -> ios-bridge, android-bridge, ohos-bridge
+    * Connection & transport engines: smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp, smux
+    * Storage facades: db (DbDriver contract), sql-builder, orm, kv, vec-index, dataframe
+    * Media / graphics / UI facades: image (ImageCodec contract), audio (AudioCodec contract), audio-mixer, media, mp3, draw2d, font, text, gui, gltf, render3d, physics2d, physics3d
+    * Web & mobile bridges: web -> loom; ios-bridge, android-bridge, ohos-bridge (impl bridge-core)
     * Batteries-included suite: grove
 
 L3  Domain Protocols & Application Libraries (built strictly on L0 + L2 compatible interfaces)
-    * Databases / messaging / cloud: redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io
-    * Docs / terminal / AI / web apps: markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, table, progress, prompt, tui, llm, mcp, agent, tiktoken, openapi, json-schema, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit, router
-    * Games / edge / standalone services: anim, input, tilemap, replay, gltf, mp3, tsdb-ring, mcu-hal, smart-mqtt
+    * Databases / messaging / cloud: redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io, mmdb
+    * Docs / terminal / AI / web apps: markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, prompt, tui, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
+    * Games / edge / standalone services: anim, input, tilemap, replay, tsdb-ring, mcu-hal, smart-mqtt
 
 L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for optional native acceleration)
-    * FFI bindings (dynload-backed): dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime
+    * FFI bindings (dynload-backed): dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, dts, lin-tls, lin-grpc
     * Tooling / IDE / ecosystem repos: tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
+
+> **FFI scan exemptions & intra-layer dependency rules:** `web` uses `@Extern("__lin_web_*")` for JS/WASM host interop rather than native C FFI; `bindgen` and `lin-audit` only reference FFI keywords inside code-generation templates or audit rule strings and remain pure-Lin. Within the same layer, mutual imports and cycles are forbidden, shared logic must sink to a lower-layer base, and unidirectional intra-layer edges must strictly flow from higher to lower abstraction (verify with `python3 scripts/check_lv.py --root ..`).
 
 ---
 

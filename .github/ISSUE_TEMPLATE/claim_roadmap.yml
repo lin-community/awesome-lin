@@ -7,16 +7,15 @@ body:
     attributes:
       value: |
         Welcome to the **Lin Community 2D Capability Mesh (`T1-T8 x V1-V8`)**!
-        - **Phase 3-A First Open Claim Batch:** Structured claims are currently open for the **12 highest-reuse foundation libraries** (`erasure`, `text-rope`, `storage-kit`, `gui-kit`, `loom-ui`, `media-player`, `vt100`, `geo`, `lin-link`, `rtsp`, `smartcard`, `serial`).
-        - **Long-Term Reference Pool & Finished Showcase Gallery:** All other `T1-T8` items & `V1-V8` industry scenarios accept runnable finished products (no placeholder tables in `README`), and **brand-new community free proposals** are always welcome!
-        - **Three Anti-PR-Flood Gates:** (1) Publish & index on `linlang-dev/packages` BEFORE opening a 1-line `awesome-lin` listing PR; (2) Claim via this issue with all **5 mandatory hard self-checks** — blind placeholder PRs are closed; (3) **14-day auto-release** for claims with no visible compilable commits.
+        - **Unlimited Parallel Open Claiming (No Quotas, No Artificial Timelines):** Claim **any** `T1-T8` reusable library, **any** `V1-V8` industry scenario, or **brainstorm a brand-new library/application** — hundreds of contributors can build in parallel!
+        - **Three Objective Quality Gates (Anti-PR-Flood by Quality, Not Quotas):** (1) Publish & index on `linlang-dev/packages` BEFORE opening a 1-line `awesome-lin` listing PR; (2) Claim via this issue with all **5 mandatory hard self-checks** — blind placeholder PRs are closed; (3) **14-day auto-release** for claims with no visible compilable commits.
   - type: dropdown
     id: mode
     attributes:
       label: Submission Mode / 提交模式
       options:
-        - "Claim a Phase 3-A First-Batch foundation library (1 of 12 open libraries)"
-        - "Submit a finished Showcase / Long-Term Pool project (V1-V8)"
+        - "Claim any T1-T8 reusable LV library from ROADMAP (unlimited parallel)"
+        - "Claim / submit any V1-V8 industry scenario or finished Showcase"
         - "Community Free Proposal: brand-new reusable library"
         - "Community Free Proposal: brand-new industry scenario / application"
     validations:

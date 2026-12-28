@@ -63,13 +63,35 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 ## Ecosystem Layering
 
-To keep the ecosystem cohesive without duplicate effort, community packages follow a five-layer architecture (`L0`–`L4`):
+To keep the ecosystem cohesive without duplicate effort, community packages follow a five-layer architecture (`L0`–`L4`). Pure low-level libraries in `L1` stay `std`-aligned and can either remain standalone or be folded into `std` / `grove` later; upper layers in `L3` build strictly on compatible `L0` + `L2` interfaces:
 
-- **L0 · Official Foundation (`core` / `std`)** — Built-in primitives, hardware-accelerated `std.crypto`/`std.tls`, I/O, HTTP, JSON, `serde`, and compiler tools (`lin audit`, `lint`, `fix`, `spec`, `semver-check`).
-- **L1 · Quasi-Standard Pure Foundations** — Zero/minimal-dependency pure-Lin building blocks aligned with `std` conventions (`url`, `uuid`, `toml`, `yaml`, `gzip`, `lz4`, `asn1`, `pqc`, `argon2`, `regex`, etc.).
-- **L2 · Core Engines & Compatibility Facades** — Stable trait boundaries shielding upper layers from pure-Lin vs `std` vs FFI swaps (`smart-socket`, `tls`, `ws`, `grpc`, `db`, `image`, `audio`, `loom`, `bridge-core`, `grove`).
-- **L3 · Domain Protocols & Applications** — Business-level protocols, cloud SDKs, CLI/TUI, AI, and web app frameworks built strictly on `L0` + `L2` interfaces.
-- **L4 · FFI Bindings & Tooling/IDE** — Native C/GPU/media bindings (`dynload`-backed) isolated from pure-Lin packages, plus editors and CLI tooling.
+```text
+L0  Official Foundation (core / std)
+    -- core.{alloc,simd,bits,audit} / std.{io,net,crypto,tls,http,json,serde,testing}
+    === Compatibility Trait Wall (std.io.Reader/Writer, Codec, DbDriver, ImageCodec, Compressor) ===
+
+L1  Quasi-Standard Pure Foundations (zero/minimal deps, pure-Lin, @NoGC-first, std-aligned APIs)
+    * Identifiers / numeric / time / text: url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes
+    * Data formats & compression: toml, yaml, csv, xml, msgpack, protobuf, gzip, lz4, brotli, zstd-pure, tar, zip
+    * Crypto extensions & core algorithms: asn1, pqc, argon2, gm, vecmath, linalg, noise, pathfinding, ecs
+    * Concurrency & metaprogramming core: cache, resilience, supervisor, gen-kit, bridge-core
+
+L2  Core Engines & Unified Abstraction Facades (stable surface for L3; swappable pure-Lin / std / FFI underneath)
+    * Connection & transport engines: smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp
+    * Storage facades: db (postgres/mysql/sqlite), sql-builder, orm, kv, vec-index, dataframe
+    * Media / graphics / UI facades: image (jpeg/webp), audio (audio-mixer, miniaudio/openal), media, draw2d, font, text, gui, render3d, physics2d, physics3d
+    * Web & mobile bridges: web -> loom; bridge-core -> ios-bridge, android-bridge, ohos-bridge
+    * Batteries-included suite: grove
+
+L3  Domain Protocols & Application Libraries (built strictly on L0 + L2 compatible interfaces)
+    * Databases / messaging / cloud: redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io
+    * Docs / terminal / AI / web apps: markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, table, progress, prompt, tui, llm, mcp, agent, tiktoken, openapi, json-schema, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit, router
+    * Games / edge / standalone services: anim, input, tilemap, replay, gltf, mp3, tsdb-ring, mcu-hal, smart-mqtt
+
+L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for optional native acceleration)
+    * FFI bindings (dynload-backed): dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime
+    * Tooling / IDE / ecosystem repos: tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
+```
 
 ---
 

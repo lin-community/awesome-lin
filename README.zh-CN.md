@@ -63,13 +63,35 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 ## 生态分层
 
-为避免重复造轮子并保持长期兼容，社区生态按五层架构（`L0`–`L4`）协同演进：
+为避免重复造轮子并保持长期兼容，社区生态按五层架构（`L0`–`L4`）协同演进。`L1` 纯底层保持对齐 `std` 风格，既可长期独立维护，也可按需吸纳进 `std` / `grove`；`L3` 上层一律基于 `L0` + `L2` 兼容接口构建：
 
-- **L0 · 官方底座（`core` / `std`）**：内置原语、硬件加速 `std.crypto`/`std.tls`、I/O、HTTP、JSON、`serde` 与编译器工具（`lin audit`、`lint`、`fix`、`spec`、`semver-check`）。
-- **L1 · 准标准纯底层**：零/极简依赖、纯 Lin、对齐 `std` 习惯的基础库（`url`、`uuid`、`toml`、`yaml`、`gzip`、`lz4`、`asn1`、`pqc`、`argon2`、`regex` 等）。
-- **L2 · 核心引擎与兼容门面层**：通过稳定 Trait 隔离「纯 Lin / `std` / FFI」差异（`smart-socket`、`tls`、`ws`、`grpc`、`db`、`image`、`audio`、`loom`、`bridge-core`、`grove`）。
-- **L3 · 纯上层领域协议与应用**：基于 `L0` + `L2` 兼容接口构建的中间件、云 SDK、CLI/TUI、AI 与 Web 骨架库。
-- **L4 · FFI 绑定与工具/IDE**：统一走 `dynload` 并与纯 Lin 严格隔离的原生绑定，以及编辑器插件与 CLI 工具。
+```text
+L0  官方底座（core / std）
+    ── core.{alloc,simd,bits,audit} / std.{io,net,crypto,tls,http,json,serde,testing}
+    ═══ 兼容 Trait 契约墙（std.io.Reader/Writer、Codec、DbDriver、ImageCodec、Compressor）═══
+
+L1  准标准纯底层（零/极简依赖、纯 Lin、优先 @NoGC、API 对齐 std 风格）
+    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes
+    • 数据格式与压缩：toml, yaml, csv, xml, msgpack, protobuf, gzip, lz4, brotli, zstd-pure, tar, zip
+    • 密码扩展与算法：asn1, pqc, argon2, gm, vecmath, linalg, noise, pathfinding, ecs
+    • 并发与元编程基础：cache, resilience, supervisor, gen-kit, bridge-core
+
+L2  核心引擎与统一抽象层（L3 唯一稳定依赖面，下层可热插拔 纯Lin / std / FFI）
+    • 连接与传输引擎：smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp
+    • 数据存储门面：db (postgres/mysql/sqlite), sql-builder, orm, kv, vec-index, dataframe
+    • 多媒体/图形/UI 门面：image (jpeg/webp), audio (audio-mixer, miniaudio/openal), media, draw2d, font, text, gui, render3d, physics2d, physics3d
+    • 前端与端侧桥接：web -> loom; bridge-core -> ios-bridge, android-bridge, ohos-bridge
+    • 开箱扩展套件：grove
+
+L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
+    • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io
+    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, table, progress, prompt, tui, llm, mcp, agent, tiktoken, openapi, json-schema, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit, router
+    • 游戏/边缘与单机服务：anim, input, tilemap, replay, gltf, mp3, tsdb-ring, mcu-hal, smart-mqtt
+
+L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
+    • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime
+    • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
+```
 
 ---
 

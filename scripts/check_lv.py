@@ -13,7 +13,7 @@ Zero third-party dependencies. Checks 7 rules:
   7. 13 self-maintained showcase baseline (registered, CI workflow, lin.lock)
 
 Usage:
-  python3 scripts/check_lv.py [--root <workspace>] [--strict] [--json]
+  PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_lv.py [--root <workspace>] [--stage all|L0|L1|L2|L3|L4|grove|showcase] [--min-lin 0.21.0] [--strict] [--json]
 """
 
 from __future__ import annotations
@@ -91,8 +91,6 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("csv", "bytes"),
     ("router", "url"),
     ("json-schema", "regex"),
-    ("table", "ansi"),
-    ("progress", "ansi"),
     ("cron", "tzdb"),
     ("decimal", "bytes"),
     ("hpke", "pqc"),
@@ -361,12 +359,44 @@ def find_cycles(graph: Dict[str, List[str]]) -> List[List[str]]:
     return cycles
 
 
+def repo_stage(repo: str, pkg_layers: Dict[str, List[str]]) -> str:
+    if repo == "grove":
+        return "grove"
+    if repo in RETIRED_PKGS:
+        return "L1" if repo == "rsa" else "retired"
+    layers = pkg_layers.get(repo, [])
+    if len(layers) == 1 and layers[0] in ("L1", "L2", "L3", "L4"):
+        return layers[0]
+    return "other"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Read-only LV layering checker for awesome-lin.")
     parser.add_argument("--root", default="..", help="Workspace root containing awesome-lin and community repos")
-    parser.add_argument("--strict", action="store_true", help="Treat warnings (e.g. L4 dynload, showcase lock) as errors")
+    parser.add_argument(
+        "--stage",
+        default="all",
+        choices=["all", "L0", "L1", "L2", "L3", "L4", "grove", "showcase"],
+        help="Limit checks to a specific Stage/Gate (default: all)",
+    )
+    parser.add_argument(
+        "--min-lin",
+        default="0.21.0",
+        help="Minimum required [package].lin version for active repos (default: 0.21.0; use 0.22.0 for 0.22.0 closing)",
+    )
+    parser.add_argument("--strict", action="store_true", help="Treat warnings (e.g. L4 dynload, showcase lock, lin version lag) as errors")
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     args = parser.parse_args()
+
+    min_lin_tuple = parse_version_tuple(args.min_lin)
+    if min_lin_tuple is None:
+        print(f"invalid --min-lin version: {args.min_lin}", file=sys.stderr)
+        return 2
+
+    stage = args.stage
+    check_l0 = stage in ("all", "L0")
+    check_repos = stage in ("all", "L1", "L2", "L3", "L4", "grove")
+    check_showcase = stage in ("all", "showcase")
 
     awesome_dir = Path(__file__).resolve().parent.parent
     ws = Path(args.root).resolve()
@@ -382,20 +412,21 @@ def main() -> int:
     # Rules 1 & 2: diagram completeness & zero cross-layer duplicates
     pkg_layers, dupes = parse_layer_diagram(readme_zh)
     catalog, ffi_tagged, reg_showcases = parse_zh_listings(readme_zh)
-
-    for pkg in sorted(catalog):
-        if pkg not in pkg_layers:
-            errors["missing_in_diagram"].append(pkg)
-    for pkg, layers, msg in dupes:
-        errors["double_listed_in_diagram"].append(f"{pkg} ({layers})")
-
-    # Rule 3: EN/ZH link parity
     en_links = extract_github_links(readme_en)
     zh_links = extract_github_links(readme_zh)
-    for l in sorted(en_links - zh_links):
-        errors["link_parity"].append(f"EN-only: {l}")
-    for l in sorted(zh_links - en_links):
-        errors["link_parity"].append(f"ZH-only: {l}")
+
+    if check_l0:
+        for pkg in sorted(catalog):
+            if pkg not in pkg_layers:
+                errors["missing_in_diagram"].append(pkg)
+        for pkg, layers, msg in dupes:
+            errors["double_listed_in_diagram"].append(f"{pkg} ({layers})")
+
+        # Rule 3: EN/ZH link parity
+        for l in sorted(en_links - zh_links):
+            errors["link_parity"].append(f"EN-only: {l}")
+        for l in sorted(zh_links - en_links):
+            errors["link_parity"].append(f"ZH-only: {l}")
 
     # Build local lin.toml graph (exclude awesome-lin, lin, _worktrees, showcase)
     graph: Dict[str, List[str]] = {}
@@ -411,83 +442,94 @@ def main() -> int:
             parsed = parse_lin_toml(toml_path)
             repo = entry.name
             meta[repo] = parsed
-            deps_list = []
-            for dep_repo, raw_val, is_path in parsed["deps"]:  # type: ignore[index]
-                deps_list.append(dep_repo)
+            graph[repo] = [dep_repo for dep_repo, _, _ in parsed["deps"]]  # type: ignore[index]
+
+    selected_repos: Set[str] = set()
+    if check_repos:
+        if stage == "all":
+            selected_repos = set(meta.keys())
+        else:
+            selected_repos = {r for r in meta.keys() if repo_stage(r, pkg_layers) == stage}
+
+        for repo in sorted(selected_repos):
+            for dep_repo, raw_val, is_path in meta[repo]["deps"]:  # type: ignore[index]
                 if is_path:
                     errors["lib_path_deps"].append(f"{repo} -> {dep_repo} ({raw_val})")
                 if dep_repo in RETIRED_PKGS:
                     errors["retired_pkg_deps"].append(f"{repo} -> {dep_repo}")
-            graph[repo] = deps_list
 
-    # Rule 4: Cycles, upward cross-layer edges & intra-layer 3 iron rules
-    for cyc in find_cycles(graph):
-        errors["cycles"].append(" -> ".join(cyc))
+        # Rule 4: Cycles, upward cross-layer edges & intra-layer 3 iron rules
+        for cyc in find_cycles(graph):
+            if stage == "all" or any(n in selected_repos for n in cyc):
+                errors["cycles"].append(" -> ".join(cyc))
 
-    for repo, deps in sorted(graph.items()):
-        rl = pkg_layers.get(repo, [])
-        if len(rl) != 1:
-            continue
-        rn = layer_num(rl[0])
-        for dep in deps:
-            dl = pkg_layers.get(dep, [])
-            if len(dl) != 1:
+        for repo in sorted(selected_repos):
+            deps = graph.get(repo, [])
+            rl = pkg_layers.get(repo, [])
+            if len(rl) != 1:
                 continue
-            dn = layer_num(dl[0])
-            if rn < dn and rn in (1, 2, 3):
-                errors["upward_layer_edges"].append(f"{repo}({rl[0]}) -> {dep}({dl[0]})")
-            elif rn == dn and rn in (1, 2, 3, 4):
-                # Intra-layer 3 iron rules:
-                # 1) Mutual edge check (also caught by find_cycles, surfaced explicitly here)
-                if repo in graph.get(dep, []):
-                    errors["intra_layer_mutual"].append(f"{repo}({rl[0]}) <-> {dep}({dl[0]})")
-                elif (repo, dep) not in ALLOWED_INTRA_LAYER_EDGES:
-                    warnings["intra_layer_unregistered"].append(f"{repo}({rl[0]}) -> {dep}({dl[0]})")
+            rn = layer_num(rl[0])
+            for dep in deps:
+                dl = pkg_layers.get(dep, [])
+                if len(dl) != 1:
+                    continue
+                dn = layer_num(dl[0])
+                if rn < dn and rn in (1, 2, 3):
+                    errors["upward_layer_edges"].append(f"{repo}({rl[0]}) -> {dep}({dl[0]})")
+                elif rn == dn and rn in (1, 2, 3, 4):
+                    if repo in graph.get(dep, []):
+                        errors["intra_layer_mutual"].append(f"{repo}({rl[0]}) <-> {dep}({dl[0]})")
+                    elif (repo, dep) not in ALLOWED_INTRA_LAYER_EDGES:
+                        warnings["intra_layer_unregistered"].append(f"{repo}({rl[0]}) -> {dep}({dl[0]})")
 
-    # Rule 5: FFI / Pure boundary consistency
-    for repo in sorted(meta.keys()):
-        repo_dir = ws / repo
-        if repo in FFI_EXEMPTIONS:
-            continue
-        has_ffi = scan_repo_ffi(repo_dir)
-        if has_ffi and repo in catalog and repo not in ffi_tagged:
-            errors["ffi_missing_tag"].append(repo)
+        # Rule 5: FFI / Pure boundary consistency
+        for repo in sorted(selected_repos):
+            repo_dir = ws / repo
+            if repo in FFI_EXEMPTIONS:
+                continue
+            has_ffi = scan_repo_ffi(repo_dir)
+            if has_ffi and repo in catalog and repo not in ffi_tagged:
+                errors["ffi_missing_tag"].append(repo)
 
-    # Rule 6: L4 dynload coverage & minimum lin >=0.21.0
-    for repo in sorted(meta.keys()):
-        if repo in RETIRED_PKGS:
-            continue
-        layers = pkg_layers.get(repo, [])
-        if "L4" in layers and repo in ffi_tagged and repo not in DYNLOAD_EXEMPTIONS:
-            if "dynload" not in graph.get(repo, []):
-                warnings["l4_missing_dynload"].append(repo)
-        lin_req = str(meta[repo].get("lin", ""))
-        vt = parse_version_tuple(lin_req)
-        if vt is not None and vt < (0, 21, 0):
-            warnings["lin_version_lag"].append(f"{repo} (lin={lin_req})")
+        # Rule 6: L4 dynload coverage & minimum lin version
+        for repo in sorted(selected_repos):
+            if repo in RETIRED_PKGS and repo != "rsa":
+                continue
+            layers = pkg_layers.get(repo, [])
+            if "L4" in layers and repo in ffi_tagged and repo not in DYNLOAD_EXEMPTIONS:
+                if "dynload" not in graph.get(repo, []):
+                    warnings["l4_missing_dynload"].append(repo)
+            lin_req = str(meta[repo].get("lin", ""))
+            vt = parse_version_tuple(lin_req)
+            if vt is None or vt < min_lin_tuple:
+                warnings["lin_version_lag"].append(f"{repo} (lin={lin_req or '<missing>'})")
 
     # Rule 7: 13 self-maintained showcase baseline
-    sc_root = ws / "showcase"
-    for sc in SELF_SHOWCASES:
-        if sc not in reg_showcases:
-            warnings["showcase_unregistered"].append(sc)
-        sc_dir = sc_root / sc
-        if not sc_dir.is_dir():
-            continue
-        if not (sc_dir / ".github" / "workflows").is_dir():
-            warnings["showcase_missing_ci"].append(sc)
-        for toml in sorted(sc_dir.rglob("lin.toml")):
-            if any(part in (".git", ".lin", "cache", "out", "node_modules") for part in toml.parts):
+    if check_showcase:
+        sc_root = ws / "showcase"
+        for sc in SELF_SHOWCASES:
+            if sc not in reg_showcases:
+                warnings["showcase_unregistered"].append(sc)
+            sc_dir = sc_root / sc
+            if not sc_dir.is_dir():
                 continue
-            if not (toml.parent / "lin.lock").is_file():
-                rel = toml.parent.relative_to(sc_root)
-                warnings["showcase_missing_lock"].append(str(rel))
+            if not (sc_dir / ".github" / "workflows").is_dir():
+                warnings["showcase_missing_ci"].append(sc)
+            for toml in sorted(sc_dir.rglob("lin.toml")):
+                if any(part in (".git", ".lin", "cache", "out", "node_modules") for part in toml.parts):
+                    continue
+                if not (toml.parent / "lin.lock").is_file():
+                    rel = toml.parent.relative_to(sc_root)
+                    warnings["showcase_missing_lock"].append(str(rel))
 
     report = {
         "stats": {
+            "stage": stage,
+            "min_lin": args.min_lin,
             "diagram_pkgs": len(pkg_layers),
             "catalog_pkgs": len(catalog),
             "local_repos": len(meta),
+            "selected_repos": len(selected_repos),
             "en_links": len(en_links),
             "zh_links": len(zh_links),
             "error_count": sum(len(v) for v in errors.values()),
@@ -502,8 +544,9 @@ def main() -> int:
     else:
         st = report["stats"]
         print(
-            f"check_lv: diagram={st['diagram_pkgs']} catalog={st['catalog_pkgs']} "
-            f"local_repos={st['local_repos']} errors={st['error_count']} warnings={st['warning_count']}"
+            f"check_lv: stage={st['stage']} min_lin={st['min_lin']} diagram={st['diagram_pkgs']} "
+            f"catalog={st['catalog_pkgs']} local_repos={st['local_repos']} selected={st['selected_repos']} "
+            f"errors={st['error_count']} warnings={st['warning_count']}"
         )
         for k, vals in sorted(errors.items()):
             print(f"ERROR [{k}] ({len(vals)}): " + ", ".join(vals))

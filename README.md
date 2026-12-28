@@ -177,12 +177,6 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 - [lin-community/lin-audit](https://github.com/lin-community/lin-audit) `(pkg, tool)` — Pure-Lin workspace manifest, pure-Lin boundary, secret-leak, and behavioral `diff` auditor (JSON/SARIF output). `lin install lin-community/lin-audit`
 - [lin-community/cdp](https://github.com/lin-community/cdp) `(pkg)` — Pure-Lin Chrome DevTools Protocol (CDP) client with loopback HTTP target discovery and WebSocket JSON-RPC. `lin add lin-community/cdp`
 
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Static analysis / lint tool | `pkg` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Static+analysis+and+lint) |
-
 ---
 
 ## Web & Backend Services
@@ -210,12 +204,6 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 - [lin-community/smart-mqtt](https://github.com/lin-community/smart-mqtt) `(pkg)` — Pure-Lin single-binary lightweight MQTT 3.1.1/5.0 broker (Mosquitto-lite + embeddable library) with wildcard trie, `$SYS` isolation, retain, will, TLS 1.3, and zero-copy `SharedBytes` fanout. `lin add lin-community/smart-mqtt`
 - [izouxv/lin-tls](https://github.com/izouxv/lin-tls) `(ffi)` — TLS 1.2 and 1.3 client/server streams over `std.net` using OpenSSL 3 with certificate verification and ALPN. `lin add izouxv/lin-tls --as tls`
 - [izouxv/lin-grpc](https://github.com/izouxv/lin-grpc) `(ffi)` — HTTP/2 and gRPC (unary & streaming) client/server library over OpenSSL 3 and `nghttp2` with `protoc-gen-lin` code generator. `lin add izouxv/lin-grpc --as grpc`
-
-### Wanted
-
-| Item | Scope | Difficulty | Status | Claim / Discuss |
-| :--- | :---: | :---: | :---: | :--- |
-| Native `std.http` HTTPS integration | `std` | Medium | ⚪ Wanted | [Open issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Native+std.http+HTTPS) |
 
 ---
 

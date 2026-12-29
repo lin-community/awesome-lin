@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">Lin 生态自上而下依赖金字塔</title>
+  <desc id="desc">Lin 生态从 L4 独立系统与 FFI、L3 领域协议与中间件、L2 核心引擎与统一抽象、L1 基础原语与纯算法到 L0 官方底座的五层自上而下依赖金字塔。</desc>
+  <defs>
+    <style>
+      .font-sans {
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .title-main { font-size: 16px; font-weight: 700; fill: #0f172a; letter-spacing: -0.01em; }
+      .legend-txt { font-size: 11px; font-weight: 500; fill: #475569; }
+      .tier-title { font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+      .tier-body { font-size: 10.5px; font-weight: 500; fill: #334155; }
+      .tier-body-sm { font-size: 10px; font-weight: 500; fill: #334155; }
+      .tier-tag { font-weight: 700; }
+      .dot { fill: #94a3b8; font-weight: 700; }
+      .dot-dark { fill: #64748b; font-weight: 700; }
+      .planned-txt { font-size: 10px; font-weight: 500; fill: #475569; }
+      .planned-lbl { font-weight: 700; }
+      .l0-title { font-size: 13.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.01em; }
+      .l0-body { font-size: 11px; font-weight: 400; fill: #cbd5e1; }
+      .l0-em { fill: #f8fafc; font-weight: 600; }
+      .axis-txt { font-size: 10px; font-weight: 600; fill: #64748b; }
+    </style>
+
+    <linearGradient id="bg-l4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8ff"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="bg-l3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f7ff"/>
+      <stop offset="100%" stop-color="#e7f1ff"/>
+    </linearGradient>
+    <linearGradient id="bg-l2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e2f3fe"/>
+    </linearGradient>
+    <linearGradient id="bg-l1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff4f8"/>
+    </linearGradient>
+    <linearGradient id="bg-l0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <filter id="card-shadow" x="-3%" y="-6%" width="106%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Architectural Container -->
+  <rect x="1" y="1" width="958" height="558" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <text x="32" y="33" class="font-sans title-main">Lin 生态自上而下依赖金字塔</text>
+
+  <!-- Compact Legend -->
+  <g transform="translate(806, 19)">
+    <rect x="0" y="2" width="16" height="12" rx="3.5" fill="#e7f1ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="22" y="12" class="font-sans legend-txt">已有</text>
+
+    <rect x="64" y="2" width="16" height="12" rx="3.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="86" y="12" class="font-sans legend-txt">规划中</text>
+  </g>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#f1f5f9" stroke-width="1"/>
+
+  <!-- Subtle Right-Side Vertical Dependency Axis -->
+  <g aria-label="依赖方向向下">
+    <line x1="938" y1="74" x2="938" y2="520" stroke="#cbd5e1" stroke-width="1.25"/>
+    <polyline points="933.5,514 938,521 942.5,514" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="927" y="246" width="22" height="68" rx="4" fill="#ffffff"/>
+    <text x="938" y="261" text-anchor="middle" class="font-sans axis-txt">依</text>
+    <text x="938" y="276" text-anchor="middle" class="font-sans axis-txt">赖</text>
+    <text x="938" y="291" text-anchor="middle" class="font-sans axis-txt">方</text>
+    <text x="938" y="306" text-anchor="middle" class="font-sans axis-txt">向</text>
+  </g>
+
+  <!-- ==================== TIER 1 (APEX): L4 (w=440, x=260) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="260" y="60" width="440" height="92" rx="10" fill="url(#bg-l4)" stroke="#c7d2fe" stroke-width="1.2"/>
+  </g>
+  <text x="480" y="80" text-anchor="middle" class="font-sans tier-title" fill="#1e1b4b">
+    <tspan fill="#4338ca">L4</tspan><tspan fill="#818cf8"> · </tspan>独立系统与 FFI
+  </text>
+  <text x="480" y="98" text-anchor="middle" class="font-sans tier-body-sm">
+    <tspan class="tier-tag" fill="#4338ca">Core: </tspan>edge<tspan class="dot"> · </tspan>tram<tspan class="dot"> · </tspan>bastion<tspan class="dot"> · </tspan>lindb<tspan class="dot"> · </tspan>lin-redis<tspan class="dot"> · </tspan>lin-s3<tspan class="dot"> · </tspan>media-hub<tspan class="dot"> · </tspan>lin-os<tspan class="dot"> · </tspan>oci
+  </text>
+  <text x="480" y="114" text-anchor="middle" class="font-sans tier-body-sm">
+    <tspan class="tier-tag" fill="#4338ca">FFI: </tspan>dynload<tspan class="dot"> · </tspan>wgpu<tspan class="dot"> · </tspan>window<tspan class="dot"> · </tspan>raylib<tspan class="dot"> · </tspan>sdl3<tspan class="dot"> · </tspan>ffmpeg<tspan class="dot"> · </tspan>kvm<tspan class="dot"> · </tspan>hvf
+  </text>
+  <rect x="284" y="123" width="392" height="21" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#a5b4fc" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="480" y="137" text-anchor="middle" class="font-sans planned-txt">
+    <tspan class="planned-lbl" fill="#4338ca">规划中: </tspan>lin-olap<tspan class="dot"> · </tspan>lin-tunnel<tspan class="dot"> · </tspan>lin-mail<tspan class="dot"> · </tspan>lin-drive<tspan class="dot"> · </tspan>lin-emu
+  </text>
+
+  <!-- Connector 1: L4 -> L3 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="480" y1="155" x2="480" y2="165"/>
+    <polyline points="475.5,161 480,166 484.5,161"/>
+  </g>
+
+  <!-- ==================== TIER 2: L3 (w=550, x=205) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="205" y="170" width="550" height="92" rx="10" fill="url(#bg-l3)" stroke="#bfdbfe" stroke-width="1.2"/>
+  </g>
+  <text x="480" y="190" text-anchor="middle" class="font-sans tier-title" fill="#1e3a5f">
+    <tspan fill="#2563eb">L3</tspan><tspan fill="#60a5fa"> · </tspan>领域协议与中间件
+  </text>
+  <text x="480" y="208" text-anchor="middle" class="font-sans tier-body">
+    DB / 缓存 / 对象存储<tspan class="dot"> · </tspan>Kafka / NATS / MQTT<tspan class="dot"> · </tspan>服务治理 / OTel / K8s
+  </text>
+  <text x="480" y="224" text-anchor="middle" class="font-sans tier-body">
+    鉴权安全<tspan class="dot"> · </tspan>工业 PLC / 能源 / 车控<tspan class="dot"> · </tspan>Office / AI
+  </text>
+  <rect x="262" y="233" width="436" height="21" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#93c5fd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="480" y="247" text-anchor="middle" class="font-sans planned-txt">
+    <tspan class="planned-lbl" fill="#2563eb">规划中: </tspan>saml<tspan class="dot"> · </tspan>workflow<tspan class="dot"> · </tspan>ledger<tspan class="dot"> · </tspan>pcap<tspan class="dot"> · </tspan>robotics<tspan class="dot"> · </tspan>agent-harness
+  </text>
+
+  <!-- Connector 2: L3 -> L2 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="480" y1="265" x2="480" y2="275"/>
+    <polyline points="475.5,271 480,276 484.5,271"/>
+  </g>
+
+  <!-- ==================== TIER 3: L2 (w=660, x=150) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="150" y="280" width="660" height="82" rx="10" fill="url(#bg-l2)" stroke="#bae6fd" stroke-width="1.2"/>
+  </g>
+  <text x="480" y="301" text-anchor="middle" class="font-sans tier-title" fill="#0c4a6e">
+    <tspan fill="#0284c7">L2</tspan><tspan fill="#38bdf8"> · </tspan>核心引擎与统一抽象
+  </text>
+  <text x="480" y="321" text-anchor="middle" class="font-sans tier-body">
+    smart-socket<tspan class="dot"> · </tspan>smart-http<tspan class="dot"> · </tspan>tls / tlcp<tspan class="dot"> · </tspan>grpc<tspan class="dot"> · </tspan>quic<tspan class="dot"> · </tspan>ws<tspan class="dot"> · </tspan>storage<tspan class="dot"> · </tspan>db / orm<tspan class="dot"> · </tspan>gui-kit<tspan class="dot"> · </tspan>loom<tspan class="dot"> · </tspan>grove<tspan class="dot"> · </tspan>vmm<tspan class="dot"> · </tspan>rtos
+  </text>
+  <rect x="292" y="332" width="376" height="21" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="480" y="346" text-anchor="middle" class="font-sans planned-txt">
+    <tspan class="planned-lbl" fill="#0284c7">规划中: </tspan>arrow<tspan class="dot"> · </tspan>geo<tspan class="dot"> · </tspan>tensor<tspan class="dot"> · </tspan>pointcloud<tspan class="dot"> · </tspan>orderbook
+  </text>
+
+  <!-- Connector 3: L2 -> L1 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="480" y1="365" x2="480" y2="375"/>
+    <polyline points="475.5,371 480,376 484.5,371"/>
+  </g>
+
+  <!-- ==================== TIER 4: L1 (w=770, x=95) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="95" y="380" width="770" height="72" rx="10" fill="url(#bg-l1)" stroke="#cbd5e1" stroke-width="1.2"/>
+  </g>
+  <text x="480" y="401" text-anchor="middle" class="font-sans tier-title" fill="#0f172a">
+    <tspan fill="#334155">L1</tspan><tspan fill="#94a3b8"> · </tspan>基础原语与纯算法
+  </text>
+  <text x="480" y="421" text-anchor="middle" class="font-sans tier-body">
+    bytes<tspan class="dot"> · </tspan>url<tspan class="dot"> · </tspan>regex<tspan class="dot"> · </tspan>toml / yaml / xml / cbor / msgpack / protobuf<tspan class="dot"> · </tspan>gzip / lz4 / zstd / brotli
+  </text>
+  <text x="480" y="439" text-anchor="middle" class="font-sans tier-body">
+    gm / pqc / argon2 / blake3<tspan class="dot"> · </tspan>raft<tspan class="dot"> · </tspan>erasure<tspan class="dot"> · </tspan>cache<tspan class="dot"> · </tspan>resilience
+  </text>
+
+  <!-- Connector 4: L1 -> L0 -->
+  <g stroke="#64748b" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="480" y1="455" x2="480" y2="465"/>
+    <polyline points="475.5,461 480,466 484.5,461"/>
+  </g>
+
+  <!-- ==================== TIER 5 (BASE): L0 (w=880, x=40) ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="470" width="880" height="68" rx="10" fill="url(#bg-l0)" stroke="#0f172a" stroke-width="1.2"/>
+  </g>
+  <text x="480" y="495" text-anchor="middle" class="font-sans l0-title">
+    <tspan fill="#38bdf8">L0</tspan><tspan fill="#64748b"> · </tspan>官方底座
+  </text>
+  <text x="480" y="519" text-anchor="middle" class="font-sans l0-body">
+    <tspan class="l0-em">lin</tspan> 编译器与运行时<tspan class="dot-dark"> · </tspan><tspan class="l0-em">core</tspan> 零 OS 原语<tspan class="dot-dark"> · </tspan><tspan class="l0-em">std</tspan> 标准库 (IO / 网络 / HTTP / TLS / 加密 / 并发 / FFI)<tspan class="dot-dark"> · </tspan><tspan class="l0-em">packages</tspan> 官方索引
+  </text>
+</svg>

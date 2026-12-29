@@ -6,38 +6,7 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 ## Roadmap Overview
 
-```mermaid
-flowchart TD
-    subgraph L4["L4 Showcases & Flagship Systems"]
-        S4["edge/tram/bastion/lindb/lin-redis/lin-s3/media-hub/lin-os/oci"]
-        F4["L4 FFI: dynload/wgpu/window/raylib/sdl3/ffmpeg/kvm/hvf/sqlite"]
-        P4["Planned: lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu"]
-        S4 ~~~ F4 ~~~ P4
-    end
-    subgraph L3["L3 Domain Protocols & Middleware"]
-        direction LR
-        M3A["DB/MQ/Cloud/Sec/IoT/AI/Office"]
-        P3["Planned: workflow/ledger/saml/pcap/robotics"]
-    end
-    subgraph L2["L2 Core Engines & Abstractions"]
-        E2["smart-socket/smart-http/tls/tlcp/grpc/quic/ws · storage/db/orm/gui-kit/loom/grove/vmm/rtos"]
-        P2["Planned: arrow/geo/tensor/orderbook"]
-        E2 ~~~ P2
-    end
-    subgraph L1["L1 Primitives & Pure Algorithms"]
-        direction LR
-        B1A["bytes/formats"]; B1B["compress/crypto"]; B1C["math/erasure/raft"]; B1D["cache/resilience"]
-    end
-    subgraph L0["L0 Official Foundation (lin compiler / core / std / packages)"]
-        direction LR
-        O1["lin compiler & runtime"]; O2["core no-OS primitives"]; O3["std library (IO/net/async)"]; O4["packages official index"]
-    end
-    L4 --> L3 --> L2 --> L1 --> L0
-    P4 -.-> L3
-    P2 -.-> L1
-    classDef planned stroke-dasharray: 5 5
-    class P4,P3,P2 planned
-```
+![Lin Ecosystem Layer Pyramid](roadmap/ecosystem-pyramid.en.svg)
 
 ## 1. Bottom-Up Ecosystem Layer Matrix
 

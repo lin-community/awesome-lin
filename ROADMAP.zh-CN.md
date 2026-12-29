@@ -6,38 +6,7 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 ## 路线图总览
 
-```mermaid
-flowchart TD
-    subgraph L4["L4 Showcase & 独立旗舰系统"]
-        S4["edge/tram/bastion/lindb/lin-redis/lin-s3/media-hub/lin-os/oci"]
-        F4["L4 FFI: dynload/wgpu/window/raylib/sdl3/ffmpeg/kvm/hvf/sqlite"]
-        P4["计划中: lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu"]
-        S4 ~~~ F4 ~~~ P4
-    end
-    subgraph L3["L3 领域协议与中间件"]
-        direction LR
-        M3A["DB/MQ/云原生/安全/工业/AI/办公"]
-        P3["计划中: workflow/ledger/saml/pcap/robotics"]
-    end
-    subgraph L2["L2 核心引擎与统一抽象"]
-        E2["smart-socket/smart-http/tls/tlcp/grpc/quic/ws · storage/db/orm/gui-kit/loom/grove/vmm/rtos"]
-        P2["计划中: arrow/geo/tensor/orderbook"]
-        E2 ~~~ P2
-    end
-    subgraph L1["L1 基础原语与纯算法"]
-        direction LR
-        B1A["bytes/formats"]; B1B["compress/crypto"]; B1C["math/erasure/raft"]; B1D["cache/resilience"]
-    end
-    subgraph L0["L0 官方底座 (lin 编译器 / core / std / packages)"]
-        direction LR
-        O1["lin 编译器与运行时"]; O2["core 零 OS 原语"]; O3["std 标准库 (IO/网络/并发)"]; O4["packages 官方包索引"]
-    end
-    L4 --> L3 --> L2 --> L1 --> L0
-    P4 -.-> L3
-    P2 -.-> L1
-    classDef planned stroke-dasharray: 5 5
-    class P4,P3,P2 planned
-```
+![Lin 生态分层金字塔](roadmap/ecosystem-pyramid.zh-CN.svg)
 
 ## 1. 自下而上生态分层总表
 

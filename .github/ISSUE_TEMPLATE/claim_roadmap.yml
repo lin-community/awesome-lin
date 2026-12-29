@@ -1,62 +1,79 @@
-name: Roadmap Claim / Free Proposal (2D Capability Mesh)
-description: Claim a T1-T8 library or V1-V8 industry scenario from ROADMAP.md, or propose a brand-new library/application idea.
+name: Roadmap Claim / Free Proposal (Fractal Roadmap v3.0)
+description: Claim a library, flagship upgrade, or design card from ROADMAP.md / roadmap/cards/, or propose a brand-new library/application idea.
 title: "Roadmap: "
 labels: ["roadmap", "help wanted"]
 body:
   - type: markdown
     attributes:
       value: |
-        Welcome to the **Lin Community 2D Capability Mesh (`T1-T8 x V1-V8`)**!
-        - **Unlimited Parallel Open Claiming (No Quotas, No Artificial Timelines):** Claim **any** `T1-T8` reusable library, **any** `V1-V8` industry scenario, or **brainstorm a brand-new library/application** — hundreds of contributors can build in parallel!
+        Welcome to the **Lin Ecosystem Fractal Roadmap v3.0** (`ROADMAP.md` / `ROADMAP.zh-CN.md` & `roadmap/cards/`)!
+        - **Before claiming:** Read the matching domain volume (`roadmap/01..07-*.md`) and deep design card (`roadmap/cards/*.md`) to review rival benchmarks, LV dependency trees, and explicit non-goals.
+        - **Unlimited Parallel Open Claiming (No Quotas, No Artificial Timelines):** Claim **any** library, flagship upgrade, incubator item, or **brainstorm a brand-new library/application** — hundreds of contributors can build in parallel!
         - **Three Objective Quality Gates (Anti-PR-Flood by Quality, Not Quotas):** (1) Publish & index on `linlang-dev/packages` BEFORE opening a 1-line `awesome-lin` listing PR; (2) Claim via this issue with all **5 mandatory hard self-checks** — blind placeholder PRs are closed; (3) **14-day auto-release** for claims with no visible compilable commits.
   - type: dropdown
     id: mode
     attributes:
       label: Submission Mode / 提交模式
       options:
-        - "Claim any T1-T8 reusable LV library from ROADMAP (unlimited parallel)"
-        - "Claim / submit any V1-V8 industry scenario or finished Showcase"
-        - "Community Free Proposal: brand-new reusable library"
-        - "Community Free Proposal: brand-new industry scenario / application"
+        - "Claim a reusable LV library / upgrade from ROADMAP or roadmap/cards/ (unlimited parallel)"
+        - "Claim / submit a flagship system upgrade or finished Showcase"
+        - "Claim a niche library / vertical from roadmap/07-longtail-incubator.md"
+        - "Community Free Proposal: brand-new reusable library or industry application"
     validations:
       required: true
   - type: input
     id: target_name
     attributes:
-      label: Package / Scenario Name (目标单库或场景名称)
-      description: Lowercase repository/package name if applicable (e.g. `erasure`, `storage-kit`, `lin-edge`, or your new proposal name).
-      placeholder: "e.g. storage-kit or my-new-lin-pkg"
+      label: Package / System / Card Name (目标单库、系统或设计卡名称)
+      description: Lowercase package/system name or design card filename (e.g. `service-kit`, `lin-s3`, `xlsx`, `cbor`, or your new proposal name).
+      placeholder: "e.g. service-kit, lin-s3, or my-new-lin-pkg"
+    validations:
+      required: true
+  - type: dropdown
+    id: pillar_domain
+    attributes:
+      label: Core Pillar & Domain (所属 6 大主轴或长尾孵化池)
+      options:
+        - "Pillar 1: Microservices · Cloud Native · Distributed Storage (roadmap/01-microservices-cloud.md)"
+        - "Pillar 2: Lin-OS · RTOS · MicroVM Virtualization (roadmap/02-lin-os-virtualization.md)"
+        - "Pillar 3: Industrial PLC · Energy · Marine · Auto · Smartcard (roadmap/03-industrial-iot-edge.md)"
+        - "Pillar 4: AV · Live Streaming · Full GB28181 · RTC (roadmap/04-av-live-rtc.md)"
+        - "Pillar 5: Games · 3D/Physics · GPU & Window Pipeline (roadmap/05-games-3d-creative.md)"
+        - "Pillar 6: Office · Excel · BI Charts · Reporting (roadmap/06-office-bi-workspace.md)"
+        - "Long-Tail Incubator: 14 Niche Essentials / Future Verticals (roadmap/07-longtail-incubator.md)"
+        - "New Pillar / Community Free Proposal (outside current 6 pillars)"
     validations:
       required: true
   - type: dropdown
     id: domain_layer
     attributes:
-      label: Technical Domain & LV Layer (所属能力域与 LV 层级)
+      label: LV Layer (所属 LV 分层)
       options:
         - "L1 Pure Primitive (zero/minimal deps, @NoGC-first)"
-        - "L2 Core Engine / Dual-UI Kit (pure-Lin facade)"
-        - "L3 Domain Protocol / Embeddable Service Core"
-        - "L4 Hardware FFI Adapter (dynload >=0.1.5 + headless Mock)"
-        - "Showcase / End-to-End Industry Composition (V1-V8 or New Vertical)"
+        - "L2 Core Engine / Governance Trait / Dual-UI Kit (pure-Lin)"
+        - "L3 Domain Protocol / Middleware"
+        - "L4 Hardware FFI Adapter (dynload >=0.1.5 + headless Mock) or Flagship Binary"
+        - "Showcase / End-to-End Industry Application"
     validations:
       required: true
   - type: textarea
     id: reuse_plan
     attributes:
-      label: Reusable Dependencies & Deduplication Plan (复用既有单库与去重说明)
-      description: Which existing L0-L3 libraries will this build on? If proposing a new item, explain why it does not duplicate an existing package.
+      label: Reusable Dependencies & Deduplication Plan (复用 10 大动脉单库与去重说明)
+      description: Which existing L1-L3 libraries will this build on? Reference the relevant `roadmap/cards/*.md` design card if applicable.
       placeholder: |
+        - Related design card: roadmap/cards/...
         - Builds on: ...
-        - Deduplication / scope boundary: ...
+        - Deduplication / explicit non-goals: ...
     validations:
       required: true
   - type: textarea
     id: mvp_and_interop
     attributes:
       label: MVP Scope & Real-World Interop Plan (MVP 范围与真实外部工具/标准向量对拍方案)
-      description: Outline concrete v0.1 deliverables, explicit non-goals, and the external tools or published RFC/ISO/NIST/open-source vectors used for verification.
+      description: Outline concrete deliverables, explicit non-goals, and external tools or published RFC/ISO/NIST vectors used for Gate 1-7 verification.
       placeholder: |
-        - Must support (v0.1): ...
+        - Must support (core essentials): ...
         - Explicit non-goals: ...
         - Real-world interop / test vectors: ...
     validations:
@@ -79,7 +96,7 @@ body:
           required: true
         - label: "[Check 3] Real-World Interop or Headless Mock: verifies against real external tools / published RFC-ISO-NIST vectors, and L4 hardware FFI adapters include deterministic headless `Mock*` drivers on `dynload >=0.1.5`."
           required: true
-        - label: "[Check 4] LV DAG & Hygiene: passes `check_lv.py --strict` (zero cycles/upward edges), pure-Lin packages omit `pure` & have zero FFI in non-test `src/`, zero `path =` deps, zero local absolute paths, UTF-8 no-BOM LF."
+        - label: "[Check 4] LV DAG & Hygiene: passes `scripts/check_lv.py --strict` (zero cycles/upward edges), pure-Lin packages omit `pure` & have zero FFI in non-test `src/`, zero `path =` deps, zero local absolute paths, UTF-8 no-BOM LF."
           required: true
         - label: "[Check 5] Safety, Compliance & Anti-PR-Flood Gates: overflow-safe pointer bounds, constant-time crypto without secret-indexed tables, NO unauthorized smartcard/NFC cracking or cloning, NO claim of ISO 26262 ASIL-D certification for automotive prototypes, NO commercial copyrighted ROMs; publish to `linlang-dev/packages` BEFORE opening a 1-line `awesome-lin` PR; accept 14-day inactivity auto-release."
           required: true

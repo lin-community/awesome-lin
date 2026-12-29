@@ -12,7 +12,7 @@
 - **包名**：`lin-community/quic`（新建纯安全 Lin 仓，Sans-IO 核心 + `@When(HAS_NET)` UDP 传输）
 - **LV 层级**：`L2`（与 `tls`/`ws`/`grpc` 并列的核心传输协议引擎）
 - **当前定级 → 目标定级**：`空白 → A / S`（Wave 3 皇冠协议）
-- **一句话定位**：实现 100% 纯 Lin 的 **QUIC v1（RFC 9000/9001/9002）+ HTTP/3（RFC 9114）+ QPACK（RFC 9204）**，直接复用现有 `tls`（TLS 1.3 密钥派生与握手消息）和 `bytes`/`encoding`，补齐移动弱网 0-RTT、连接迁移、无队头阻塞多路复用能力，同时反哺主轴 1 (`lin-edge`) 与主轴 4 (`iot-media-hub` / WebTransport)。
+- **一句话定位**：实现 100% 纯 Lin 的 **QUIC v1（RFC 9000/9001/9002）+ HTTP/3（RFC 9114）+ QPACK（RFC 9204）**，直接复用现有 `tls`（TLS 1.3 密钥派生与握手消息）和 `bytes`/`encoding`，补齐移动弱网 0-RTT、连接迁移、无队头阻塞多路复用能力，同时反哺主轴 1 (`edge`) 与主轴 4 (`media-hub` / WebTransport)。
 
 ---
 
@@ -48,7 +48,7 @@
 ## 4. `L4 → L3 → L2 → L1` 向下依赖树与 DIP Trait 契约
 
 ```text
-L4: lin-edge (HTTP/3 监听) / iot-media-hub (低延迟媒体分发)
+L4: edge (HTTP/3 监听) / media-hub (低延迟媒体分发)
  └─ L2: quic (Sans-IO QUIC v1 + HTTP/3 + QPACK + UdpSocket 适配)
      ├─ L2: tls (复用 TLS 1.3 握手、X.509 验证、HKDF 与 AEAD)
      └─ L1: bytes / encoding
@@ -60,7 +60,7 @@ L4: lin-edge (HTTP/3 监听) / iot-media-hub (低延迟媒体分发)
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1**：`lin-edge` 挂载 `quic.H3Server` Listener 并下发 `Alt-Svc: h3=":443"`，实现真正意义上的 HTTP/1.1 + HTTP/2 + HTTP/3 全协议栈边缘网关。
+- **主轴 1**：`edge` 挂载 `quic.H3Server` Listener 并下发 `Alt-Svc: h3=":443"`，实现真正意义上的 HTTP/1.1 + HTTP/2 + HTTP/3 全协议栈边缘网关。
 - **主轴 4 & 主轴 5**：移动弱网下的低延迟直播回传与实时游戏状态同步对比 `quic` vs `lin-link`/`rudp`，形成完整弱网传输基准矩阵。
 
 ---
@@ -71,4 +71,4 @@ L4: lin-edge (HTTP/3 监听) / iot-media-hub (低延迟媒体分发)
    - 启动 `quic` HTTP/3 服务端，用 **官方 `curl --http3-only`**（或 Go `quic-go` 客户端）完成真实 1-RTT 握手、多流并发下载、强制切换客户端源端口验证 **Connection Migration 不断流**；
    - 启动 `quic` HTTP/3 客户端，成功访问 `quic-go` 测试服务端并完成 `10 MB` 流式校验；
    - 验证未认证小包防放大比严格 `<=3×`、畸形变长整数/超限流 ID 100% 安全拒收。
-2. **开发者接入大纲**：`let srv = quic.H3Server.Bind("0.0.0.0:443", tlsCfg, handler)` → 一行与 `lin-edge` 路由处理器对接。
+2. **开发者接入大纲**：`let srv = quic.H3Server.Bind("0.0.0.0:443", tlsCfg, handler)` → 一行与 `edge` 路由处理器对接。

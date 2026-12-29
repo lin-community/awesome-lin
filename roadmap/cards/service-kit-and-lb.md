@@ -1,6 +1,6 @@
 [← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | [← 返回主轴 1](../01-microservices-cloud.md)
 
-# 设计卡：`service-kit` 微服务治理骨架与统一负载均衡（Client LB ↔ Edge LB）
+# 设计卡：`service` 微服务治理骨架与统一负载均衡（Client LB ↔ Edge LB）
 
 > **状态（`2026-12-29`）：`✅ 本地已达 A（v0.1.0，待 0.22.0 GA 发布）`**
 > - **已验证交付：** 零 `tram` 依赖环的 `L2` 微服务治理骨架（4 层配置 + LIFO 优雅排空、Nacos/etcd/Memory 发现与 LB、非幂等零重试熔断调用、Prometheus Golden Signals + OTel W3C `traceparent`、强制 `X25519MLKEM768` 后量子 TLS 1.3 mTLS 策略），附双语《微服务与云原生指南》。
@@ -9,16 +9,16 @@
 
 ## 1. 定位、LV 层级与演进定级
 
-- **包名**：`lin-community/service-kit`（新建纯安全 Lin 仓，零 `unsafe`、零 FFI）
+- **包名**：`lin-community/service`（新建纯安全 Lin 仓，零 `unsafe`、零 FFI）
 - **LV 层级**：`L2`（纯治理 Trait 与无状态客户端 LB 核心，零业务协议耦合，供所有 L3 中间件与 L4 应用向上实现）
 - **当前定级 → 目标定级**：`空白 → S · 很强`
-- **一句话定位**：用 **5 大正交 DIP Trait** 统一服务注册发现（`nacos`/`etcd`/DNS）、客户端 LB（P2C/EWMA/WRR/一致性哈希）、拦截器中间件链（熔断/限流/超时/重试预算/Trace 透传）、编解码与健康探针，同时向 `lin-edge` 导出无状态 `EndpointPicker`，实现东西向与南北向负载算法零重复。
+- **一句话定位**：用 **5 大正交 DIP Trait** 统一服务注册发现（`nacos`/`etcd`/DNS）、客户端 LB（P2C/EWMA/WRR/一致性哈希）、拦截器中间件链（熔断/限流/超时/重试预算/Trace 透传）、编解码与健康探针，同时向 `edge` 导出无状态 `EndpointPicker`，实现东西向与南北向负载算法零重复。
 
 ---
 
 ## 2. 硬核竞品三维对比表
 
-| 对比维度 | Go-Zero / Kratos (Go) | Tonic + Tower (Rust) | Spring Cloud (Java) | `service-kit` (纯 Lin 目标) |
+| 对比维度 | Go-Zero / Kratos (Go) | Tonic + Tower (Rust) | Spring Cloud (Java) | `service` (纯 Lin 目标) |
 | :--- | :--- | :--- | :--- | :--- |
 | **功能覆盖** | 完整注册发现、P2C LB、熔断限流、OTel、优雅停机 | Tower `Service` 组合、平衡器、超时重试 | 全家桶极全但配置繁重 | **核心 90% 对标 Kratos/Go-Zero**：5 大 Trait、P2C+EWMA、熔断/限流/重试预算、W3C Trace、优雅停机、健康探针 |
 | **性能吞吐 / 延迟** | 路由+拦截器额外开销 `~1.5–4 us/call` | 零成本抽象 `<300 ns/call` | `~15–40 us/call` + GC 停顿 | **`EndpointPicker` 选点 `<80 ns/op` (`0 allocs`)**；完整 5 层中间件链开销 **`<600 ns/call`** |
@@ -44,9 +44,9 @@
 ## 4. `L4 → L3 → L2 → L1` 向下依赖树与 DIP Trait 契约
 
 ```text
-L4: 业务微服务 / lin-edge (复用 EndpointPicker) / grove 应用
- ├─ L3 (向上实现/组合 service-kit Trait 的适配方): nacos / etcd / otel / config
- └─ L2: service-kit (本仓：定义 5 大 DIP Trait + EndpointPicker + 中间件链；不反向依赖任何 L3)
+L4: 业务微服务 / edge (复用 EndpointPicker) / grove 应用
+ ├─ L3 (向上实现/组合 service Trait 的适配方): nacos / etcd / otel / config
+ └─ L2: service (本仓：定义 5 大 DIP Trait + EndpointPicker + 中间件链；不反向依赖任何 L3)
      ├─ L1: resilience (熔断/限流/退避)
      └─ std / core (core.atomic, std.time)
 ```
@@ -91,8 +91,8 @@ pub trait HealthProbe {
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1 内部闭环**：`lin-edge v0.2` 复用 `EndpointPicker` 做网关侧南北向 LB；`grpc` + `nacos` + `etcd` 实现 `Registry` 做东西向客户端 LB；`otel` 实现 `Middleware` 自动传递 `traceparent`。
-- **主轴 3/4 复用验证**：`iot-media-hub` 与 `smart-mqtt` 边缘集群复用 `HealthProbe` 与优雅停机；多节点推流路由复用一致性哈希 `LoadBalancer`。
+- **主轴 1 内部闭环**：`edge v0.2` 复用 `EndpointPicker` 做网关侧南北向 LB；`grpc` + `nacos` + `etcd` 实现 `Registry` 做东西向客户端 LB；`otel` 实现 `Middleware` 自动传递 `traceparent`。
+- **主轴 3/4 复用验证**：`media-hub` 与 `smart-mqtt` 边缘集群复用 `HealthProbe` 与优雅停机；多节点推流路由复用一致性哈希 `LoadBalancer`。
 - **主轴 2 沙箱验证**：在 `vmm` MicroVM 中验证收到 `SIGTERM` 后 `<500 ms` 完成反注册 + 在途请求排空。
 
 ---
@@ -107,6 +107,6 @@ pub trait HealthProbe {
 ### 开发者接入示例大纲（30 行起服务）
 1. `let cfg = config.Load("service.toml")` 加载端口与注册中心配置；
 2. `let reg = nacos.NewRegistry(cfg.nacos)` 注册自身并订阅下游；
-3. `let lb = service_kit.NewP2cEwmaBalancer()` 绑定下游 `grpc` 客户端；
-4. `let chain = service_kit.Chain([otel.TraceMw(), resilience.CircuitMw(), service_kit.TimeoutMw(2000)])` 组装中间件；
-5. `service_kit.ServeWithGracefulShutdown(srv, reg, probe)` 托管生命周期。
+3. `let lb = service.NewP2cEwmaBalancer()` 绑定下游 `grpc` 客户端；
+4. `let chain = service.Chain([otel.TraceMw(), resilience.CircuitMw(), service.TimeoutMw(2000)])` 组装中间件；
+5. `service.ServeWithGracefulShutdown(srv, reg, probe)` 托管生命周期。

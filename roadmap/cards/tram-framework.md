@@ -3,7 +3,7 @@
 # 设计卡 19：`tram`（AI-Native 全栈 Web 框架 + 等保三级/国密/反量子 + `@Embed` 滚动迁移）
 
 > **状态（`2026-12-29`）：`✅ v0.3.0 PASS（5bd4580 独立审计通过，待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
-> - **v0.3.0 已验证交付（`5bd4580`，6 层无环 DAG）：** 接入 `smart-http ^0.1.0`（`SmartHttpTramHandler` `/healthz`/`/readyz` 快路径 + `SmartHttpAdapter` `maxKeepAliveRequests = 0` + TLS/TLCP 特性钩子）、`StdHttpAdapter` 显式 `maxKeepAliveRequests = 0`，以及全部 7 个 opt-in LEGO 适配器（`validator`/`captcha`/`policy-auth`/`webhook`/`job-queue`/`i18n`/`report`）。
+> - **v0.3.0 已验证交付（`5bd4580`，6 层无环 DAG）：** 接入 `smart-http ^0.1.0`（`SmartHttpTramHandler` `/healthz`/`/readyz` 快路径 + `SmartHttpAdapter` `maxKeepAliveRequests = 0` + TLS/TLCP 特性钩子）、`StdHttpAdapter` 显式 `maxKeepAliveRequests = 0`，以及全部 7 个 opt-in LEGO 适配器（`validator`/`captcha`/`authz`/`webhook`/`queue`/`i18n`/`report`）。
 > - **v0.3.0 实测指标：** `7/7` 矩阵 `check --deny-warnings` `0w`；默认 `24/24 ×4`、`--features lego` `27/27 ×4`；`10` 基准 `4.29s`（`BenchTramSmartHttpHealthzFastPath` `1.2 us` `78B/2a`、`BenchTramDispatchApi` `1.0 us`、`BenchTramStatelessAuthVerifyCached` `767.2 ns`）。
 > - **Stage 3A 诚实差距：** 待补充生成 TS SDK 的 `tsc --noEmit`、外部 Nacos/etcd/Passkey/TLCP 真服务联调与标准库原生 `SIGTERM` 信号挂钩。
 
@@ -12,7 +12,7 @@
 | 维度 | 内容 |
 | :--- | :--- |
 | **包名 / 定位** | **`tram`**（CLI 同名 `tram`）——对标 Ruby on Rails / Laravel / Django / Loco.rs / Phoenix 的 Lin 生态旗舰全栈应用框架 |
-| **LV 层级** | **L4（全栈应用框架 / 脚手架系统）**（底层复用的 `migrate` 为 L3，`db` 连接池与 `loom-ui`/`service-kit` 为 L2，`cbor` 为 L1） |
+| **LV 层级** | **L4（全栈应用框架 / 脚手架系统）**（底层复用的 `migrate` 为 L3，`db` 连接池与 `loom-ui`/`service` 为 L2，`cbor` 为 L1） |
 | **当前定级 → 目标定级** | **待新建** → **`S · 很强`**（开箱 10 分钟交付可上线的单二进制全栈系统，且原生支持 AI 协作与国内等保/密评/后量子演进） |
 | **核心差异化** | ① **纵向切片（Vertical Slice）架构**，AI 与人类零上下文爆炸；② **原生 `@Embed` 零 GC 滚动迁移**；③ **双模视图（`.html` 模板 + `loom-ui` 类型安全后台）**；④ **三档渐进 `[features]` 预设**（`starter` / `pro` / `gov-pqc`）；⑤ **9 大生产级工程护栏内置** |
 
@@ -38,7 +38,7 @@
    - **`starter`**（默认）：单二进制 + 单库 CRUD + 审计日志，**四库无痛切换**（`lindb` / `postgres` / `mysql` / `sqlite`，复用 `db.ConnectionPool`）；
    - **`pro`**（按需勾选）：`redis`（缓存/分布式锁）、`s3`（对象存储）、`otel`（链路追踪）、`ck`（ClickHouse 分析）、`jobs`（异步任务）、`nacos`（服务发现/配置中心）；
    - **`gov-pqc`**（政务/金融/关键基础设施合规档）：**三级等保三员分立（系统管理员/安全保密管理员/安全审计员，权责互斥）** + 2FA (`auth-extra` TOTP) / Passkey (`webauthn` 走独立 `cbor`) + **国密 TLCP / SM2 / SM3 / SM4** (`tlcp`/`gm`) + **反量子混合密钥交换 `X25519MLKEM768` 与 `ML-KEM-768` / `ML-DSA`** (`pqc`/`tls`)。
-5. **单体平滑演进微服务**：业务切片通过 `service-kit` 抽象 Trait 调用，前期同进程直调，流量增长后零改业务代码拆分为独立 `grpc`/`smart-socket` 微服务（挂 `nacos`/`etcd`）。
+5. **单体平滑演进微服务**：业务切片通过 `service` 抽象 Trait 调用，前期同进程直调，流量增长后零改业务代码拆分为独立 `grpc`/`smart-socket` 微服务（挂 `nacos`/`etcd`）。
 6. **9 大生产级工程护栏内置**：① 统一 `RequestContext`（UUIDv7 TraceId/TenantId/Actor/Deadline）；② 优雅停机（排水在飞请求与后台任务）；③ Transactional **Outbox** + API **幂等键**（防重复下单/扣款）；④ SQL **N+1 拦截**（请求级查询计数与阈值告警/阻断）；⑤ 行级**多租户**隔离；⑥ 启动 **Fail-Fast 配置校验**（`config`）；⑦ **RFC 9457 Problem Details** 标准错误响应；⑧ **`ObjectStorage` 多后端 + `magic-mime` 企业级文件治理**（`local` 默认 / `s3` 兼容 **RustFS**·MinIO·`lin-s3`·AWS·R2·OSS / `custom` 驱动；全栈主键与标识统一 **`uuid.NewV7()`** [`uuid >=0.1.4`]，强制 `<bucket>/<tenant>/<biz>/<yyyy>/<mm>/<dd>/<uuidv7>.<ext>` 分桶路由、桶级策略与 `Public`/`Tenant`/`Private` 三级可见性、短时签名下载 URL [SigV4 或常数时间 HMAC/EdDSA + `nosniff` + RFC 5987 `attachment`]、SHA-256 校验与 `AuditChain` 留痕）；⑨ 开发态 **Dev Toolbar**（SQL 耗时/N+1/Trace/路由调试条，生产强制关闭）。
 7. **五端全栖部署与 5 条硬边界铁律（Sans-IO `Dispatch` / `DispatchJson` 同核驱动）**：① **Server**（主目标，静态单二进制 / `3–6 MB` `FROM scratch` Docker）；② **Desktop `.exe`/`.app`**（回环 + 一次性令牌 + `grove-webview`）；③ **Mobile Android/iOS/OHOS**（95% 走云端 `tram` + `tram sdk gen --adapter uni|taro`，5% 离线场景编为 `.so`/`.xcframework`）；④ **浏览器纯 WASM + SW + IndexedDB/OPFS**；⑤ **浏览器扩展**（MV3 SW 调 `DispatchJson`）。**硬边界**：`tram` 核心仓零壳代码（M1 专注 Server 主核）；A 完整 OS 域支持 4 库/`redis`/`s3`/`gov-pqc`；B WASM/扩展域仅限 `--ui html` 或静态 `--ui spa` + `BrowserStore` 单用户 Local-First，`tram check` 硬拒 PG/MySQL/SQLite(FFI)/Redis/直连 S3/`gov-pqc` 主密钥/后台 Outbox 与大文件分块上传（无假 TCP 池/假分布式锁/假服务端鉴权）。
 8. **统一表结构与通用基础字段（`BaseColumns` / `RecordMeta`）**：可变业务表内置 8 列（UUIDv7 `id`、`tenant_id` 默认 `...0001`、UTC ms `created_at`/`updated_at`、非 NULL `created_by`/`updated_by` [系统任务 `...0000`]、`deleted_at` 默认 `0` 防 `UNIQUE` NULL 重复、乐观锁 `version` 冲突返 `409`）；可选 `@WithRemark`/`@WithStatus`/`@WithSort`/`@WithExt`；`@AppendOnly` 表（审计/Outbox/账本）仅保留 4 列；强制复数 `snake_case`、`<singular>_id`、`is_*`、`*_cents`/`DECIMAL(18,4)+currency`（禁浮点金额）、自动建 `idx_<table>_tenant_active` 与 `uk_<table>_tenant_<col>`。
@@ -55,18 +55,18 @@
 - **L4（本框架与 CLI）**：`tram`（`tram`）
 - **L3（按档位组合复用，严禁 L1/L2 反向依赖）**：
   - 核心：`migrate`（`@Embed` 滚动迁移）、`config`（Fail-Fast 多源热重载）、`auth-extra`（TOTP 2FA）、`jwt`、`prometheus`
-  - `pro` 可选：`redis`、`s3`、`otel`、`nacos`/`etcd`、`clickhouse`、`job-queue`、`webhook`、`magic-mime`（L1）
+  - `pro` 可选：`redis`、`s3`、`otel`、`nacos`/`etcd`、`clickhouse`、`queue`、`webhook`、`magic-mime`（L1）
   - `gov-pqc` 可选：`oauth2`、`webauthn`（依赖 L1 `cbor`，解耦阻塞依赖）、`keyring`
-- **L2（核心引擎与治理契约）**：`grove`（`web`/`tmpl`/`http`/`log`）、`service-kit`（5 大治理 Trait + 客户端 LB）、`db`（生产 `ConnectionPool`）、`orm` / `sql-builder`、`loom-ui`、`tls` / `tlcp`、`grpc` / `smart-socket`
+- **L2（核心引擎与治理契约）**：`grove`（`web`/`tmpl`/`http`/`log`）、`service`（5 大治理 Trait + 客户端 LB）、`db`（生产 `ConnectionPool`）、`orm` / `sql-builder`、`loom-ui`、`tls` / `tlcp`、`grpc` / `smart-socket`
 - **L1（零依赖基础算法）**：`bytes`、`cbor`、`uuid`、`decimal`、`erasure`、`gm`、`pqc`、`argon2`、`blake3`、`regex`、`url`、`router`、`resilience`、`cache`、`toml`、`yaml`、`zip`、`csv`
 - **核心 DIP Trait 契约**：`MigrationExecutor`（定义在 `migrate` L3，适配 `db`/`lindb`/`postgres`/`mysql`/`sqlite`）、`ObjectStorage`（`PutObject`/`GetObject`/`DeleteObject`/`HeadObject`/`PresignGet`/`PresignPut`，适配 `local` / `s3` [RustFS·MinIO·`lin-s3`·AWS·R2·OSS] / `custom`）、`JobQueue`（内存/DB/Redis）、`AuditSink`（防篡改哈希链落盘）。
 
 ## 5. 跨主轴互相验证闭环
 
-- **反哺主轴 1（微服务云原生）**：直接验证 `db.ConnectionPool`、`migrate`、`service-kit`、`nacos`、`otel`、`lin-s3` 与 `cbor`/`webauthn` 在真实业务切片中的端到端组合体验；
+- **反哺主轴 1（微服务云原生）**：直接验证 `db.ConnectionPool`、`migrate`、`service`、`nacos`、`otel`、`lin-s3` 与 `cbor`/`webauthn` 在真实业务切片中的端到端组合体验；
 - **联动主轴 6（办公与报表）**：后台切片直接消费 `chart` + `svg` + `icons` + `report` + `xlsx` v0.2 实现企业报表与百万行导出，反推 `loom-ui` 表单/表格/权限组件迭代；
-- **联动主轴 2（虚拟化与部署）**：输出 `<6 MB` 零 libc 单二进制在 `oci-runtime`/`vmm` MicroVM 中实测冷启与多租户隔离；
-- **联动长尾孵化池**：真实驱动 `cbor`、`magic-mime`、`validator`、`job-queue`、`webhook`、`policy-auth`（三员分立/ABAC）由「按需孵化」毕业为 `A` 档。
+- **联动主轴 2（虚拟化与部署）**：输出 `<6 MB` 零 libc 单二进制在 `oci`/`vmm` MicroVM 中实测冷启与多租户隔离；
+- **联动长尾孵化池**：真实驱动 `cbor`、`magic-mime`、`validator`、`queue`、`webhook`、`authz`（三员分立/ABAC）由「按需孵化」毕业为 `A` 档。
 
 ## 6. 生产级 Gate 1–7 验收标准与开发者接入示例大纲
 

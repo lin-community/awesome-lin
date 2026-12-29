@@ -1,15 +1,15 @@
 [← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | [← 返回主轴 1](../01-microservices-cloud.md)
 
-# 设计卡：`lin-bastion` v0.2 — 打通 HTTPS + 真 WebSocket→SSH TCP 代理与端侧捕获
+# 设计卡：`bastion` v0.2 — 打通 HTTPS + 真 WebSocket→SSH TCP 代理与端侧捕获
 
 > **状态（`2026-12-29`）：`✅ v0.3.0 PASS（52eb446 独立审计通过，待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
 > - **v0.3.0 已验证交付（`52eb446`，无环 DAG）：** 接入 `smart-http ^0.1.0` + SM2 `tlcp ^0.1.4`（`Plain`/`Tls13`/`TlcpSm2` 监听、`maxKeepAliveRequests = 0`、`RequestCtxPool` 清零、`SwitchableProtocol` WS→SSH 升级）、零 CDN CSP-nonce 控制台（`svg`/`icons`/`chart`）及防篡改合规报告导出（`report` `.TamperDetected` 失败关闭）。
-> - **v0.3.0 实测指标：** `4/4` 跨目标 `check --deny-warnings` `0w`（`native+tests`/`cmd/lin-bastion`/`x86_64-linux`/`wasm32-wasi`）；`15/15 ×4`；`6` 基准 `5.83s`（`BenchDirtyTileDetect720p` `5.7 ms` `0B/0a`、`BenchWebSshVt100Pipeline` `18.4 us`、`BenchComplianceReportHtmlExport` `291.8 us`）。
+> - **v0.3.0 实测指标：** `4/4` 跨目标 `check --deny-warnings` `0w`（`native+tests`/`cmd/bastion`/`x86_64-linux`/`wasm32-wasi`）；`15/15 ×4`；`6` 基准 `5.83s`（`BenchDirtyTileDetect720p` `5.7 ms` `0B/0a`、`BenchWebSshVt100Pipeline` `18.4 us`、`BenchComplianceReportHtmlExport` `291.8 us`）。
 > - **Stage 3A 诚实差距：** 待在真 OpenSSH `ssh` 客户端完成交互 PTY/端口转发 Gate 7 实测；OS 原生捕获/输入注入保留在纯 Lin DIP 边界外。
 
 ## 1. 定位、LV 层级与演进定级
 
-- **包名**：`lin-community/lin-bastion`（现有 `3,107L` 非测试代码）
+- **包名**：`lin-community/bastion`（现有 `3,107L` 非测试代码）
 - **LV 层级**：`L4`（双模零信任堡垒机 + WebSSH/WASM + UU 远程级零知识跨端远控）
 - **当前定级 → 目标定级**：`B · 半成品 → S · 很强`
 - **一句话定位**：v0.1 已跑通零信任身份认证（Argon2id+TOTP 防重放）、Fail-Closed RBAC、SHA-256 审计链、`known_hosts` Fail-Closed、RS-FEC 15% 丢包远控纯核与 7 端构建；v0.2 彻底消除「仅明文 HTTP + 内存态 SSH/画面」的半成品短板，落地**真 HTTPS/TLCP + 浏览器 WebSocket↔目标主机真 SSH TCP 代理 + SFTP 传输通道 + 被控端真实桌面捕获/输入注入薄适配器**。
@@ -18,7 +18,7 @@
 
 ## 2. 硬核竞品三维对比表
 
-| 对比维度 | JumpServer (Python/Go) | Teleport (Go) | RustDesk (Rust) | `lin-bastion` v0.2 (纯 Lin 目标) |
+| 对比维度 | JumpServer (Python/Go) | Teleport (Go) | RustDesk (Rust) | `bastion` v0.2 (纯 Lin 目标) |
 | :--- | :--- | :--- | :--- | :--- |
 | **功能覆盖** | 全量堡垒机 WebSSH/SFTP/录像/审批（部署重） | 零信任 SSH/K8s/DB 代理 + 短期证书 | 开源跨端远控 + 自建中继（无堡垒机） | **双模合体**：HTTPS/TLCP + 2FA/Passkey + **真 WebSocket→目标 SSH TCP 代理** + SFTP + Asciicast v2 在线回放 + **零知识加密中继（多会话双向路由）** + 桌面远控端真捕获/输入 |
 | **性能吞吐 / 延迟** | 多组件栈，WebSSH 延迟 `~15–30 ms` | 单代理延迟 `~3–8 ms` | 远控端到端 `<30 ms` | WebSSH 代理转发延迟 **`<2 ms`**；零知识中继单核 **`>=120k pkt/s`**；720p 脏矩形扫描 **`<=4.7 ms` (`0 allocs`)** |
@@ -50,7 +50,7 @@
 ## 4. `L4 → L3 → L2 → L1` 向下依赖树与 DIP Trait 契约
 
 ```text
-L4: lin-bastion v0.2 (核心服务端纯 Lin + 可选桌面 Agent FFI 壳；运行时经 PG Wire/S3 API 联动 lindb/lin-s3)
+L4: bastion v0.2 (核心服务端纯 Lin + 可选桌面 Agent FFI 壳；运行时经 PG Wire/S3 API 联动 lindb/lin-s3)
  ├─ L3: ssh / lin-link / auth-extra / webauthn / otel / s3 (录像归档) / postgres (对接 lindb)
  ├─ L2: loom-ui / vt100 / gui-kit / video / tls / tlcp / ws / smart-socket
  └─ L1: argon2 / erasure / blake3 / cbor
@@ -65,7 +65,7 @@ L4: lin-bastion v0.2 (核心服务端纯 Lin + 可选桌面 Agent FFI 壳；运�
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1**：由 `lin-edge v0.2` 提供边缘 WSS/HTTPS 反向代理；审计元数据落 `lindb`，Asciicast 录像落 `lin-s3`，Passkey 走 `webauthn`+`cbor`。
+- **主轴 1**：由 `edge v0.2` 提供边缘 WSS/HTTPS 反向代理；审计元数据落 `lindb`，Asciicast 录像落 `lin-s3`，Passkey 走 `webauthn`+`cbor`。
 - **主轴 5**：远控桌面端通过主轴 5 的 `window`+`wgpu` 实现 60 FPS 硬件加速画布显示，彻底超越纯软件 `SoftwareSurface`。
 - **主轴 6**：审计日志与工单报表直接调用 `xlsx v0.2` 一键导出带样式 Excel 审计报告。
 
@@ -74,7 +74,7 @@ L4: lin-bastion v0.2 (核心服务端纯 Lin + 可选桌面 Agent FFI 壳；运�
 ## 6. 生产级 Gate 1–7 验收标准与开发者接入示例大纲
 
 1. **Gate 7 真外部工具联调（必须全过）**：
-   - 本地起一台真实 OpenSSH `sshd`（或 `ssh` 测试服务端），通过 `lin-bastion` 的 `wss://` 接口（由 `node v24` WebSocket 客户端扮演浏览器）完成：**未知主机 Key 拒收 → 录入 `known_hosts` → 登录拿工单 → 实时执行 `uname -a` 收回真实输出 → 发送 `rm -rf /` 被策略拦截 → 断开自动落盘 Asciicast v2 并验证 SHA-256 审计链完整**；
-   - 两个真实 `node` TCP 端点经 `lin-bastion` 零知识中继互发 `lin-link` E2EE 帧验证端到端双向穿透且中继抓包零明文；
+   - 本地起一台真实 OpenSSH `sshd`（或 `ssh` 测试服务端），通过 `bastion` 的 `wss://` 接口（由 `node v24` WebSocket 客户端扮演浏览器）完成：**未知主机 Key 拒收 → 录入 `known_hosts` → 登录拿工单 → 实时执行 `uname -a` 收回真实输出 → 发送 `rm -rf /` 被策略拦截 → 断开自动落盘 Asciicast v2 并验证 SHA-256 审计链完整**；
+   - 两个真实 `node` TCP 端点经 `bastion` 零知识中继互发 `lin-link` E2EE 帧验证端到端双向穿透且中继抓包零明文；
    - 纯核 `native == wasm32-wasi == js-none` 字节一致 + 移动三端（Android `.so` / iOS `.a` / OHOS `.so`）真编译继续 `0` 错。
-2. **开发者接入大纲**：`./lin-bastion --https-listen 0.0.0.0:8443 --relay-listen 0.0.0.0:9443 --tls-cert ... --data ./data --s3-endpoint http://127.0.0.1:9000`。
+2. **开发者接入大纲**：`./bastion --https-listen 0.0.0.0:8443 --relay-listen 0.0.0.0:9443 --tls-cert ... --data ./data --s3-endpoint http://127.0.0.1:9000`。

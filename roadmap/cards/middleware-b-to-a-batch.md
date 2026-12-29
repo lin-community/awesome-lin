@@ -7,7 +7,7 @@
 >   - `db`（`20/20 ×4`，线程安全 `ConnectionPool`，获取释放 `242.9 ns` / `0 allocs`）、`orm`（`17/17 ×4`）；
 >   - `kafka`（`38 passed, 1 skipped ×4`）、`mongo`（`12/12 ×4`）、`k8s`（`17/17 ×4`，已接入真实 RFC 8446 TLS 1.3 mTLS）；
 >   - `s3`（`25/25 ×4`）、`llm`（`15/15 ×4`，彻底移除 `curl`/`std.process`，纯 Lin TLS 1.3 + Anthropic/Gemini）、`agent`（`22/22 ×4`，流式预算中断 + 条件/并行/HITL DAG）、`git`（`11/11 ×4`）。
-> - **同步就绪：** `migrate`（`7/7 ×4`）、`clickhouse`（`10/10 ×4`）、`nacos`（`15/15 ×4`）、`job-queue`（`4/4 ×4`）、`webhook`（`4/4 ×4`）、`policy-auth`（`6/6 ×4`）。
+> - **同步就绪：** `migrate`（`7/7 ×4`）、`clickhouse`（`10/10 ×4`）、`nacos`（`15/15 ×4`）、`queue`（`4/4 ×4`）、`webhook`（`4/4 ×4`）、`authz`（`6/6 ×4`）。
 > - **阶段二冲刺 S：** 在真实 Kafka/Mongo/K8s/Git/MinIO/`lin-s3` 容器集群完成 Gate 7 实网压测与故障注入。
 
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
@@ -63,7 +63,7 @@ L3 升级批次: kafka · mongo · k8s · s3 · llm · agent · git
 ## 5. 跨主轴互相验证闭环
 
 - **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：`s3 v0.2`（Multipart + Keep-Alive）直接作为 **`lin-s3`** 的官方客户端压测工具；`db.DbPool` + `orm v0.2` 驱动 `lindb v0.2` 与企业后台；`kafka`/`mongo`/`k8s` 打通微服务全栈。
-- **↔ 主轴 4（[音视频与 RTC](../04-av-live-rtc.md)）**：`iot-media-hub v0.2` 通过 `s3 v0.2` Multipart Upload 流式上传长时段监控录像。
+- **↔ 主轴 4（[音视频与 RTC](../04-av-live-rtc.md)）**：`media-hub v0.2` 通过 `s3 v0.2` Multipart Upload 流式上传长时段监控录像。
 - **↔ [长尾孵化池](../07-longtail-incubator.md)**：纯 Lin 去 `curl` 的 `llm v0.2` + 流式分支 `agent v0.2` + `mcp` 直接支撑 AI Agent 编排方向。
 
 ---

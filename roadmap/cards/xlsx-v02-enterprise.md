@@ -52,7 +52,7 @@ L3: xlsx v0.2 (DOM Workbook + Styles + Formula Eval + StreamWriter/StreamReader 
 
 ## 5. 跨主轴互相验证闭环
 
-- **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：业务后台、`lin-bastion` 审计台账、`lin-s3` 计费清单直接调用 `xlsx v0.2` 导出带表头样式、冻结首行与汇总公式的生产报表。
+- **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：业务后台、`bastion` 审计台账、`lin-s3` 计费清单直接调用 `xlsx v0.2` 导出带表头样式、冻结首行与汇总公式的生产报表。
 - **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：光储充日发电汇总、PLC 告警台账经 `report` 驱动 `xlsx v0.2` 定时生成并归档。
 - **↔ 主轴 6 内部闭环**：作为 `report` 商业报表引擎的一等输出后端，嵌入 `chart v0.2` 图表与 `barcode` 二维码，同时验证 `zip v0.2` 流式 Deflate 与 ZIP64。
 

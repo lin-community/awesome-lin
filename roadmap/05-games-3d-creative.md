@@ -65,23 +65,23 @@ flowchart TD
 ## 3. 五大技术升级清单
 
 1. **统一图形渲染后端 Trait (`GfxBackend`)**：
-   - 将 `render3d`、`gui-kit`、`gui`、`media-player` 共用的画面输出统一抽象为 `GfxSurface`（支持 `SoftwareSurface` 无头确定性测试 与 `WgpuSurface` 真机 60/120 FPS 硬件渲染一键切换），彻底解决「无头单测好写，真机跑不动 GPU」的割裂。
+   - 将 `render3d`、`gui-kit`、`gui`、`player` 共用的画面输出统一抽象为 `GfxSurface`（支持 `SoftwareSurface` 无头确定性测试 与 `WgpuSurface` 真机 60/120 FPS 硬件渲染一键切换），彻底解决「无头单测好写，真机跑不动 GPU」的割裂。
 2. **`window` + `wgpu` + `miniaudio` 生产闭环（含 IME & 剪贴板）**：
    - `window` 补齐高 DPI 缩放因子、系统剪贴板读写、原生 IME 组合框回调（Preedit/Commit 事件）与文件拖拽；
    - `wgpu` 补齐 SwapChain 重建、纹理上传（支持 RGBA8 与 YUV420p 三平面直传供主轴 4 硬解码/软解码渲染）、2D Instanced Quad + MSDF 字体管线（供主轴 6 `gui-kit`）；
-   - `miniaudio` 暴露无锁音频回调环，直接拉取 `audio-mixer` 与 `media-player` 的 PCM 帧。
+   - `miniaudio` 暴露无锁音频回调环，直接拉取 `audio-mixer` 与 `player` 的 PCM 帧。
 3. **游戏核心引擎补齐（`physics2d`/`physics3d` + `tilemap` + `godot`）**：
    - `physics2d` 补齐 `DistanceJoint` / `RevoluteJoint` / `PrismaticJoint` 与 2D 扫掠 CCD；
    - `physics3d` 补齐 `BallSocket` / `Hinge` / `Fixed` 关节与基础胶囊体角色控制器；
    - `tilemap` 从 `B→A`：补齐 TMX XML 解析、base64 + `gzip`/`zlib`/`zstd-pure` 压缩图层、等距与无限分块地图；
    - `godot`（GDExtension FFI）验证纯 Lin 脚本逻辑以动态库注入 Godot 4 场景树。
 4. **`--hot-update` 游戏逻辑热更实战**：
-   - 依托 Lin 工具链热更能力（基于 Lin 官方热更新机制），让游戏关卡脚本、AI 状态机、数值配置与 UI 布局在不重启进程、不丢 ECS 实体状态的前提下毫秒级热更新；静态资源通过主轴 1 `lin-s3` + `lin-edge` CDN 分发并做 SHA-256 签名校验。
+   - 依托 Lin 工具链热更能力（基于 Lin 官方热更新机制），让游戏关卡脚本、AI 状态机、数值配置与 UI 布局在不重启进程、不丢 ECS 实体状态的前提下毫秒级热更新；静态资源通过主轴 1 `lin-s3` + `edge` CDN 分发并做 SHA-256 签名校验。
 5. **5 大真可玩 Showcase 升维（告别演示壳）**：
    - **`jump-quest`**（2D 平台动作）：接入 `tilemap` TMX 关卡 + `physics2d` 平台碰撞 + `miniaudio` 音效 + `replay` 录像回放；
    - **`neon-survivor-2d`**（割草弹幕）：`ecs` 万级实体 + `wgpu` 批渲染 120 FPS + `--hot-update` 技能/波次热更；
    - **`stage3d-sandbox`**（3D PBR 场景）：`gltf` 骨骼动画 + `render3d` `wgpu` 硬件 PBR + `physics3d` 刚体关节互动；
-   - **`voxel-craft`**（体素沙盒）：Chunk 网格异步生成 + 贪心网格合并 + 持久化存档（复用 `storage-kit` + `lz4`）；
+   - **`voxel-craft`**（体素沙盒）：Chunk 网格异步生成 + 贪心网格合并 + 持久化存档（复用 `storage` + `lz4`）；
    - **`media-pdf-studio`**（桌面多媒体/PDF 创作台）：同时验证主轴 5 GPU 窗口 + 主轴 4 媒体解码 + 主轴 6 `pdf`/`gui-kit` 融合。
 
 ---
@@ -98,5 +98,5 @@ flowchart TD
 | :---: | :--- | :--- |
 | **L4（硬件绑定与 Showcase）** | `window`, `wgpu`, `gfx-ffi`, `miniaudio`, `openal`, `glfw`, `sdl3`, `raylib`, `godot`, `dialogs`, 5 大游戏 Showcase | `render3d`, `physics2d`, `physics3d`, `draw2d`, `gui-kit`, `gui`, `audio-mixer`, `ecs`, `tilemap`, `anim`, `input`, `replay`, `dynload` |
 | **L3（游戏玩法与关卡系统）** | `tilemap`, `anim`, `input`, `replay` | `gltf`, `image`, `audio`, `mp3`, `xml`, `gzip`/`zstd-pure`, `vecmath` |
-| **L2（渲染/物理/音视频/桥接核）** | `render3d`, `gltf`, `physics2d`, `physics3d`, `draw2d`, `font`, `text`, `gui-kit`, `gui`, `media-player`, `image`, `audio`, `mp3`, `audio-mixer`, `rudp`, `ios-bridge`, `android-bridge`, `ohos-bridge` | `vecmath`, `linalg`, `ecs`, `pathfinding`, `bytes`, `encoding`, `lz4`/`gzip`, `storage-kit` |
+| **L2（渲染/物理/音视频/桥接核）** | `render3d`, `gltf`, `physics2d`, `physics3d`, `draw2d`, `font`, `text`, `gui-kit`, `gui`, `player`, `image`, `audio`, `mp3`, `audio-mixer`, `rudp`, `ios-bridge`, `android-bridge`, `ohos-bridge` | `vecmath`, `linalg`, `ecs`, `pathfinding`, `bytes`, `encoding`, `lz4`/`gzip`, `storage` |
 | **L1（零依赖数学与基础）** | `vecmath`, `linalg`, `ecs`, `pathfinding`, `bytes`, `encoding`, `xml`, `lz4`, `gzip`, `zstd-pure`, `bridge-core` | 仅 `std` / `core` |

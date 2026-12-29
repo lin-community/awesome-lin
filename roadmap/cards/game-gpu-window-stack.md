@@ -41,10 +41,10 @@
    - 完整 Surface/SwapChain 生命周期（含窗口 Resize 重建与设备丢失恢复）；
    - 内置 3 条开箱即用 GPU 渲染管线：
      - **2D UI / Sprite 批渲染管线**（Instanced Quad + 圆角矩形 + 纹理图集 + 裁剪框，直接服务 `gui-kit`、`gui` 与 2D 游戏）；
-     - **YUV420p / NV12 视频着色器管线**（三平面纹理直传 GPU 色彩转换，直接服务主轴 4 播放器与 `lin-bastion` 远控画面，CPU 占用下降 >70%！）；
+     - **YUV420p / NV12 视频着色器管线**（三平面纹理直传 GPU 色彩转换，直接服务主轴 4 播放器与 `bastion` 远控画面，CPU 占用下降 >70%！）；
      - **3D PBR + 阴影贴图管线**（将 `render3d` 现有 `webgpu_wire` 真正接入 `wgpu` 设备执行，同时保留 `SoftwareSurface` 供无头 CI 像素确定性回归！）。
 3. **`miniaudio` 无锁实时音频闭环**：
-   - 封装无锁环形缓冲，直接拉取 `audio-mixer` 与 `media-player` 的 PCM 样本，保证主轴 4 音画同步主时钟误差 `<=10 ms` 与主轴 5 游戏音效零爆音。
+   - 封装无锁环形缓冲，直接拉取 `audio-mixer` 与 `player` 的 PCM 样本，保证主轴 4 音画同步主时钟误差 `<=10 ms` 与主轴 5 游戏音效零爆音。
 4. **物理、地图与脚本热更补齐**：
    - `physics2d` 补齐 `Revolute`/`Distance`/`Prismatic` Joints + 2D 扫掠 CCD；
    - `physics3d` 补齐 `Hinge`/`BallSocket`/`Fixed` Joints + 胶囊体角色控制器；
@@ -63,7 +63,7 @@
 L4: 5大游戏 Showcase / 桌面播放器(主轴4) / 桌面 Office(主轴6) / godot 插件
  ├─ L4 (硬件薄层): window / wgpu / miniaudio / dialogs / dynload
  ├─ L3: tilemap / anim / input / replay
- ├─ L2: media-player / render3d / gltf / physics2d / physics3d / draw2d / gui-kit / font / text / audio-mixer / image / audio / mp3
+ ├─ L2: player / render3d / gltf / physics2d / physics3d / draw2d / gui-kit / font / text / audio-mixer / image / audio / mp3
  └─ L1: vecmath / linalg / ecs / pathfinding / xml / gzip / lz4 / zstd-pure
 ```
 
@@ -84,10 +84,10 @@ pub trait GfxSurface {
 
 ## 5. 跨主轴互相验证闭环（主轴 5 成为生态图形心脏）
 
-- **反哺主轴 4（音视频/直播）**：`media-player` + `iot-media-hub` 桌面端直接调用 `GfxSurface.UploadYuv420pTexture` + `miniaudio` 输出硬件加速画面与声音，实现真机可看可听的酷狗/VLC 级播放器。
+- **反哺主轴 4（音视频/直播）**：`player` + `media-hub` 桌面端直接调用 `GfxSurface.UploadYuv420pTexture` + `miniaudio` 输出硬件加速画面与声音，实现真机可看可听的酷狗/VLC 级播放器。
 - **反哺主轴 6（Office/BI）**：`gui-kit`（`B→S`）与 `gui` 挂载 `WgpuSurface` + `window` 原生 IME 组合输入 + `font`/`text` 字形图集，支撑桌面版电子表格/文档/流程图编辑器真机 60 FPS 流畅编辑。
-- **反哺主轴 1（远控/运维）**：`lin-bastion` 桌面远控台直接享用 GPU 加速帧绘制与低延迟键鼠抓取。
-- **反向借力主轴 1**：5 大游戏 Showcase 资源包与 `--hot-update` 热更补丁托管在 `lin-s3` + `lin-edge` CDN。
+- **反哺主轴 1（远控/运维）**：`bastion` 桌面远控台直接享用 GPU 加速帧绘制与低延迟键鼠抓取。
+- **反向借力主轴 1**：5 大游戏 Showcase 资源包与 `--hot-update` 热更补丁托管在 `lin-s3` + `edge` CDN。
 
 ---
 

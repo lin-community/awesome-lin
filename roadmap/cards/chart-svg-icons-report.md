@@ -69,7 +69,7 @@ L3: report (统一商业报表引擎)
 
 ## 5. 跨主轴互相验证闭环
 
-- **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：`lin-edge`/`lin-s3`/`lindb`/`lin-bastion` 控制台接入 `loom-ui` + `icons` + `chart v0.2`；审计与账单报表走 `report` 一键导出。
+- **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：`edge`/`lin-s3`/`lindb`/`bastion` 控制台接入 `loom-ui` + `icons` + `chart v0.2`；审计与账单报表走 `report` 一键导出。
 - **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：光储充电站每日功率曲线与班次巡检单全自动产出。
 - **↔ 主轴 4（[音视频与 RTC](../04-av-live-rtc.md)）**：导播台码率/丢包/卡顿实时图表与国标巡检报告复用同一引擎。
 

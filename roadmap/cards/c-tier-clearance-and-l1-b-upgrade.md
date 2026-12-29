@@ -1,4 +1,4 @@
-[← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | 关联卡：[iot-media-hub v0.2 与 WebRTC](iot-media-hub-v02-and-webrtc.md) · [xlsx v0.2 企业级](xlsx-v02-enterprise.md) · [鉴权/OTel/CBOR 底座](auth-otel-cbor-stack.md)
+[← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | 关联卡：[media-hub v0.2 与 WebRTC](iot-media-hub-v02-and-webrtc.md) · [xlsx v0.2 企业级](xlsx-v02-enterprise.md) · [鉴权/OTel/CBOR 底座](auth-otel-cbor-stack.md)
 
 # 设计卡：全生态短板清零（`C → A`）+ L1 底座全面升维（`B → A`）
 
@@ -55,7 +55,7 @@ L1 解绑: cbor (0 依赖, RFC 8949, 立即解绑 webauthn) · 追踪解封 msgp
 ```
 
 ### 核心 DIP Trait 契约
-- `ffmpeg.Decoder` 直接实现 `media_player.VideoCodec` 与 `media_player.AudioCodec`（与纯 Lin `video` VP8 与 `video-hw` 无缝热切换）；
+- `ffmpeg.Decoder` 直接实现 `player.VideoCodec` 与 `player.AudioCodec`（与纯 Lin `video` VP8 与 `video-hw` 无缝热切换）；
 - `sysinfo.SysInfoProvider` 区分 `LinuxProcProvider`（100% 纯 Lin）、`NativeOsProvider`（macOS/Windows 真系统调用）与 `MockSysInfoProvider`（测试），绝不静默返回假零值；
 - `zip.StreamSink` 统一抽象文件与网络流写入，供 `xlsx v0.2`/`docx`/`pptx` 共享。
 

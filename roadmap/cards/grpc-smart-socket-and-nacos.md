@@ -3,7 +3,7 @@
 # 设计卡：`grpc` + `smart-socket` + `nacos`（高性能 RPC 与注册中心铁三角）
 
 > **状态（`2026-12-29`）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已验证交付：** `nacos` 已本地升级达 A（`15/15 ×4`，跨 `native`/`x86_64-linux` `0w`），配合 `tls`（`A→S`，`54/54 ×4`，RFC 8446 TLS 1.3 mTLS + `X25519MLKEM768`）与 `service-kit` v0.1.0（`5/5 ×4`）打通发现与治理解耦。
+> - **已验证交付：** `nacos` 已本地升级达 A（`15/15 ×4`，跨 `native`/`x86_64-linux` `0w`），配合 `tls`（`A→S`，`54/54 ×4`，RFC 8446 TLS 1.3 mTLS + `X25519MLKEM768`）与 `service` v0.1.0（`5/5 ×4`）打通发现与治理解耦。
 > - **阶段二诚实差距：** 待在真实官方 Nacos 2.x Server（`8848`+`9848`）与 `grpc-go`/`grpcurl` 容器上完成 Gate 7 实网长连推送与 BidiStream 对拍。
 
 ## 1. 定位、LV 层级与演进定级
@@ -34,15 +34,15 @@
   - 完善背压高/低水位线与零拷贝分片读写缓冲。
 - **`grpc` (`A → S`)**：
   - 补齐**全双工 `BidiStream`**（独立读/写帧并发协程 + HTTP/2 流级与连接级 `WINDOW_UPDATE` 背压）；
-  - 集成 `service-kit` 的 `LoadBalancer` 与 `Middleware`（支持多后端连接池、Deadline `grpc-timeout` 自动取消、`grpc-encoding: gzip` 压缩）；
-  - 解除对阻塞态 `protobuf` （上游已知编译阻塞） 的强耦合：核心传输接受任意 `service_kit.Codec`（支持手写/代码生成 Protobuf wire 或 JSON/CBOR）。
+  - 集成 `service` 的 `LoadBalancer` 与 `Middleware`（支持多后端连接池、Deadline `grpc-timeout` 自动取消、`grpc-encoding: gzip` 压缩）；
+  - 解除对阻塞态 `protobuf` （上游已知编译阻塞） 的强耦合：核心传输接受任意 `service.Codec`（支持手写/代码生成 Protobuf wire 或 JSON/CBOR）。
 - **`nacos` (`B → S`)**：
   - 完整实现 **Nacos 2.x gRPC 9848 协议**（`ConnectionSetupRequest`、`HealthCheckRequest` 后台自动保活断线重连、`InstanceRequest` 临时实例注册、`SubscribeServiceRequest` 服务端主动 `NotifySubscriberRequest` 实时推送、`ConfigBatchListenRequest` 配置变更推送）；
   - 保留 Nacos HTTP v2/v1 鉴权（AccessToken 自动续签）与命名空间/分组隔离；
-  - 直接实现 `service-kit.Registry` 与 `config.Source` Trait。
+  - 直接实现 `service.Registry` 与 `config.Source` Trait。
 
 ### 诚实克制边界
-- `grpc` **不做** HTTP/2 服务端推送（RFC 9113 已废弃）与老旧 gRPC-Web 文本代理（由 `lin-edge` 网关层按需转译）。
+- `grpc` **不做** HTTP/2 服务端推送（RFC 9113 已废弃）与老旧 gRPC-Web 文本代理（由 `edge` 网关层按需转译）。
 - `nacos` **不做** Nacos 服务端 Raft 集群实现（仅做全能客户端 SDK，服务端可用官方 Nacos 2.x 或 `etcd`）。
 
 ---
@@ -50,24 +50,24 @@
 ## 4. `L4 → L3 → L2 → L1` 向下依赖树与 DIP Trait 契约
 
 ```text
-L4: lin-edge / 业务微服务集群
- └─ L3: nacos (实现 service_kit.Registry + config.Source)
-     └─ L2: service-kit / grpc (HTTP/2 + HPACK + 4种流) / smart-socket (TCP/UDP + TLS/TLCP)
+L4: edge / 业务微服务集群
+ └─ L3: nacos (实现 service.Registry + config.Source)
+     └─ L2: service / grpc (HTTP/2 + HPACK + 4种流) / smart-socket (TCP/UDP + TLS/TLCP)
          ├─ L2: tls / tlcp
          └─ L1: bytes / encoding / gzip / resilience
 ```
 
 - **关键 DIP 契约**：
   - `smart_socket.Transport` 对 `tls.TlsStream` / `tlcp.TlcpStream` 透明封装；
-  - `grpc.Client` 注入 `service_kit.LoadBalancer` 与 `List[service_kit.Middleware]`；
-  - `nacos.Client` 实现 `service_kit.Registry`（零改造替换 `etcd`）。
+  - `grpc.Client` 注入 `service.LoadBalancer` 与 `List[service.Middleware]`；
+  - `nacos.Client` 实现 `service.Registry`（零改造替换 `etcd`）。
 
 ---
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1 内部**：`lin-edge v0.2` 通过 `nacos`/`etcd` 动态热更新上游池，并通过 `smart-socket` 统一承载 TLS/TLCP 连接；`otel` 通过 `grpc` 发送真实 OTLP/gRPC 遥测数据。
-- **主轴 3/4**：`smart-mqtt` 与 `iot-media-hub` 共享 `smart-socket` 的 TLS/TLCP 传输与背压控制。
+- **主轴 1 内部**：`edge v0.2` 通过 `nacos`/`etcd` 动态热更新上游池，并通过 `smart-socket` 统一承载 TLS/TLCP 连接；`otel` 通过 `grpc` 发送真实 OTLP/gRPC 遥测数据。
+- **主轴 3/4**：`smart-mqtt` 与 `media-hub` 共享 `smart-socket` 的 TLS/TLCP 传输与背压控制。
 
 ---
 

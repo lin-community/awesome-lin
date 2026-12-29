@@ -1,9 +1,9 @@
-[← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | [主轴 4：音视频与 RTC](../04-av-live-rtc.md) | 关联卡：[iot-media-hub v0.2 与 WebRTC](iot-media-hub-v02-and-webrtc.md)
+[← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) | [主轴 4：音视频与 RTC](../04-av-live-rtc.md) | 关联卡：[media-hub v0.2 与 WebRTC](iot-media-hub-v02-and-webrtc.md)
 
 # 设计卡：`gb28181` 完整国标安防视频联网全栈（GB/T 28181-2022 + GB 35114）
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（Gate B PASS · 已接入 iot-media-hub v0.3，待 0.22.0 GA 发布）`**
-> - 独立的完整 `gb28181` 协议库（SIP 信令 + PS/RTP 编解码与 Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）已通过 Gate B 独立验证，并已正式集成进 **`iot-media-hub v0.3.0`**（`a99bab4` **PASS**，`18/18 ×4`）。
+> **状态（`2026-12-29`）：`✅ 本地已达 A（Gate B PASS · 已接入 media-hub v0.3，待 0.22.0 GA 发布）`**
+> - 独立的完整 `gb28181` 协议库（SIP 信令 + PS/RTP 编解码与 Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）已通过 Gate B 独立验证，并已正式集成进 **`media-hub v0.3.0`**（`a99bab4` **PASS**，`18/18 ×4`）。
 > - Stage 3A 聚焦真实国标摄像头/模拟器联调。
 
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
@@ -29,7 +29,7 @@
 | 分类 | 具体清单 |
 |---|---|
 | **核心必保（绝不能少）** | ① **完整 MPEG-PS 解封装/封装**：PS Pack(`0xBA`)/System(`0xBB`)/PSM(`0xBC`)/PES(`0xE0`/`0xC0`)，精准分离 H.264/H.265/G.711A/AAC ES 与 90kHz PTS/DTS；② **UDP/TCP SIP 完整事务机**：`REGISTER`（Digest MD5/SHA-256 + 过期刷新）、`Keepalive` 心跳保活与离线摘除、`Catalog` 设备通道目录解析（复用 `xml` 防 XXE）、`INVITE/ACK/BYE` 实时点播与 `Playback`/`Download` 历史录像、`INFO` 暂停/拖动/倍速、`RecordInfo` 录像检索；③ **云台控制**：GB/T 28181 附录 A 8 字节 A5 PTZ 指令编码（上下左右/变倍/光圈/预置位/巡航）+ 守望/报警订阅（`SUBSCRIBE`/`NOTIFY`）；④ **传输兼容**：UDP RTP 乱序抖动窗（NACK/SSRC 校验）+ TCP 被动/主动模式（RFC 4571 2 字节长度头）；⑤ **GB 35114 国密认证**：复用 `gm`（SM2 签名 + SM3 摘要 + SM4 流加密可选）支持 A/B 级设备鉴权。 |
-| **诚实克制（不盲目膨胀）** | ① 不内置完整国标上级/下级多域级联平台数据库与 Web 后台（由 `iot-media-hub v0.2` + `lindb` 承接）；② 不做语音编码转码（G.711A/AAC 透传或由上层调用 `audio`/`ffmpeg`）；③ 不在纯 Lin 库内做 AI 人脸/车牌识别（通过帧回调交给 `onnxruntime`）。 |
+| **诚实克制（不盲目膨胀）** | ① 不内置完整国标上级/下级多域级联平台数据库与 Web 后台（由 `media-hub v0.2` + `lindb` 承接）；② 不做语音编码转码（G.711A/AAC 透传或由上层调用 `audio`/`ffmpeg`）；③ 不在纯 Lin 库内做 AI 人脸/车牌识别（通过帧回调交给 `onnxruntime`）。 |
 
 ---
 
@@ -48,15 +48,15 @@ L3: gb28181 (SIP信令事务机 + MPEG-PS引擎 + PTZ/Catalog/回放 + GB 35114)
 
 ### 核心 DIP Trait 契约
 - `pub trait GbDeviceStore`：设备/通道状态持久化契约（默认内存态，生产直插 `lindb v0.2` / `postgres`）。
-- `pub trait GbMediaSink`：PS 解复用后的 ES 帧输出契约（`OnVideoFrame(ssrc, codec, pts90k, isKey, nalu)` / `OnAudioFrame(...)`），直接接入 `iot-media-hub v0.2` 与 `lin-s3` 录像器。
+- `pub trait GbMediaSink`：PS 解复用后的 ES 帧输出契约（`OnVideoFrame(ssrc, codec, pts90k, isKey, nalu)` / `OnAudioFrame(...)`），直接接入 `media-hub v0.2` 与 `lin-s3` 录像器。
 - `pub trait GbAuthProvider`：设备密码/国密证书校验钩子（支持标准 Digest 与 GB 35114 双向认证无缝切换）。
 
 ---
 
 ## 5. 跨主轴互相验证闭环
 
-- **↔ 主轴 4（`iot-media-hub v0.2`）**：作为国标南向核心引擎，将摄像头 MPEG-PS 流实时转为 HTTP-FLV / LL-HLS / WebRTC 供浏览器播放。
-- **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：`modbus`/`opcua`/`power-grid` 告警直接下发 `gb28181.SendPtzPreset(camId, preset)` 转向故障设备并触发录像抓取。
+- **↔ 主轴 4（`media-hub v0.2`）**：作为国标南向核心引擎，将摄像头 MPEG-PS 流实时转为 HTTP-FLV / LL-HLS / WebRTC 供浏览器播放。
+- **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：`modbus`/`opcua`/`energy` 告警直接下发 `gb28181.SendPtzPreset(camId, preset)` 转向故障设备并触发录像抓取。
 - **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：历史录像回放/下载流直接切片写入 `lin-s3`，设备目录与心跳审计持久化到 `lindb`。
 
 ---

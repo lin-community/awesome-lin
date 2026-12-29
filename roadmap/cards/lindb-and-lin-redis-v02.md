@@ -41,7 +41,7 @@
 
 ### 诚实克制边界
 - `lindb` **不做** 分布式 Sharding、存储过程 PL/pgSQL、全文分词引擎与 PostGIS（专注最强单机嵌入式/轻量 PG 服务）。
-- `lin-redis` **不做** Redis Cluster 16384 槽分片迁移与完整 Lua 5.1 虚拟机嵌入（复杂服务端脚本可用 `lin-edge`/应用层或受限表达式替代）。
+- `lin-redis` **不做** Redis Cluster 16384 槽分片迁移与完整 Lua 5.1 虚拟机嵌入（复杂服务端脚本可用 `edge`/应用层或受限表达式替代）。
 
 ---
 
@@ -49,7 +49,7 @@
 
 ```text
 L4: lindb v0.2 / lin-redis v0.2
- ├─ L2: storage-kit (FilePageIo / WalFile / PageCache / CRC32C) / tls / smart-socket
+ ├─ L2: storage (FilePageIo / WalFile / PageCache / CRC32C) / tls / smart-socket
  ├─ L3: prometheus (指标导出)
  └─ L1: lz4 (RDB 压缩) / bytes / encoding
 ```
@@ -58,9 +58,9 @@ L4: lindb v0.2 / lin-redis v0.2
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1**：`lindb` 承载 `lin-bastion` 资产/工单/审计持久化与微服务业务库；`lin-redis` 承载 `lin-edge` 分布式限流与 `job-queue` 任务队列（利用 `BLPOP`/Streams）。
+- **主轴 1**：`lindb` 承载 `bastion` 资产/工单/审计持久化与微服务业务库；`lin-redis` 承载 `edge` 分布式限流与 `queue` 任务队列（利用 `BLPOP`/Streams）。
 - **主轴 2**：在 `vmm` MicroVM 中作为 `virtio-blk` + `virtio-net` 最高压实测负载。
-- **主轴 4/6**：`lin-redis` 承接 `iot-media-hub` 弹幕削峰与在线人数统计；`lindb` 为 `report`/`chart`/`xlsx` 提供标准 PG SQL 报表数据源。
+- **主轴 4/6**：`lin-redis` 承接 `media-hub` 弹幕削峰与在线人数统计；`lindb` 为 `report`/`chart`/`xlsx` 提供标准 PG SQL 报表数据源。
 
 ---
 

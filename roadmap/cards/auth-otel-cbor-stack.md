@@ -6,7 +6,7 @@
 > - **已验证交付：**
 >   - `cbor`（L1 新建）：`4/4 ×4`，跨 4 目标 `0w`，零依赖 RFC 8949 + 确定性编码 + 防炸弹上限（`DecodeAttestation4KB` `8.4 us` / `473.6 MB/s`）；
 >   - `webauthn`（L3）：已成功从阻塞态 `msgpack` 迁移至纯 Lin `cbor >=0.1.0`，`13/13 ×4`，跨 4 目标 `0w`（`ParseAuthData` `849.8 ns`、`VerifyClientData` `2.2 us`）；
->   - `policy-auth`（L3 新建）：`6/6 ×4`，跨 3 目标 `0w`，统一 RBAC/ABAC(`expr`)/ReBAC + Casbin `.conf/.csv` + 热重载（`RbacEnforce` `5.3 us`）。
+>   - `authz`（L3 新建）：`6/6 ×4`，跨 3 目标 `0w`，统一 RBAC/ABAC(`expr`)/ReBAC + Casbin `.conf/.csv` + 热重载（`RbacEnforce` `5.3 us`）。
 > - **阶段二冲刺 S：** 对接真实 OpenTelemetry Collector（`:4317` gRPC & `:4318` HTTP）与真实浏览器 Passkey 联调。
 
 ## 1. 定位、LV 层级与演进定级
@@ -35,7 +35,7 @@
 ## 3. 核心必保 vs 诚实克制边界
 
 ### 核心必保（绝不能少）
-- **`cbor`（L1 独立基础库）**：严格 RFC 8949（含整数最短编码、Canonical Deterministic Encoding、Indefinite-length 流式边界、严格防 OOM 长度与递归深度上限），不仅服务 `webauthn`，同时作为 CoAP / IoT 边缘协议（主轴 3）与 `service-kit` 二进制序列化备选。
+- **`cbor`（L1 独立基础库）**：严格 RFC 8949（含整数最短编码、Canonical Deterministic Encoding、Indefinite-length 流式边界、严格防 OOM 长度与递归深度上限），不仅服务 `webauthn`，同时作为 CoAP / IoT 边缘协议（主轴 3）与 `service` 二进制序列化备选。
 - **全链路安全铁律**：
   - 严禁 `alg: none` 与 RS/HS 算法混淆；所有口令/HMAC/TOTP/CSRF 比对必须 `crypto.ConstantTimeEq`；所有私钥与恢复码析构必须 `crypto.Zeroize()`；
   - `oauth2` Discovery / JWKS 拉取强制复用 SSRF 防护（禁内网私有段与重定向绕过）；
@@ -51,7 +51,7 @@
 ## 4. `L4 → L3 → L2 → L1` 向下依赖树与 DIP Trait 契约
 
 ```text
-L4: lin-edge / lin-s3 / lin-bastion / grove / iot-media-hub
+L4: edge / lin-s3 / bastion / grove / media-hub
  └─ L3: otel / auth-extra / webauthn / oauth2 / jwt / prometheus
      ├─ L2: grpc / tls (原生加密导出与 OIDC 拉取)
      └─ L1: cbor (新建) / asn1 / rsa / argon2 / bytes / encoding / url
@@ -65,9 +65,9 @@ L4: lin-edge / lin-s3 / lin-bastion / grove / iot-media-hub
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1**：`lin-edge` 入口生成 `traceparent` → `service-kit` 透传给 `grpc` 微服务 → `otel` 通过 OTLP/gRPC 上报至 Jaeger/OTel Collector；`lin-bastion` 与 `lin-s3` Web 后台接入 `auth-extra` 2FA + `webauthn` Passkey。
+- **主轴 1**：`edge` 入口生成 `traceparent` → `service` 透传给 `grpc` 微服务 → `otel` 通过 OTLP/gRPC 上报至 Jaeger/OTel Collector；`bastion` 与 `lin-s3` Web 后台接入 `auth-extra` 2FA + `webauthn` Passkey。
 - **主轴 3**：`coap` 与边缘设备固件复用 L1 `cbor` 做紧凑二进制遥测编码。
-- **主轴 4/6**：`iot-media-hub` 与 `lin-workspace` 统一使用 `oauth2`/`jwt` 鉴权与 `otel` 耗时追踪。
+- **主轴 4/6**：`media-hub` 与 `lin-workspace` 统一使用 `oauth2`/`jwt` 鉴权与 `otel` 耗时追踪。
 
 ---
 

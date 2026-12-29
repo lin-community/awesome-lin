@@ -37,7 +37,7 @@
    - 原生 `tls` (HTTPS) 与国密 `tlcp` 终结，拒绝路径穿越与非规范 Bucket 名。
 2. **纠删码引擎与 Bit-rot 静默腐坏自愈**：
    - 深度复用 `erasure`（`S` 档 SIMD RS 编解码）按 `dataShards + parityShards`（默认 `4+2` 或 `8+4`，单盘退化为校验块模式）条带化切片落盘至多目录/多磁盘集合；
-   - 每分片写入 **BLAKE3 / CRC32C 块校验和**（复用 `blake3` + `storage-kit`）；读取时实时校验，若发现任意 `<=M` 块缺失或 1 字节静默位翻转（Bit-rot），**自动无感纠删码重建并后台写回自愈**；
+   - 每分片写入 **BLAKE3 / CRC32C 块校验和**（复用 `blake3` + `storage`）；读取时实时校验，若发现任意 `<=M` 块缺失或 1 字节静默位翻转（Bit-rot），**自动无感纠删码重建并后台写回自愈**；
    - 元数据原子落盘（临时文件 `fsync` + 原子 `rename`，防 `kill -9` 半写损坏）；多节点集群模式通过 `raft` 同步 Bucket/IAM 元数据。
 3. **IAM / Policy / AccessKey 零信任体系**：
    - Root 账号（Argon2id + `auth-extra` TOTP 可选）+ 多组 `AccessKey / SecretKey`（`keyring` 加密落盘，比对全程 `ConstantTimeEq`）；
@@ -60,7 +60,7 @@
 ```text
 L4: lin-s3 (单二进制: S3 API :9000 + Web Console :9001)
  ├─ L3: chart (监控图表) / prometheus + otel / auth-extra / keyring / config / s3 (自测客户端)
- ├─ L2: loom-ui (Web Console) / icons / storage-kit (原子落盘/CRC32C/PageIo) / raft (多节点元数据共识) / smart-socket + tls + tlcp
+ ├─ L2: loom-ui (Web Console) / icons / storage (原子落盘/CRC32C/PageIo) / raft (多节点元数据共识) / smart-socket + tls + tlcp
  └─ L1: erasure (SIMD RS 纠删码) / blake3 / argon2 / xml (S3 XML 编解码) / url / bytes / encoding
 ```
 
@@ -87,9 +87,9 @@ pub trait MetadataStore {
 
 ## 5. 跨主轴互相验证闭环
 
-- **主轴 1 内部**：`lin-edge v0.2` 把 `lin-s3` 作为静态资源源站 + CDN 回源目标；`lindb`/`lin-redis` 定时快照备份直传 `lin-s3`。
-- **主轴 4（音视频/直播）**：`iot-media-hub` 与 `gb28181` 的 HLS `.ts`/fMP4 切片、安防告警抓拍与录像回放直接归档至 `lin-s3`。
-- **主轴 5（游戏）**：游戏大资产包与 `--hot-update` 补丁包托管在 `lin-s3` 并经 `lin-edge` 加速下发。
+- **主轴 1 内部**：`edge v0.2` 把 `lin-s3` 作为静态资源源站 + CDN 回源目标；`lindb`/`lin-redis` 定时快照备份直传 `lin-s3`。
+- **主轴 4（音视频/直播）**：`media-hub` 与 `gb28181` 的 HLS `.ts`/fMP4 切片、安防告警抓拍与录像回放直接归档至 `lin-s3`。
+- **主轴 5（游戏）**：游戏大资产包与 `--hot-update` 补丁包托管在 `lin-s3` 并经 `edge` 加速下发。
 - **主轴 6（Office/报表）**：`xlsx`/`pdf-gen`/`report` 导出的企业报表直存 `lin-s3` 并向前端签发短时效 Presigned URL；`lin-s3` Web Console 直接使用主轴 6 的 `chart`/`icons` 展示磁盘与吞吐大盘。
 
 ---

@@ -40,14 +40,14 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
-| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
+| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`acorn`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`lint`、`audit`、`fix`、`spec`、`semver-check`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、`intellij-lin`、DWARF 调试与 VS Code 插件 | — |
 | [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`、`arbor`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、`loom-ui`（响应式 Web UI 组件库）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`、`barcode`、`geo`、`gltf`、`render3d`、`physics3d`、`pointcloud`、`media`、`video`（VP8 与 H.264 解析）、`player`、`rtsp`、`gb28181`、`media-hub`、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`、`mp3`、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`、`ffmpeg`、`video-hw`、`godot`、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码器（H.264/VP9/AV1） |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M 固件、`draw2d`（`@NoGC`）、`mcu-hal`、`fs-bare`、`net-bare`、`rtos`、`vmm`、`kvm`/`hvf`（FFI）、`lin-os`、`mqtt`、`coap`、`modbus`、`can`、`opcua`、`s7comm`、`energy`、`nmea`、`uds`、`iso7816`、`pcsc`/`serial`/`ble`（FFI）、`tsdb-ring`（见 `edge-aiot-replay`、`LinScope`） | 纯 Lin BLE / 传感器驱动 |
 | [**安全与密码学**](#安全与密码学) | 🟢 可用 | 内置 `std.crypto`/`std.tls`/`std.hash`、`jwt`、`oauth2`、`auth-extra`、`authz`、`ldap`、`captcha`、`webauthn`、`argon2`、`keyring`、`asn1`、`rsa`、`gm`、`tlcp`、`pqc`、`tls`、`acme`、`bastion`（零信任堡垒机） | 第三方密码审计、HSM/PKCS#11 |
-| [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`、`nats`、`kafka`、`amqp`、`queue`、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`、`ssh`、`raft`、`service`、`flags`、`erasure`、`net-pkt`、`oci`、`etcd`、`nacos`、`k8s`、`aws`、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | — |
+| [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`、`nats`、`kafka`、`amqp`、`queue`、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`、`ssh`、`raft`、`service`、`flags`、`erasure`、`net-pkt`、`oci`、`breeze`、`etcd`、`nacos`、`k8s`、`aws`、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | — |
 | [**移动应用开发**](#移动应用开发) | 🟡 早期 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`）、`bridge-core`、`android-bridge`（JNI/Kotlin）、`ios-bridge`（Swift/XCFramework）、`ohos-bridge`（ArkTS/NAPI）生成器与起始模板（见 `secure-core-multiplatform`） | 移动端 UI 绑定 / 应用示例 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟡 早期 | 原生可执行文件、C FFI 宿主互操作、`grove.webview`、`grove-webview`（FFI 原生 WebView）、`window`（FFI）、`glfw`、`dialogs`、`gui`、`gui-kit`、`ime`、`svg`、`icons`、`diagram`、`font`、`text`（见 `local-ai-desk`、`星际打字员`） | 纯 Lin 原生窗口后端、复杂文本塑形 |
 | [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟢 可用 | `core.math`、`decimal`（BigInt 与 Decimal）、`orderbook`（确定性 L2/L3 撮合引擎）、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`tensor`（步长 N 维张量、GEMM、Safetensors/NPY）、`dataframe`（DataFrame/Series、CSV/NDJSON、Parquet Pro）、`arrow`（列式 IPC 与计算内核）、`chart`（SVG/PNG 图表）、`report`（声明式 BI 报表引擎）、`tiktoken`（BPE 分词器）、`vec-index`（Flat/HNSW/SQ8 RAG）、`expr`（安全规则引擎）、`mcp`（MCP SDK）、`agent`（AI Agent 编排）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | GPU 张量加速 |
@@ -91,7 +91,7 @@ L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
 
 L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
     • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, duckdb, zstd, jpeg, webp, ffmpeg, video-hw, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, kvm, hvf, pcsc, serial, ble, dts, lin-tls, lin-grpc
-    • 独立系统与服务：edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, lin-os, oci
+    • 独立系统与服务：edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, acorn, breeze, lin-os, oci
     • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
 
@@ -276,6 +276,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/erasure](https://github.com/lin-community/erasure) `(pkg)` — 纯 Lin 零 GC SIMD GF(2^8) Reed-Solomon 纠删码与低延迟包级前向纠错（FEC）单库。`lin add lin-community/erasure`
 - [lin-community/net-pkt](https://github.com/lin-community/net-pkt) `(pkg)` — 零 GC 纯 Lin L2-L4 网络数据包解析器、构造器、流五元组检查与 RFC 校验和核心库。`lin add lin-community/net-pkt`
 - [lin-community/oci](https://github.com/lin-community/oci) `(pkg)` — 纯 Lin 轻量级 OCI / microVM 容器运行时与镜像解包器，基于 `vmm`、`tar`、`gzip`、`zstd-pure`、`s3`、`fs-bare`、`net-bare` 与 `bytes` 构建。`lin add lin-community/oci`
+- [lin-community/breeze](https://github.com/lin-community/breeze) `(tool)` — 超轻量纯 Lin 多协议代理核心，支持 SS2022、Trojan-TLS、SOCKS5、HTTP CONNECT 与后量子 `breeze-mux` 帧多路复用传输，提供单二进制守护进程与 C99 FFI SDK。
 
 ---
 
@@ -516,6 +517,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/zstd](https://github.com/lin-community/zstd) `(ffi)` — 基于动态加载的 Zstandard（`libzstd`）绑定与惯用压缩/解压封装库。`lin add lin-community/zstd`
 - [lin-community/zstd-pure](https://github.com/lin-community/zstd-pure) `(pkg)` — 纯 Lin RFC 8878 Zstandard（`zstd`）压缩与解压库（内置 XXH64 校验）。`lin add lin-community/zstd-pure --as zstd`
 - [lin-community/brotli](https://github.com/lin-community/brotli) `(pkg)` — 纯 Lin 零依赖 RFC 7932 Brotli 解压器与 LZ77/Huffman 压缩器。`lin add lin-community/brotli`
+- [lin-community/acorn](https://github.com/lin-community/acorn) `(pkg, tool)` — 可自愈的纯 Lin 现代归档库与 CLI：支持 ACRN 分块/固实多算法压缩（Zstd/LZ4/Brotli/Gzip/Store）、硬件 AES-256-GCM + Argon2id + BLAKE3 认证加密、Reed-Solomon 恢复记录、Zip/Tar 兼容、跨平台桌面右键集成与[项目主页](https://lin-community.github.io/acorn/)。`lin add lin-community/acorn`
 
 ---
 

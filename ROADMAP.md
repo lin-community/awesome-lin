@@ -131,7 +131,7 @@ Zero wheel reinvention — every new package and flagship builds upon 10 strictl
 | `06` | [roadmap/06-office-bi-workspace.md](roadmap/06-office-bi-workspace.md) | Pillar 6: `xlsx` v0.2, `chart` 12+ BI charts, `svg`/`icons`/`report`, `pdf`/`pdf-gen`, `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` |
 | `07` | [roadmap/07-longtail-incubator.md](roadmap/07-longtail-incubator.md) | Long-Tail Incubator: 14 essential niche libraries (`cbor`/`magic-mime`/`validator`/`migrate`/`job-queue`/`webhook`, etc.) + future verticals |
 
-### Level 2 — 18 Single-Library / System Deep Design Cards (6-Section Standard: 3D Rival Matrix · Non-Goals · LV Tree · Cross-Pillar Loop · Gate 1–7)
+### Level 2 — 19 Single-Library / System Deep Design Cards (6-Section Standard: 3D Rival Matrix · Non-Goals · LV Tree · Cross-Pillar Loop · Gate 1–7)
 
 | # | Design Card | Pillar | Upgrade / Build Objective |
 | :-: | :--- | :---: | :--- |
@@ -153,6 +153,7 @@ Zero wheel reinvention — every new package and flagship builds upon 10 strictl
 | 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | Pillar 6 | `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` + GPU-accelerated `gui-kit` → open-source WPS/Office |
 | 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | Pillar 1 / All | Batch middleware upgrades: `kafka`/`mongo`/`k8s`/`s3`/`llm` (native TLS, zero `curl`)/`agent`/`git`/`db`/`orm` |
 | 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | All Wave 0 | Clear weak packages (`sysinfo`/`ansi`/`ffmpeg`, etc.) + L1 upgrades (`zip` ZIP64, `csv`/`uuid`/`semver`/`ulid`) |
+| 19 | [lin-on-rails-framework.md](roadmap/cards/lin-on-rails-framework.md) | Pillar 1 / All | New `lin-rails` full-stack framework (vertical slices + `@Embed` rolling migrations + dual views + `starter`/`pro`/`gov-pqc`) |
 
 ---
 

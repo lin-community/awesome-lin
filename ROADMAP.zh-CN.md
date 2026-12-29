@@ -129,7 +129,7 @@ flowchart LR
 | `06` | [roadmap/06-office-bi-workspace.md](roadmap/06-office-bi-workspace.md) | 主轴 6：`xlsx` v0.2、`chart` 12+ BI 图、`svg`/`icons`/`report`、`pdf`/`pdf-gen`、`docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` |
 | `07` | [roadmap/07-longtail-incubator.md](roadmap/07-longtail-incubator.md) | 长尾孵化池：14 个冷门高刚需单库（`cbor`/`magic-mime`/`validator`/`migrate`/`job-queue`/`webhook` 等）+ 远期垂直池 |
 
-### Level 2 — 18 张单库 / 单系统深度设计卡（统一 6 节模板：竞品三维对比 · 克制边界 · LV 依赖树 · 跨轴互证 · Gate 1–7）
+### Level 2 — 19 张单库 / 单系统深度设计卡（统一 6 节模板：竞品三维对比 · 克制边界 · LV 依赖树 · 跨轴互证 · Gate 1–7）
 
 | # | 深度设计卡 | 归属主轴 | 核心升级 / 新建目标 |
 | :-: | :--- | :---: | :--- |
@@ -151,6 +151,7 @@ flowchart LR
 | 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | 主轴 6 | `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` + `gui-kit` GPU 桌面化 → 开源 WPS/Office |
 | 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | 主轴 1 / 全轴 | 批量升级关键中间件：`kafka`/`mongo`/`k8s`/`s3`/`llm`(去 `curl` 换原生 TLS)/`agent`/`git`/`db`/`orm` |
 | 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | 全轴 Wave 0 | 彻底清零生态短板仓（`sysinfo`/`ansi`/`ffmpeg` 等）+ L1 压缩/数据基础库（`zip` ZIP64、`csv`/`uuid`/`semver`/`ulid`）升级 |
+| 19 | [lin-on-rails-framework.md](roadmap/cards/lin-on-rails-framework.md) | 主轴 1 / 全轴 | 新建 `lin-rails` 全栈框架（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc`） |
 
 ---
 

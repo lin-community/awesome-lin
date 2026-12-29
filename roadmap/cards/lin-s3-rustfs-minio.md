@@ -2,10 +2,10 @@
 
 # 设计卡：`lin-s3` — 对标 RustFS / MinIO 的纯 Lin 分布式对象存储（含 Web 管理后台 Console）
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已验证交付：** 已完成无环 DAG 模块化；支持 S3 核心 + Multipart、6 盘 RS(`4+2`) 纠删码与物理删盘/1 字节 Bit-rot 自动自愈至 SHA-256 精确一致、WORM 防覆盖删除、TOTP 防重放、AES-256-GCM 加密 `iam.wal`（篡改/复活失败关闭 + `Zeroize()`）以及 `loom-ui` Web Console。
-> - **实测指标：** 剥离二进制 `5.57 MiB`（含 `tls`+`tlcp`），空闲 RSS `20.39 MiB` / 压测后 `27.06 MiB`；`7/7 ×4`，跨 `native`/`cmd/lin-s3`/`x86_64-linux` `0w`；HTTP `/healthz` `85,883.60 req/s`（P99 `0 ms`）、预签名 4 KiB RS(4+2) GET `9,455.85 req/s`（P99 `4 ms`）；Node v24 OpenSSL 3 TLS 1.3 mTLS `/healthz` `10,249.5 req/s`、4 KiB GET `3,538.5 req/s`（无证书拒收）。
-> - **阶段二诚实差距：** `S3TlcpServer` 尚未在 `lin-s3` 仓内跑 SM2 双证书闭环（已在 `tlcp` 仓验证）；`ConsoleSession` 当前为有界内存态（上限 `1024`）；待补 `aws-cli`/MinIO `mc` 100 MB 流式实测。
+> **状态（`2026-12-29`）：`✅ v0.3.0 PASS（0090f50 独立审计通过，待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
+> - **v0.3.0 已验证交付（`0090f50`，无环 DAG）：** 接入 `smart-http ^0.1.0` S3 入口（`maxKeepAliveRequests = 0`、RFC 9112 走私防护、`StreamBodyHandlerFn` 有界流式上传 + `413` 封顶、`RequestCtxPool` SigV4 头部清零）、已验证 SM2 `tlcp ^0.1.4` 双证书监听（`VerifyDualCertChainAt` KeyUsage 校验）与零 CDN CSP-nonce `svg`/`icons`/`chart` 控制台。
+> - **v0.3.0 实测指标：** `4/4` 跨目标 `check --deny-warnings` `0w`（`native+tests`/`x86_64-linux`/`cmd/lin-s3`/`cmd/lin-s3` `x86_64-linux`）；`12/12 ×4`；`3` 基准 `2.43s`（`BenchSigV4SignAndVerify` `12.5 us`、`BenchConsoleInlineSvgChartsAndIcons` `77.7 us`、`BenchSmartHttpS3IngressConnEngineZeroize` `7.6 us`）。
+> - **Stage 3A 诚实差距：** 待补 `aws-cli`/MinIO `mc` 100 MB 流式实测与真物理坏盘自愈 Gate 7 对拍。
 
 ## 1. 定位、LV 层级与演进定级
 

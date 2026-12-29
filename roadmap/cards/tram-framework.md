@@ -2,10 +2,10 @@
 
 # 设计卡 19：`tram`（AI-Native 全栈 Web 框架 + 等保三级/国密/反量子 + `@Embed` 滚动迁移）
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已验证交付：** 已完成 6 层无环 DAG 模块化（`src/{core,security,data,web,install,features}/` + `src/tram.lin` 门面）；交付 5 层加固 `/_install` 安装向导（HMAC 签名 `install.lock` 永久 404 熔断 + `TRAM_INSTALL_LOCK_KEY` 生产失败关闭）、零 CDN `/_docs` 交互文档、OpenAPI 3.1 `components.schemas`/`ProblemDetail`、第 10 个子命令 `tram docs gen [--check]`、`TRAM001–TRAM010` 静态护栏及 `starter` / `pro`（11 适配器）/ `gov-pqc`（含国密与后量子混合）三档预设。
-> - **实测指标：** CLI `1.64 MiB`、Demo `5.17 MiB`（`aarch64-macos --opt speed --strip`），空闲 RSS `4.2 MiB` / 峰值 `20.5 MiB`；`10` 组跨目标 `check --deny-warnings` `0w`；`minimal 20/20`、`starter 21/21 ×4`、`cmd/tram 1/1`、`gov-pqc 24/24`、`pro,gov-pqc 30/30`（3 档）；`ab -n 5000 -c 32 -k` `/healthz` `94.3k req/s`、`/api/v1/orders` `109.3k req/s`；9 个生成 TS SDK 文件通过 Node v24 `stripTypeScriptTypes`。
-> - **阶段二诚实差距：** 离线 `/_install/migrate` 冒烟使用 `DirInstallDbAdapter` + `migrate.MockExecutor`（真实 DB 路径已由单测覆盖）；待补充生成 TS SDK 的 `tsc --noEmit`、外部 Nacos/etcd/Passkey/TLCP 真服务联调与标准库原生 `SIGTERM` 信号挂钩。
+> **状态（`2026-12-29`）：`✅ v0.3.0 PASS（5bd4580 独立审计通过，待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
+> - **v0.3.0 已验证交付（`5bd4580`，6 层无环 DAG）：** 接入 `smart-http ^0.1.0`（`SmartHttpTramHandler` `/healthz`/`/readyz` 快路径 + `SmartHttpAdapter` `maxKeepAliveRequests = 0` + TLS/TLCP 特性钩子）、`StdHttpAdapter` 显式 `maxKeepAliveRequests = 0`，以及全部 7 个 opt-in LEGO 适配器（`validator`/`captcha`/`policy-auth`/`webhook`/`job-queue`/`i18n`/`report`）。
+> - **v0.3.0 实测指标：** `7/7` 矩阵 `check --deny-warnings` `0w`；默认 `24/24 ×4`、`--features lego` `27/27 ×4`；`10` 基准 `4.29s`（`BenchTramSmartHttpHealthzFastPath` `1.2 us` `78B/2a`、`BenchTramDispatchApi` `1.0 us`、`BenchTramStatelessAuthVerifyCached` `767.2 ns`）。
+> - **Stage 3A 诚实差距：** 待补充生成 TS SDK 的 `tsc --noEmit`、外部 Nacos/etcd/Passkey/TLCP 真服务联调与标准库原生 `SIGTERM` 信号挂钩。
 
 ## 1. 定位、LV 层级与目标定级
 

@@ -2,10 +2,10 @@
 
 # 设计卡：`lin-bastion` v0.2 — 打通 HTTPS + 真 WebSocket→SSH TCP 代理与端侧捕获
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已验证交付：** 已完成无环 DAG 模块化；支持 HTTPS TLS 1.3 mTLS、Passkey WebAuthn + TOTP QR 2FA、真 `ssh.SshClient <-> BastionSshServer`、真 WS→SSH-2 TCP 代理 + `RESIZE` + SHA-256 审计链；加固阻断 v4-mapped IPv6/ULA/尾点 SSRF、二次校验解析 IP、`Shutdown()` 清零 `hostSeed` 并移除 `/auth/passkey/begin` 枚举。
-> - **实测指标：** 剥离二进制 `5.5 MiB`，空闲 RSS `4.75 MiB` / 压测后 `33.58 MiB`；`12/12 ×4`，跨 `native`/`cmd/lin-bastion`/`x86_64-linux`/`wasm32-wasi` `0w`；`ab -n 1000 -c 16 -k /healthz` `23,872.62 req/s`（P99 `2 ms`）。
-> - **阶段二诚实差距：** SM2 双证书 TLCP 1.1 尚未在仓内闭环验证（由 `tlcp` 仓覆盖）；WS→SSH 代理当前为同步请求/响应模型；OS 原生捕获/输入注入保留在纯 Lin DIP 边界外。
+> **状态（`2026-12-29`）：`✅ v0.3.0 PASS（52eb446 独立审计通过，待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
+> - **v0.3.0 已验证交付（`52eb446`，无环 DAG）：** 接入 `smart-http ^0.1.0` + SM2 `tlcp ^0.1.4`（`Plain`/`Tls13`/`TlcpSm2` 监听、`maxKeepAliveRequests = 0`、`RequestCtxPool` 清零、`SwitchableProtocol` WS→SSH 升级）、零 CDN CSP-nonce 控制台（`svg`/`icons`/`chart`）及防篡改合规报告导出（`report` `.TamperDetected` 失败关闭）。
+> - **v0.3.0 实测指标：** `4/4` 跨目标 `check --deny-warnings` `0w`（`native+tests`/`cmd/lin-bastion`/`x86_64-linux`/`wasm32-wasi`）；`15/15 ×4`；`6` 基准 `5.83s`（`BenchDirtyTileDetect720p` `5.7 ms` `0B/0a`、`BenchWebSshVt100Pipeline` `18.4 us`、`BenchComplianceReportHtmlExport` `291.8 us`）。
+> - **Stage 3A 诚实差距：** 待在真 OpenSSH `ssh` 客户端完成交互 PTY/端口转发 Gate 7 实测；OS 原生捕获/输入注入保留在纯 Lin DIP 边界外。
 
 ## 1. 定位、LV 层级与演进定级
 

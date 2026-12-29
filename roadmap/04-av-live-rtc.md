@@ -4,10 +4,10 @@
 
 > **蓝图定位**：打造纯 Lin（核心协议与流媒体引擎零 FFI）+ 可选硬件加速桥（`video-hw`/`ffmpeg` 生产可用）的音视频全栈，对标 **SRS / ZLMediaKit / WVP-GB28181 / LiveKit-lite / VLC-lite**，实现「国标监控接入 → 低延迟推拉流分发 → 抗丢包 RTC 连麦 → 录像云归档 → 桌面/Web/移动端三端播放」完整生产闭环。
 
-> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 全部核心组件本地已达 A（含 gb28181 / video-hw，待 0.22.0 GA 发布）` · `🚧 阶段 B 冲刺 S`**
-> - **已完成本地升级：** `iot-media-hub` v0.2.0（`v0.3` 推进中，`15/15 ×4`，`4.0 MiB`，6 并发监听，HLS `.m3u8` `22.4k req/s`，合法 188B MPEG-TS，TLS 1.3 mTLS HTTPS/RTMPS，GB/T 28181 PS/SIP Digest 重放防护，已完成无环 DAG 模块化）；`webrtc-lite`（`9/9 ×4`）；`ffmpeg`（`C→A`，12 符号可审计 C shim）；`media`（`20/20 ×4`）；`video`（`11/11 ×4`）；`media-player`（`6/6 ×4`）。
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 阶段 A + iot-media-hub v0.3 全部 PASS（待 0.22.0 GA 发布）` · `🚧 Stage 3A 冲刺 S`**
+> - **已独立验证 PASS：** **`iot-media-hub v0.3`**（`a99bab4` **PASS**，`18/18 ×4`，`7` 基准，接入 `gb28181 ^0.1.0` + `webrtc-lite ^0.1.0` WHIP/WHEP SFU + 零 CDN CSP-nonce 控制台）；`webrtc-lite`（`9/9 ×4`）；`ffmpeg`（`C→A`，12 符号可审计 C shim）；`media`（`20/20 ×4`）；`video`（`11/11 ×4`）；`media-player`（`6/6 ×4`）。
 > - **阶段 A 新建 `2/2` 全部独立验证 PASS：** 独立完整 **`gb28181`**（Gate B，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）与 **`video-hw`**（Gate C，实现 `media_player.VideoCodec` DIP，基于 `dynload ^0.1.5`）。
-> - **阶段 B 冲刺 S：** `webrtc-lite` 真浏览器 WHIP/WHEP 互操作、`ffmpeg` 与 `video-hw` 接真实上游动态库/硬件编码器、桌面播放器接 `wgpu`+`window`+`miniaudio` 真机 GPU/音频输出、`iot-media-hub v0.3` 集成升级。
+> - **Stage 3A 冲刺 S：** `webrtc-lite` 真浏览器 WHIP/WHEP 互操作、`ffmpeg` 与 `video-hw` 接真实上游动态库/硬件编码器、桌面播放器接 `wgpu`+`window`+`miniaudio` 真机 GPU/音频输出。
 
 ---
 
@@ -16,13 +16,13 @@
 | 仓库 | LV | 当前状态（`2026-12-29`） | 非测行数 | 已验证真实能力 | 阶段二 / 开放差距 | 目标档位 |
 |---|---|---|---|---|---|---|
 | `rtsp` | L3 | **`✅ A`** | `4,493L` | RTP/RTCP/H.264 FU-A(`10.8 GB/s`)+GopCache+SDP+RTSP Digest+RTMP(`8.3 GB/s`)/AMF0/FLV+轻量 SIP/ONVIF | 阶段二补 H.265/AAC/Opus RTP 打包与 Enhanced RTMP 对拍 | **S** |
-| `iot-media-hub` | 旗舰 | **`✅ v0.2.0 本地已达 A · 🚧 阶段二冲刺 S`** | 模块化 DAG | `15/15 ×4`，`4.0 MiB`，6 并发监听（HTTP/RTMP/RTSP/smart-mqtt/UDP RTP+RTCP），`22.4k req/s` HLS `.m3u8`，合法 4×188B MPEG-TS，TLS 1.3 mTLS HTTPS+RTMPS，GB/T 28181 PS/SIP Digest 重放防护 | 阶段二补 SM2 双证书 TLCP 监听与外网持续推流长稳（HLS 环当前为内存 12 片） | **S** |
+| `iot-media-hub` | 旗舰 | **`✅ v0.3 PASS（a99bab4）· 🚧 Stage 3A 冲刺 S`** | 模块化 DAG | `18/18 ×4`，`7` 基准（`BenchGopInstantStartFanout` `605.5 ns` `0B/0a`），已接入 `gb28181 ^0.1.0` + `webrtc-lite ^0.1.0` WHIP/WHEP SFU + 零 CDN CSP-nonce 控制台 | Stage 3A 补外网持续推流与浏览器 WHIP/WHEP 实测 | **S** |
 | `webrtc-lite` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | 新建纯 Lin | `9/9 ×4`，STUN/ICE-Lite（3× 防放大）、SDP、DTLS（双 epoch 重放+恒定时间 Cookie）、SRTP GCM/CM-HMAC、NACK/PLI/FIR、RS-FEC、WHIP/WHEP 1 对 N SFU，回环 UDP 验证 | 阶段二待与真实 Chrome/Safari 浏览器完成 WHIP/WHEP 互通 | **S** |
 | `media` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `5,726L+` | `20/20 ×4`，fMP4（`mvex/moof/tfhd/tfdt/trun/mdat`）+ CENC 元数据解析 + 溢出安全 B 帧 `ctts v0/v1` + MP3 桥（默认 `Demuxer.Open` 对 DRM 保持失败关闭） | 阶段二补与 VLC/Safari/FFmpeg 的长视频实播对拍 | **S** |
 | `video` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `2,955L+` | `11/11 ×4`，纯 Lin RFC 6386 VP8 P-Frame 帧间编解码（静止 `-97.3%/-98.6%`、平移 GOP `-74.8%`、PSNR `44.20 dB`）+ H.264/AVC Annex-B/SPS/PPS/Slice 头解析 | H.264 目前仅头部解析；阶段二评估与标准 libvpx 码流对拍 | **A / S** |
 | `media-player` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `1,310L+` | `6/6 ×4`，零依赖 `StreamSource`/`Demuxer`/`AudioOutputSink` DIP、零丢帧 `PlaybackPipeline`、`CodecRegistry` 与饱和 PCM 转换 | 阶段二接入主轴 5 `miniaudio` + `wgpu`/`window` 真机声画输出 | **S** |
 | `ffmpeg` | L4 | **`✅ C→A 本地已达 A（待 0.22.0 GA）`** | C shim + Lin | `10/10 ×4`（离线 + 原生 `clang -O2 -Wall -Wextra -Werror` 12 符号 C shim），端到端解复用/解码/RGBA 缩放 CRC32 校验，跨 `x86_64-linux`/`x86_64-windows` `0w` | 阶段二接入真实上游 FFmpeg 动态库完成实盘 `.mp4`/`.mkv` 验证 | **A / S** |
-| `gb28181` | L3 | **`✅ 本地已达 A（Gate B PASS）`** | 纯 Lin 平铺 `src/` | 完整 GB/T 28181 SIP + PS/RTP + Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1` | 阶段 B 接真实国标摄像头/模拟器与 `iot-media-hub v0.3` 联调 | **S** |
+| `gb28181` | L3 | **`✅ 本地已达 A（Gate B PASS）`** | 纯 Lin 平铺 `src/` | 完整 GB/T 28181 SIP + PS/RTP + Digest 重放防护（已接入 `iot-media-hub v0.3` `a99bab4`） | Stage 3A 接真实国标摄像头/模拟器联调 | **S** |
 | `video-hw` | L4 | **`✅ 本地已达 A（Gate C PASS）`** | FFI 平铺 `src/` | VideoToolbox/VA-API/NVENC/MediaCodec 探测与 shim，经 `dynload ^0.1.5` 实现 `media_player.VideoCodec` | 阶段 B 接真实硬件加速动态库验证（`dynload 0.1.5` 先行发布） | **S / A** |
 
 ---

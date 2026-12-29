@@ -37,20 +37,20 @@
   - **Stage C（`8/8` Gate C PASS）：** `lin-os`、`hvf`、`kvm`、`oci-runtime`、`pcsc`、`serial`、`ble`、`video-hw`
 - **发布依赖图与 CI 规范：** `199+` 个库仓组成 `4` 个拓扑发布波次、**`0` 依赖环**；`203+` 个仓通过本地 LV 分层校验；`167` 个仓（`168` 个工作流文件）完成稳定版 CI 升级。
 - **仅剩 3 个非活跃修复仓等待 `0.22.0` GA：** `msgpack`（`#128`）与 `protobuf`（`#133`）（均受上游编译器缺陷阻塞，修复已合入上游 `main`，待 `beta.4`/GA 复验），外加空模板仓 `lin-pkg-template`。上游 `linlang-dev/lin` 当前 **`0` 个 open issue**（`#1–#148` 已全部关闭，`#146`/`#147`/`#148` 修复已合入 main 待 `beta.4`/GA 复验）。
-- **阶段 B 旗舰 `v0.3` 升级进度（基于冻结 `lin 0.22.0-dev @ d511180`）：**
-  - **`lin-edge v0.3`（`49e065d`）：`✅ PASS`** — 接入 `smart-http ^0.1.0` L7 入口与基数路由（`maxKeepAliveRequests = 0`、RFC 9112 走私防护、`SwitchableProtocol` WS 升级）、`quic ^0.1.0` H3/Alt-Svc、验证 SM2 `tlcp ^0.1.4` 双证书监听与零 CDN CSP nonce 控制台（`18/18 ×4`，10 基准）。
-  - **`zip`（`7fc8ac8`）与 `dotenv`（`32bf833`）：`✅ js-none 0w PASS`**。
-  - **`tram v0.3`、`lindb v0.3`、`lin-redis v0.3`、`iot-media-hub v0.3`、`lin-s3 v0.3`、`lin-bastion v0.3`：`🚧 推进中`**（`smart-http`/`smart-socket` 统一、LEGO 适配器、TLS 复制与 Gate 7 硬化）。
+- **阶段 B（`9/9` 全部独立验证 PASS · 冻结 `lin 0.22.0-dev @ d511180`）：**
+  - **Wave 1（`4/4` PASS）：** `zip`（`7fc8ac8`，`js-none 0w`，`23/23 ×4`）、`dotenv`（`32bf833`，`js-none 0w`，`12/12 ×4`）、**`lin-edge v0.3`**（`49e065d`：`smart-http ^0.1.0` + `quic ^0.1.0` H3/Alt-Svc + SM2 `tlcp ^0.1.4` 双证书 + 零 CDN 控制台，`18/18 ×4`，`10` 基准）、**`tram v0.3`**（`5bd4580`：`smart-http ^0.1.0` + `std.http` `ka=0` + 7 LEGO 适配器，默认 `24/24 ×4` / `lego` `27/27 ×4`，`10` 基准）。
+  - **Wave 2（`5/5` PASS）：** **`lin-bastion v0.3`**（`52eb446`：`smart-http ^0.1.0` + SM2 `tlcp ^0.1.4` + 零 CDN 控制台与合规报告，`15/15 ×4`，`6` 基准）、**`lindb v0.3`**（`666be34`：`smart-socket ^0.2.3` PG-Wire v3 + `SSLRequest` TLS 1.3 + WAL 混沌长稳，`13/13 ×4`，`5` 基准）、**`lin-redis v0.3`**（`8834e33`：`smart-socket ^0.2.3` RESP2/3 + TLS 1.3 `PSYNC` 故障切换，`11/11 ×4`，`5` 基准）、**`iot-media-hub v0.3`**（`a99bab4`：`gb28181 ^0.1.0` + `webrtc-lite ^0.1.0` WHIP/WHEP SFU + 零 CDN 控制台，`18/18 ×4`，`7` 基准）、**`lin-s3 v0.3`**（`0090f50`：`smart-http ^0.1.0` S3 入口 + SM2 `tlcp ^0.1.4` 双证书 + 零 CDN 控制台，`12/12 ×4`，`3` 基准）。
+  - **现已活跃启动：** **Stage 1** L3 `smart-socket`/`smart-http` **14 仓统一**（`kafka`、`amqp`、`nats`、`mqtt`、`mysql`、`postgres`、`mongo`、`redis`、`memcached`、`modbus` + opt-in `engine-io`、`router`、`mcp`、`grove`）· **Stage 2** 上游零 libc Linux `ioctl` · **Stage 3A** Gate 7 外部互操作基准。
 - **阶段一本地完备交付件（待 `Lin 0.22.0` GA 后统一发版注册）：**
   - **`tram` v0.2.0（`L4`，6 层无环 DAG）：** 5 层加固 `/_install` 安装向导（HMAC 签名 `install.lock` 永久 404 熔断）、零 CDN `/_docs` 交互文档、OpenAPI 3.1 `components.schemas`、`tram docs gen [--check]`、`TRAM001–TRAM010` 静态护栏、`starter` / `pro`（11 适配器）/ `gov-pqc` 三档预设；CLI `1.64 MiB`，演示应用 `5.17 MiB`，`10` 组跨目标 `check --deny-warnings` `0w`，`pro,gov-pqc 30/30`（3 档），`starter 21/21 ×4`。
   - **`lin-s3` v0.2.0（`L4`，对标 RustFS/MinIO）：** S3 核心 + Multipart + RS(`4+2`) 纠删码 Bit-rot 自动自愈 + WORM + TOTP 防重放 + AES-256-GCM 加密 `iam.wal` + `loom-ui` Web Console；剥离二进制 `5.57 MiB`，`7/7 ×4`，HTTP `/healthz` `85.9k req/s`，OpenSSL 3 TLS 1.3 mTLS 实测通过。
   - **`service-kit` v0.1.0（`L2`，新建）：** 零环微服务治理骨架（4 层配置、LIFO 排空、Nacos/etcd/Memory 发现与 LB、非幂等零重试熔断调用、Prometheus Golden Signals + OTel W3C `traceparent`、强制 `X25519MLKEM768` TLS 1.3 mTLS 策略）；`5/5 ×4`。
   - **5 大旗舰 v0.2.0（全部完成无环 DAG 模块化）：**
     - `lin-edge`（`3.8 MiB`，`13/13 ×4`，`/healthz` `50.3k req/s`，CLI TLS 1.3/mTLS 失败关闭参数，WS/gRPC 5B/流式 2 MiB 代理，Nacos/etcd，OTel — 现已升级至 `v0.3` `49e065d`）；
-    - `lindb`（`4.13 MiB`，`10/10 ×4`，PG Wire v3.0 TLS 1.3/mTLS + SCRAM-SHA-256，复合索引，`ALTER TABLE` WAL 恢复，外键，子查询，真实 `SIGKILL` 崩溃恢复）；
-    - `lin-redis`（`3.33 MiB`，`8/8 ×4`，Streams + WaiterHub 阻塞操作 + TLS 1.3/mTLS + `PSYNC` 主从复制，`457.9k SET / 574.7k GET ops/s`，`SIGKILL` RDB+AOF+Stream 恢复）；
-    - `lin-bastion`（`5.5 MiB`，`12/12 ×4`，HTTPS TLS 1.3 mTLS，Passkey WebAuthn + TOTP，真 SSH/WS→SSH-2 TCP 代理，SSRF 防护，主机私钥清零）；
-    - `iot-media-hub`（`4.0 MiB`，`15/15 ×4`，6 并发监听，`22.4k req/s` HLS `.m3u8`，合法 188B MPEG-TS，GB/T 28181 PS/SIP Digest 重放防护，TLS 1.3 mTLS HTTPS/RTMPS）。
+    - `lindb`（`4.13 MiB`，`10/10 ×4`，PG Wire v3.0 TLS 1.3/mTLS + SCRAM-SHA-256，复合索引，`ALTER TABLE` WAL 恢复，外键，子查询，真实 `SIGKILL` 崩溃恢复 — 现已升级至 `v0.3` `666be34`）；
+    - `lin-redis`（`3.33 MiB`，`8/8 ×4`，Streams + WaiterHub 阻塞操作 + TLS 1.3/mTLS + `PSYNC` 主从复制，`457.9k SET / 574.7k GET ops/s`，`SIGKILL` RDB+AOF+Stream 恢复 — 现已升级至 `v0.3` `8834e33`）；
+    - `lin-bastion`（`5.5 MiB`，`12/12 ×4`，HTTPS TLS 1.3 mTLS，Passkey WebAuthn + TOTP，真 SSH/WS→SSH-2 TCP 代理，SSRF 防护，主机私钥清零 — 现已升级至 `v0.3` `52eb446`）；
+    - `iot-media-hub`（`4.0 MiB`，`15/15 ×4`，6 并发监听，`22.4k req/s` HLS `.m3u8`，合法 188B MPEG-TS，GB/T 28181 PS/SIP Digest 重放防护，TLS 1.3 mTLS HTTPS/RTMPS — 现已升级至 `v0.3` `a99bab4`）。
   - **5 进程全栈端到端联调（`lin-edge` + `tram` + `lindb` + `lin-redis` + `lin-s3`）：** 剥离二进制总计 **`21.69 MiB`**，空闲 RSS 总计 **`38.70 MiB`**，压测后 RSS 总计 **`55.59 MiB`**，全项通过且零残留进程/端口。
   - **Campaign 4 — `10/10` 全新纯 Lin 基础与协议库：** `pinyin`、`i18n`、`svg`（XSS/SSRF 加固）、`icons`（208 个原创 24×24 `.rodata` 图标）、`report`（4 渲染器）、`quic`（QUIC v1 + H3 + QPACK）、`webrtc-lite`（ICE-Lite/DTLS/SRTP/WHIP/WHEP）、`policy-auth`（RBAC/ABAC/ReBAC + Casbin）、`webhook`（Standard Webhooks 1.0 + SSRF 失败关闭）、`job-queue`（Memory/Redis/SQL DIP + DLQ + cron）。
   - **阶段 A — `31/31` 蓝图仓全量清零（Gates A+B+C PASS）：**
@@ -69,7 +69,7 @@
 | **`0.22.0` GA 统一复验与按序发布（Option A）** | `🚧 阶段 B 冲刺 S` | 阶段 B 期间社区仓继续锁定 `d511180`；待 `lin 0.22.0` 正式版发布后统一复验；解封 `msgpack`（`#128`）与 `protobuf`（`#133`）；先发 `dynload 0.1.5`，再按 4 波次 DAG 顺序发布。 |
 | **Gate 7 真实外部二进制对拍** | `🚧 阶段 B 冲刺 S` | `quic` 对拍外部 `curl --http3-only` / `quic-go`；`webrtc-lite` 对拍真实浏览器 WHIP/WHEP；真 `psql`/`redis-cli`/`aws-cli`/Nacos/etcd/Kafka/Mongo/QEMU/LibreOffice 联调；补齐 `S3TlcpServer` / `EdgeTlcpServer` / `lin-bastion` SM2 双证书闭环与 `tram` 生成 TS SDK 的 `tsc --noEmit`。 |
 | **真 GPU / 窗口 / 上游 FFI 实机测试** | `🚧 阶段 B 冲刺 S` | 接入真实上游 FFmpeg、Vulkan/Metal GPU（`wgpu` + `window` + `miniaudio`）、Raylib、SDL3、Godot 4、Wayland/Win32、PC/SC、BLE、串口与硬解宿主；待 `0.22.0` GA 复验 `raylib` 中超过 8 个浮点寄存器的 ABI 边界（`DrawTexturePro`/`DrawModelEx`）。 |
-| **旗舰 `v0.3` 硬化与性能统一** | `🚧 推进中` | `lin-edge v0.3`（`49e065d`）**PASS**；`zip`/`dotenv` `js-none 0w` **PASS**；`tram v0.3`、`lindb v0.3`、`lin-redis v0.3`、`iot-media-hub v0.3`、`lin-s3 v0.3`、`lin-bastion v0.3` 推进中（`smart-http`/`smart-socket` 统一、`PSYNC` 节点间 TLS、CTE/窗口函数、HTTP `/metrics`、持久化会话、异步双工 WS→SSH 与原生 `SIGTERM`）。 |
+| **旗舰 `v0.3` 硬化与性能统一** | `✅ 阶段 B 9/9 PASS` | 阶段 B 9/9 全部独立验证 PASS（`zip`/`dotenv` + `lin-edge`/`tram`/`lin-bastion`/`lindb`/`lin-redis`/`iot-media-hub`/`lin-s3` `v0.3`）；现活跃推进：**Stage 1** L3 `smart-socket`/`smart-http` 14 仓统一、**Stage 2** 零 libc `ioctl`、**Stage 3A** Gate 7 外部互操作基准。 |
 
 ### 开放认领清单（`🌱 开放认领` — 远期垂直方向与扩展项）
 
@@ -129,10 +129,10 @@ flowchart LR
 
 | 主轴 | 状态（`2026-12-29`） | 核心建设方向与互证关系 |
 | :--- | :---: | :--- |
-| **[01 微服务 · 云原生 · 存储](roadmap/01-microservices-cloud.md)** | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `smart-http`、`tram` v0.2（`v0.3` 推进中）、`lin-edge v0.3` **PASS**、`lin-s3`/`lindb`/`lin-redis`/`lin-bastion` v0.2（`v0.3` 推进中）、`service-kit`、`quic`、`policy-auth`、`webhook`、`job-queue`、`feature-flag`、`ldap`、`validator`、`captcha`、`html-sanitize`、`ua-parser` 均已本地验证。阶段 B 聚焦 `smart-http`/`smart-socket` 统一与 Gate 7 对拍。 |
+| **[01 微服务 · 云原生 · 存储](roadmap/01-microservices-cloud.md)** | `✅ v0.3 本地 A · 🚧 Stage 1/3A` | `smart-http`、`tram v0.3`、`lin-edge v0.3`、`lin-s3 v0.3`、`lindb v0.3`、`lin-redis v0.3`、`lin-bastion v0.3` 全部 **PASS**，协同 `service-kit`、`quic`、`policy-auth`、`webhook`、`job-queue`、`feature-flag`、`ldap`、`validator`、`captcha`、`html-sanitize`、`ua-parser`。现活跃：Stage 1 L3 14 仓统一与 Stage 3A Gate 7 基准。 |
 | **[02 Lin-OS · RTOS · 虚拟化](roadmap/02-lin-os-virtualization.md)** | `✅ 8/8 本地已达 A（待 GA）` | **阶段 A 已清零！** `fs-bare`、`net-bare`、`rtos`、`lin-os`（无环 DAG）、`vmm`（`HypervisorBackend`）、`hvf`（`774L`）、`kvm`（`792L`）与 `oci-runtime`（无环 DAG）全部通过 Gates A–C 独立验证。阶段 B 推进真 QEMU/KVM/HVF 启动实测。 |
 | **[03 工业 · 能源 · 海洋 · 车控](roadmap/03-industrial-iot-edge.md)** | `✅ 核心 + 9/9 新库本地 A` | **阶段 A 已清零！** `opcua`、`s7comm`、`power-grid`、`nmea`、`uds`、`iso7816`、`pcsc`、`serial`、`ble` 均本地达 A，与 `tsdb-ring`/`modbus`/`can`/`smart-mqtt`/`mqtt`/`mcu-hal`/`coap` 协同。阶段 B 推进真 PLC/设备/硬件联调。 |
-| **[04 音视频 · 直播 · GB28181 · RTC](roadmap/04-av-live-rtc.md)** | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | **阶段 A 已清零！** 独立 `gb28181` 与 `video-hw`（`media_player.VideoCodec` DIP）已本地达 A，协同 `iot-media-hub`（`v0.3` 推进中）、`webrtc-lite`、`ffmpeg`（`C→A`）、`media`、`video`、`media-player`。阶段 B 推进浏览器 WHIP/WHEP 与真实 FFmpeg/硬解实测。 |
+| **[04 音视频 · 直播 · GB28181 · RTC](roadmap/04-av-live-rtc.md)** | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | **阶段 A 与 B 均已清零！** `iot-media-hub v0.3`（`a99bab4`：`gb28181` + `webrtc-lite` WHIP/WHEP SFU + 零 CDN 控制台）**PASS**，协同 `gb28181`、`video-hw`、`webrtc-lite`、`ffmpeg`（`C→A`）、`media`、`video`、`media-player`。现活跃：Stage 3A 浏览器 WHIP/WHEP 与真实 FFmpeg/硬解实测。 |
 | **[05 游戏 · 3D · GPU 窗口反哺](roadmap/05-games-3d-creative.md)** | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | L4 FFI `7/7` 清零（`gfx-ffi`、`window`+Wayland、`raylib`、`sdl3`、`dialogs`、`godot`、`ffmpeg`），`gui-kit`/`gui`/`tilemap` 达 A，7 个 Showcase 通过验证；阶段 B 聚焦真机 GPU/Metal/Vulkan/上游库与 `wgpu`+`miniaudio` 联调。 |
 | **[06 WPS/Office · BI · 报表反哺](roadmap/06-office-bi-workspace.md)** | `✅ 核心 + 5/5 协同本地 A` | **阶段 A 已清零！** `docx`、`pptx`、`crdt`、`diagram` 与 `ime-core` 均已本地达 A，协同 `xlsx`、`chart`、`svg`、`icons`、`report`、`pdf`、`pdf-gen`、`pinyin`、`i18n`、`zip`（`js-none 0w` PASS）、`csv`。阶段 B 推进 LibreOffice/MS Office 与真机 GPU/IME 实测。 |
 
@@ -183,23 +183,23 @@ flowchart LR
 | :-: | :--- | :---: | :---: | :--- |
 | 01 | [service-kit-and-lb.md](roadmap/cards/service-kit-and-lb.md) | 主轴 1 | `✅ 本地已达 A` | `service-kit` v0.1.0 微服务治理骨架（5 大 Trait + P2C/EWMA + PQ TLS 策略） |
 | 02 | [grpc-smart-socket-and-nacos.md](roadmap/cards/grpc-smart-socket-and-nacos.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `smart-socket`/`grpc`/`nacos` 2.x 已升级；阶段二对拍真 Nacos/`grpcurl` |
-| 03 | [lin-s3-rustfs-minio.md](roadmap/cards/lin-s3-rustfs-minio.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `lin-s3` v0.2.0（RS(4+2) 自愈、WORM、加密 `iam.wal`、Web Console） |
-| 04 | [lin-edge-v02.md](roadmap/cards/lin-edge-v02.md) | 主轴 1 | `✅ v0.3 本地 A · 🚧 阶段 B 冲刺 S` | `lin-edge v0.3`（`49e065d`：`smart-http`、`quic` H3、SM2 `tlcp`、零 CDN 控制台、`18/18 ×4`） |
-| 05 | [lindb-and-lin-redis-v02.md](roadmap/cards/lindb-and-lin-redis-v02.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `lindb` v0.2.0 与 `lin-redis` v0.2.0（`v0.3` 推进中：`smart-socket`、TLS `PSYNC`、`SIGKILL` 恢复） |
-| 06 | [lin-bastion-v02.md](roadmap/cards/lin-bastion-v02.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `lin-bastion` v0.2.0（`v0.3` 推进中：HTTPS mTLS、Passkey/TOTP、真 WS→SSH-2、SSRF 防护） |
+| 03 | [lin-s3-rustfs-minio.md](roadmap/cards/lin-s3-rustfs-minio.md) | 主轴 1 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `lin-s3 v0.3`（`0090f50`：`smart-http`、SM2 `tlcp` 双证书、零 CDN 控制台、`12/12 ×4`） |
+| 04 | [lin-edge-v02.md](roadmap/cards/lin-edge-v02.md) | 主轴 1 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `lin-edge v0.3`（`49e065d`：`smart-http`、`quic` H3、SM2 `tlcp`、零 CDN 控制台、`18/18 ×4`） |
+| 05 | [lindb-and-lin-redis-v02.md](roadmap/cards/lindb-and-lin-redis-v02.md) | 主轴 1 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `lindb v0.3`（`666be34`，`13/13 ×4`）与 `lin-redis v0.3`（`8834e33`，`11/11 ×4`）：`smart-socket`、TLS 1.3 `PSYNC`、WAL 混沌长稳 |
+| 06 | [lin-bastion-v02.md](roadmap/cards/lin-bastion-v02.md) | 主轴 1 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `lin-bastion v0.3`（`52eb446`：`smart-http`、SM2 `tlcp`、零 CDN 控制台与合规报告、`15/15 ×4`） |
 | 07 | [auth-otel-cbor-stack.md](roadmap/cards/auth-otel-cbor-stack.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | 独立 `cbor` 解绑 `webauthn`；`otel`/`jwt`/`oauth2`/`auth-extra`/`ldap` 待真服务对拍 |
 | 08 | [lin-os-rtos-and-vmm.md](roadmap/cards/lin-os-rtos-and-vmm.md) | 主轴 2 | `✅ 8/8 本地已达 A（待 GA）` | `lin-os` + `rtos` + `fs-bare`/`net-bare` + `vmm` (`kvm`/`hvf`) + `oci-runtime`（Gates A–C PASS） |
 | 09 | [quic-and-http3.md](roadmap/cards/quic-and-http3.md) | 主轴 1 / 4 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | 纯 Lin `quic` + H3 + QPACK（`8/8 ×4`，已接入 `lin-edge v0.3`）；阶段 B `curl --http3-only`/`quic-go` 对拍 |
 | 10 | [game-gpu-window-stack.md](roadmap/cards/game-gpu-window-stack.md) | 主轴 5 → 4/6 | `✅ FFI 7/7 A · 🚧 阶段 B 冲刺 S` | `window`+Wayland、`gfx-ffi`、`raylib`、`sdl3`、`dialogs`、`godot`、`gui-kit`/`gui`/`tilemap`；阶段 B 真机 GPU/音频对拍 |
 | 11 | [gb28181-full-stack.md](roadmap/cards/gb28181-full-stack.md) | 主轴 4 / 3 | `✅ 本地已达 A（待 GA）` | 独立完整国标 `gb28181`（MPEG-PS + UDP/TCP SIP + PTZ/历史回放 + GB 35114；Gate B PASS） |
-| 12 | [iot-media-hub-v02-and-webrtc.md](roadmap/cards/iot-media-hub-v02-and-webrtc.md) | 主轴 4 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `iot-media-hub`（`v0.3` 推进中）、`webrtc-lite`、`ffmpeg`（`C→A`）、`video-hw`（Gate C PASS）、`media`/`video`/`media-player` |
+| 12 | [iot-media-hub-v02-and-webrtc.md](roadmap/cards/iot-media-hub-v02-and-webrtc.md) | 主轴 4 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `iot-media-hub v0.3`（`a99bab4`：`gb28181` + `webrtc-lite` + 零 CDN 控制台，`18/18 ×4`）、`ffmpeg`（`C→A`）、`video-hw` |
 | 13 | [industrial-protocols-stack.md](roadmap/cards/industrial-protocols-stack.md) | 主轴 3 | `✅ 核心 + 9/9 本地 A` | `coap`/`modbus`/`can`/`smart-mqtt`/`mcu-hal` + `opcua`/`s7comm`/`power-grid`/`nmea`/`uds`/`iso7816`/`pcsc`/`serial`/`ble`（Gates A–C PASS） |
 | 14 | [xlsx-v02-enterprise.md](roadmap/cards/xlsx-v02-enterprise.md) | 主轴 6 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `xlsx` 已升级（`20/20 ×4`，流式 `6.9 ms/1k×6`）；阶段 B LibreOffice/百万行 Gate 7 |
 | 15 | [chart-svg-icons-report.md](roadmap/cards/chart-svg-icons-report.md) | 主轴 6 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `chart`（`11/11`）、`svg`（XSS 加固）、`icons`（208）、`report`（4 渲染器）、`pdf`（`17/17`）、`pdf-gen` |
 | 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | 主轴 6 | `✅ gui-kit + 5/5 本地 A` | `gui-kit` 与 `gui` + `docx`/`pptx`/`crdt`/`diagram`/`ime-core` 均已本地验证（Gates A–B PASS） |
 | 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `db`、`orm`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`s3`、`llm`（零 `curl`）、`agent`、`git` 均达 A |
 | 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | 全轴 Wave 0 | `✅ 可修 C=0 · 遗留 B=0` | `ffmpeg`/`sysinfo`/`ansi` + `zip`（`js-none 0w` PASS）/`csv`/`uuid`/`semver`/`ulid` + `cbor` 清零；仅 `msgpack`/`protobuf` 待 `0.22.0` GA |
-| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段 B 冲刺 S` | `tram` v0.2.0（`v0.3` 推进中：`smart-http` + 7 LEGO 适配器 + `ka=0`，6 层无环 DAG） |
+| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | 主轴 1 / 全轴 | `✅ v0.3 本地 A · 🚧 Stage 3A 冲刺 S` | `tram v0.3`（`5bd4580`：`smart-http` + 7 LEGO 适配器 + `ka=0`，默认 `24/24 ×4` / `lego` `27/27 ×4`，6 层无环 DAG） |
 
 ---
 

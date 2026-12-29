@@ -2,9 +2,9 @@
 
 # 设计卡：`gb28181` 完整国标安防视频联网全栈（GB/T 28181-2022 + GB 35114）
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（Gate B PASS，待 0.22.0 GA 统一复验发版）`**
-> - 独立的完整 `gb28181` 协议库（SIP 信令 + PS/RTP 编解码与 Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）已在冻结 `lin 0.22.0-dev @ d511180` 上通过 Gate B 独立验证；`iot-media-hub` v0.2.0 亦已完成基线验证。
-> - 阶段 B 聚焦真实国标摄像头/模拟器联调与 `iot-media-hub v0.3` 集成。
+> **状态（`2026-12-29`）：`✅ 本地已达 A（Gate B PASS · 已接入 iot-media-hub v0.3，待 0.22.0 GA 发布）`**
+> - 独立的完整 `gb28181` 协议库（SIP 信令 + PS/RTP 编解码与 Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）已通过 Gate B 独立验证，并已正式集成进 **`iot-media-hub v0.3.0`**（`a99bab4` **PASS**，`18/18 ×4`）。
+> - Stage 3A 聚焦真实国标摄像头/模拟器联调。
 
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 

@@ -40,18 +40,18 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
-| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`create-lin`、`ssg`、`faker`、`dotenv`、`toml`、`yaml`、`csv`、`glob`、`regex`、`semver`、`uuid`、`ulid` | REPL、Git 客户端 |
+| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`lint`、`audit`、`fix`、`spec`、`semver-check`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、`intellij-lin`、DWARF 调试与 VS Code 插件 | — |
-| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-mqtt`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`（企业级应用骨架）、`openapi`（OpenAPI 3.1 与 Swagger UI）、`graphql`、`tls`（可编程纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
-| [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
-| [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`（纯 Lin PNG/JPEG/WebP）、`barcode`（QR V1-40 与 1D 编解码/扫描）、`gltf`（glTF 2.0 / GLB 加载器）、`render3d`、`physics3d`、`media`, `ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`（纯 Lin WAV/FLAC/OGG 与 DSP）、`mp3`（纯 Lin MP3 解码）、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`（Vulkan/OpenGL）、`ffmpeg`（FFI）、`godot`（GDExtension SDK）、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码 |
-| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M `.elf`/`.bin`/`.hex`/`.uf2` 固件直出、`draw2d`（`@NoGC`）、`mcu-hal`（STM32F4/ESP32-C3/RP2040 HAL）、`mqtt`、`coap`、`modbus`（`@NoGC` RTU/TCP）、`can`（`@NoGC` CAN/CAN-FD 与 DBC）、`tsdb-ring`（`@NoGC` 边缘时序环形缓冲）（见 `edge-aiot-replay`、`LinScope`） | RTOS 绑定、BLE / 传感器库 |
-| [**安全与密码学**](#安全与密码学) | 🟢 可用 | 内置 `std.crypto`/`std.tls`/`std.hash`、`jwt`、`oauth2`（OAuth 2.0 / OIDC）、`auth-extra`（HOTP/TOTP 与 BCrypt 迁移）、`webauthn`、`argon2`、`keyring`、`asn1`（DER/PEM 与 X.509 CSR）、`gm`（国密 SM2/SM3/SM4）、`tlcp`（GM/T 0024）、`pqc`（ML-KEM、ML-DSA、SHA-3）、`tls`（可编程 TLS 1.3 与 X.509）、`acme`（ACME v2） | 第三方密码审计、HSM/PKCS#11 |
-| [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`（OpenTelemetry）、`nats`、`kafka`、`amqp`（RabbitMQ）、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`（UDP/DoT/DoH）、`etcd`、`nacos`（Nacos/Consul）、`k8s`、`aws`（SQS/DynamoDB/SES）、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | SSH、Raft 共识 |
+| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`、`tram`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
+| [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、`loom-ui`（响应式 Web UI 组件库）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
+| [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`、`barcode`、`gltf`、`render3d`、`physics3d`、`media`、`video`（VP8 与 H.264 解析）、`player`、`rtsp`、`gb28181`、`media-hub`、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`、`mp3`、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`、`ffmpeg`、`video-hw`、`godot`、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码器（H.264/VP9/AV1） |
+| [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M 固件、`draw2d`（`@NoGC`）、`mcu-hal`、`fs-bare`、`net-bare`、`rtos`、`vmm`、`kvm`/`hvf`（FFI）、`lin-os`、`mqtt`、`coap`、`modbus`、`can`、`opcua`、`s7comm`、`energy`、`nmea`、`uds`、`iso7816`、`pcsc`/`serial`/`ble`（FFI）、`tsdb-ring`（见 `edge-aiot-replay`、`LinScope`） | 纯 Lin BLE / 传感器驱动 |
+| [**安全与密码学**](#安全与密码学) | 🟢 可用 | 内置 `std.crypto`/`std.tls`/`std.hash`、`jwt`、`oauth2`、`auth-extra`、`authz`、`ldap`、`captcha`、`webauthn`、`argon2`、`keyring`、`asn1`、`rsa`、`gm`、`tlcp`、`pqc`、`tls`、`acme`、`bastion`（零信任堡垒机） | 第三方密码审计、HSM/PKCS#11 |
+| [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`、`nats`、`kafka`、`amqp`、`queue`、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`、`ssh`、`raft`、`service`、`flags`、`erasure`、`net-pkt`、`oci`、`etcd`、`nacos`、`k8s`、`aws`、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | — |
 | [**移动应用开发**](#移动应用开发) | 🟡 早期 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`）、`bridge-core`、`android-bridge`（JNI/Kotlin）、`ios-bridge`（Swift/XCFramework）、`ohos-bridge`（ArkTS/NAPI）生成器与起始模板（见 `secure-core-multiplatform`） | 移动端 UI 绑定 / 应用示例 |
-| [**桌面应用与 GUI**](#桌面应用与-gui) | 🟡 早期 | 原生可执行文件、C FFI 宿主互操作、`grove.webview`、`grove-webview`（FFI 原生 WebView）、`window`（FFI）、`glfw`（窗口与输入）、`dialogs`（原生文件对话框、通知与系统托盘）、`gui`（即时模式 GUI、布局、控件与软件光栅化）、`font`（TrueType 字形轮廓与抗锯齿光栅化）、`text`（2D 文本布局与字形图集）（见 `local-ai-desk`、`星际打字员`） | 纯 Lin 原生窗口后端、复杂文本塑形 |
-| [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟢 可用 | `core.math`、`decimal`（BigInt 与 Decimal）、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`dataframe`（DataFrame/Series、CSV/NDJSON、Parquet Pro）、`chart`（SVG/PNG 图表）、`tiktoken`（BPE 分词器）、`vec-index`（Flat/HNSW/SQ8 RAG）、`expr`（安全规则引擎）、`mcp`（MCP SDK）、`agent`（AI Agent 编排）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | GPU 张量加速 |
-| [**数据库与存储**](#数据库与存储) | 🟢 可用 | `db`（统一驱动/连接池/事务核心）、`orm`、`postgres`（纯 Lin v3.0）、`mysql`（纯 Lin）、`mongo`（纯 Lin MongoDB 8.0+）、`sqlite`（FFI）、`kv`（嵌入式 Bitcask KV）、`sql-builder`（类型安全 SQL 与迁移）、`redis`（RESP2/RESP3 + 连接池）、`memcached`、`clickhouse`、`search`（Meilisearch / Elasticsearch）、`s3`（AWS SigV4 对象存储） | DuckDB 客户端 |
+| [**桌面应用与 GUI**](#桌面应用与-gui) | 🟡 早期 | 原生可执行文件、C FFI 宿主互操作、`grove.webview`、`grove-webview`（FFI 原生 WebView）、`window`（FFI）、`glfw`、`dialogs`、`gui`、`gui-kit`、`ime`、`svg`、`icons`、`diagram`、`font`、`text`（见 `local-ai-desk`、`星际打字员`） | 纯 Lin 原生窗口后端、复杂文本塑形 |
+| [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟢 可用 | `core.math`、`decimal`（BigInt 与 Decimal）、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`dataframe`（DataFrame/Series、CSV/NDJSON、Parquet Pro）、`chart`（SVG/PNG 图表）、`report`（声明式 BI 报表引擎）、`tiktoken`（BPE 分词器）、`vec-index`（Flat/HNSW/SQ8 RAG）、`expr`（安全规则引擎）、`mcp`（MCP SDK）、`agent`（AI Agent 编排）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | GPU 张量加速 |
+| [**数据库与存储**](#数据库与存储) | 🟢 可用 | `db`、`orm`、`storage`、`migrate`、`crdt`、`postgres`、`mysql`、`mongo`、`sqlite`（FFI）、`duckdb`（FFI）、`kv`、`lindb`、`sql-builder`、`redis`、`lin-redis`、`memcached`、`clickhouse`、`search`、`s3`、`lin-s3` | 纯 Lin DuckDB 客户端 |
 
 **图例**
 
@@ -71,25 +71,27 @@ L0  官方底座（core / std）
     ═══ 兼容 Trait 契约墙（std.io.Reader/Writer、Codec、DbDriver、ImageCodec、Compressor）═══
 
 L1  准标准纯底层（零/极简依赖、纯 Lin、优先 @NoGC、API 对齐 std 风格）
-    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, json-schema
-    • 数据格式与压缩：toml, yaml, csv, xml, msgpack, protobuf, gzip, lz4, brotli, zstd-pure, tar, zip
-    • 密码扩展与算法：asn1, pqc, argon2, gm, blake3, hpke, ip-trie, vecmath, linalg, noise, pathfinding, ecs
+    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, vt100, json-schema, text-rope, ua, validator, sanitize, magic-mime
+    • 数据格式与压缩：toml, yaml, csv, xml, msgpack, protobuf, cbor, gzip, lz4, brotli, zstd-pure, tar, zip
+    • 密码扩展与算法：asn1, pqc, argon2, gm, blake3, hpke, rsa, ip-trie, erasure, net-pkt, raft, vecmath, linalg, noise, pathfinding, ecs
     • 并发与元编程基础：cache, resilience, supervisor, gen-kit, bridge-core
 
 L2  核心引擎与统一抽象层（L3 唯一稳定依赖面，下层可热插拔 纯Lin / std / FFI）
-    • 连接与传输引擎：smart-socket, tls, tlcp, ws, grpc (HTTP/2), rudp, smux
-    • 数据存储门面：db (DbDriver 契约), sql-builder, orm, kv, vec-index, dataframe
-    • 多媒体/图形/UI 门面：image (ImageCodec 契约), audio (AudioCodec 契约), audio-mixer, media, mp3, draw2d, font, text, gui, gltf, render3d, physics2d, physics3d
-    • 前端与端侧桥接：web -> loom; ios-bridge, android-bridge, ohos-bridge (实现 bridge-core)
+    • 连接与传输引擎：smart-socket, smart-http, tls, tlcp, ws, grpc (HTTP/2), quic, rudp, smux, lin-link, webrtc
+    • 数据存储门面：storage, db (DbDriver 契约), sql-builder, orm, kv, vec-index, dataframe, crdt
+    • 多媒体/图形/UI 门面：image (ImageCodec 契约), audio (AudioCodec 契约), audio-mixer, media, mp3, video, player, draw2d, font, text, gui, gui-kit, svg, icons, diagram, ime, gltf, render3d, physics2d, physics3d
+    • 裸机内核与语言：fs-bare, net-bare, rtos, vmm, i18n, pinyin
+    • 前端与端侧桥接：web -> loom; loom-ui, ios-bridge, android-bridge, ohos-bridge (实现 bridge-core)
     • 开箱扩展套件：grove
 
 L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
-    • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, kafka, nats, mqtt, amqp, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, acme, oauth2, jwt, webauthn, auth-extra, keyring, otel, prometheus, cdp, coap, modbus, can, graphql, engine-io, socket-io, mmdb
-    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, pdf, pdf-gen, barcode, chart, ansi, prompt, tui, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
+    • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, migrate, kafka, nats, mqtt, amqp, queue, webhook, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, ssh, acme, git, service, config, flags, oauth2, jwt, webauthn, auth-extra, authz, ldap, captcha, keyring, otel, prometheus, cdp, coap, modbus, can, opcua, s7comm, energy, nmea, uds, iso7816, rtsp, gb28181, graphql, engine-io, socket-io, mmdb
+    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, docx, pptx, pdf, pdf-gen, barcode, chart, report, ansi, prompt, tui, repl, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
     • 游戏/边缘与单机服务：anim, input, tilemap, replay, tsdb-ring, mcu-hal, smart-mqtt
 
 L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
-    • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, zstd, jpeg, webp, ffmpeg, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, dts, lin-tls, lin-grpc
+    • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, duckdb, zstd, jpeg, webp, ffmpeg, video-hw, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, kvm, hvf, pcsc, serial, ble, dts, lin-tls, lin-grpc
+    • 独立系统与服务：edge, tram, bastion, lindb, lin-redis, lin-s3, media-hub, lin-os, oci
     • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
 
@@ -146,17 +148,12 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — 零依赖终端进度条、高精度平滑进度渲染、吞吐率/剩余时间估算与加载动画（Spinner）库。`lin add lin-community/progress`
 - [lin-community/prompt](https://github.com/lin-community/prompt) `(pkg)` — 纯 Lin 交互式 CLI 提示与 TUI 组件库（Input、Password、Confirm、Select、MultiSelect、FuzzySelect），支持 VT100/ANSI 按键解码与无头测试。`lin add lin-community/prompt`
 - [lin-community/tui](https://github.com/lin-community/tui) `(pkg)` — 零依赖纯 Lin 全屏终端 UI 框架：Elm 单向数据流、2D `ScreenBuffer` ANSI 差分渲染与 Sans-IO VT100/SGR 鼠标输入解码。`lin add lin-community/tui`
+- [lin-community/vt100](https://github.com/lin-community/vt100) `(pkg)` — 纯 Lin 零依赖 VT100/xterm-256color/24-bit 真彩终端仿真核，支持流式 UTF-8、CJK 宽字符、备用屏、滚动区域与有界回滚环。`lin add lin-community/vt100`
+- [lin-community/repl](https://github.com/lin-community/repl) `(pkg)` — 纯 Lin 双模式可嵌入 REPL：支持持久化 `expr` 求值、多行括号/引号配平、元命令、历史检索与隔离临时模块 `:lin` 增量代码片执行。`lin add lin-community/repl`
+- [lin-community/git](https://github.com/lin-community/git) `(pkg)` — 纯 Lin 实现的 Git 核心引擎：SHA-1 对象存储、zlib 编解码、Packfile v2 与 `.idx` v2（含 `OFS_DELTA`/`REF_DELTA` 还原）、DIRC index v2/v3、引用与 rev-parse、树差异对比及 Smart HTTP pkt-line 协议。`lin add lin-community/git`
 - [lin-community/create-lin](https://github.com/lin-community/create-lin) `(tool)` — 零依赖离线 Lin 项目脚手架 CLI，内置 `api`、`crud`、`fullstack`、`desktop`、`tui` 与 `mcp` 预设模板。`lin install lin-community/create-lin`
 - [lin-community/ssg](https://github.com/lin-community/ssg) `(pkg)` — 纯 Lin 静态站点生成器，整合 `markdown` 与 `highlight`，支持 sitemap/RSS 与防符号链接穿越静态复制。`lin add lin-community/ssg`
 - [lin-community/faker](https://github.com/lin-community/faker) `(pkg)` — 确定性的零依赖假数据生成库（支持 `en` / `zh-CN`），使用注入式 RNG。`lin add lin-community/faker`
-
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| REPL / 交互式求值 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+REPL) |
-| Git 客户端库 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Git+client) |
 
 ---
 
@@ -198,6 +195,14 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/socket-io](https://github.com/lin-community/socket-io) `(pkg)` — 纯 Lin 实现的 Socket.IO v5 服务端事件层：命名空间、房间、事件、确认回调、二进制事件与确定性 Sans-IO 核心。`lin add lin-community/socket-io`
 - [lin-community/rudp](https://github.com/lin-community/rudp) `(pkg)` — 纯 Lin 可靠 UDP 会话层：无状态 cookie 握手、包确认、可靠/不可靠通道、RTT/RTO、保活、限速与确定性链路模拟器。`lin add lin-community/rudp`
 - [lin-community/smart-socket](https://github.com/lin-community/smart-socket) `(pkg)` — 纯 Lin 高性能 TCP/TLS/UDP 会话引擎：不可变 `SharedBytes` 零拷贝广播、SIMD `ReadBuffer` 扫描、分片有序 UDP 虚拟会话、类型安全 `SwitchableProtocol` 动态协议升级、COW `SessionHub` 快照与原子指标快照。`lin add lin-community/smart-socket`
+- [lin-community/smart-http](https://github.com/lin-community/smart-http) `(pkg)` — 纯 Lin 高性能 HTTP/1.1 服务端，基于 `smart-socket`、TLS 1.3/mTLS 与可选国密 TLCP 双证书传输层，内置严格 RFC 9112 请求走私防御、池化 `RequestCtx`、基数树路由与 `SwitchableProtocol` 协议热升级。`lin add lin-community/smart-http`
+- [lin-community/quic](https://github.com/lin-community/quic) `(pkg)` — 纯 Lin RFC 9000/9001/9002 QUIC v1、RFC 9114 HTTP/3 与 RFC 9204 QPACK 传输引擎，提供严格 Sans-IO 状态机、包号保护、防放大 Retry、连接迁移与原生 UDP 适配器。`lin add lin-community/quic`
+- [lin-community/webrtc](https://github.com/lin-community/webrtc) `(pkg)` — 纯 Lin WebRTC WHIP/WHEP 与 SFU 核心协议库：STUN/ICE-Lite、SDP 协商、DTLS 1.2/1.3、SRTP/SRTCP、RTCP NACK/PLI/FIR 及 RS-FEC 抗丢包恢复。`lin add lin-community/webrtc`
+- [lin-community/lin-link](https://github.com/lin-community/lin-link) `(pkg)` — 纯 Lin 弱网打洞与加密传输核心库：零拷贝帧头、X25519 + AES-256-GCM 端到端加密、自适应 RS/XOR FEC、STUN/ICE-lite 无状态防放大 Cookie 及无队头阻塞多路流复用与 AIMD 拥塞控制。`lin add lin-community/lin-link`
+- [lin-community/ua](https://github.com/lin-community/ua) `(pkg)` — 零 ReDoS、线性时间 O(n) 的纯 Lin User-Agent 解析库，识别浏览器、内核、操作系统、设备类型、命令行 HTTP 客户端与爬虫，并强制执行输入上限。`lin add lin-community/ua`
+- [lin-community/webhook](https://github.com/lin-community/webhook) `(pkg)` — 纯 Lin Standard Webhooks / Svix 兼容签名验签与出站分发库，内置 fail-closed SSRF 防线、指数退避、熔断器与死信队列回调。`lin add lin-community/webhook`
+- [lin-community/edge](https://github.com/lin-community/edge) `(pkg, tool)` — 纯 Lin 一体化边缘代理，集成 `smart-http`、`quic` HTTP/3、TLS 1.3/mTLS 与国密 TLCP、WebSocket/gRPC/流式转发、Nacos/etcd 动态上游、OTel 链路追踪、二级 CDN 与 Singleflight 及 Prometheus 指标。`lin add lin-community/edge`
+- [lin-community/tram](https://github.com/lin-community/tram) `(pkg, tool)` — 面向 Lin 的 AI-Native 无状态全栈 Web 框架，内置纵向切片、`@Embed` 滚动迁移、三态前端与可选三级等保/国密 TLCP/抗量子合规栈。`lin add lin-community/tram`
 - [lin-community/smux](https://github.com/lin-community/smux) `(pkg)` — 纯 Lin 实现的流多路复用协议库，线格式严格兼容 `xtaci/smux` v1/v2，支持 `std.io` 流契约、心跳保活与 v2 窗口流控。`lin add lin-community/smux`
 - [lin-community/ip-trie](https://github.com/lin-community/ip-trie) `(pkg)` — 基于扁平 Arena 的纯 Lin 双栈 IPv4/IPv6 CIDR 最长前缀匹配树，查询路径零堆分配。`lin add lin-community/ip-trie`
 - [lin-community/mmdb](https://github.com/lin-community/mmdb) `(pkg)` — 纯 Lin MaxMind DB（`.mmdb`）GeoIP 解析器，支持 24/28/32 位记录、IPv6 树内 IPv4 查询与防环限深指针解码。`lin add lin-community/mmdb`
@@ -224,12 +229,19 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/memcached](https://github.com/lin-community/memcached) `(pkg)` — 零依赖纯 Lin Memcached 文本与二进制协议客户端，内置严格 key/CRLF 校验。`lin add lin-community/memcached`
 - [lin-community/clickhouse](https://github.com/lin-community/clickhouse) `(pkg)` — 纯 Lin ClickHouse HTTP 客户端，支持参数化查询、`JSONEachRow`/TSV 编解码与 gzip 批量写入。`lin add lin-community/clickhouse`
 - [lin-community/search](https://github.com/lin-community/search) `(pkg)` — 纯 Lin 统一全文检索客户端，覆盖 Meilisearch v1 与 Elasticsearch 8.x，内置严格索引/ID 安全校验。`lin add lin-community/search`
+- [lin-community/storage](https://github.com/lin-community/storage) `(pkg)` — 纯 Lin 零依赖存储引擎底座库：`PageIo`/`BlockStore` 跨端 DIP 契约、Clock 缓冲池、CRC32C WAL 与崩溃恢复、零 GC 扁平字节 Arena 以及不可变有序 Segment 与归并压缩。`lin add lin-community/storage`
+- [lin-community/migrate](https://github.com/lin-community/migrate) `(pkg)` — 零依赖纯 Lin 数据库滚动迁移引擎，原生支持 `@Embed` `core.embed.Fs`、SHA-256 校验和、分布式迁移锁、脏状态自锁保护与零停机 DDL 静态安检。`lin add lin-community/migrate`
+- [lin-community/crdt](https://github.com/lin-community/crdt) `(pkg)` — 纯 Lin 无冲突复制数据类型（CRDT）库：基于 `text-rope` 的 RGA/YATA `TextDoc`、`LwwRegister`、`LwwMap`、`OrSet`、`VectorClock`、二进制 Delta/快照编解码、墓碑 GC 压缩与 `CrdtTransport` 抽象。`lin add lin-community/crdt`
+- [lin-community/lindb](https://github.com/lin-community/lindb) `(pkg, tool)` — 纯 Lin 可嵌入单文件关系型数据库与 PostgreSQL v3.0 服务端：基于 `smart-socket`、TLS 1.3/mTLS、槽页 B+Tree、复合索引、外键、子查询、CRC32C WAL 崩溃恢复、MVCC 与 SCRAM-SHA-256。`lin add lin-community/lindb`
+- [lin-community/lin-redis](https://github.com/lin-community/lin-redis) `(pkg, tool)` — 纯 Lin 可嵌入内存缓存引擎与独立 RESP2/RESP3 Redis 兼容服务端：基于 `smart-socket`、TLS 1.3/mTLS 复制链路、跳表 ZSet、Streams、PSYNC 故障切换、TTL/LRU 淘汰、AOF、LZ4+CRC32C RDB 快照与 Prometheus/OTel 指标。`lin add lin-community/lin-redis`
+- [lin-community/lin-s3](https://github.com/lin-community/lin-s3) `(pkg, tool)` — 纯 Lin S3 兼容对象存储系统：集成 `smart-http` 接入层、流式分段上传、Reed-Solomon 纠删码与 Bit-rot 自愈、AWS SigV4、WORM 对象锁、TLS 1.3/mTLS 与国密 TLCP、Argon2id/TOTP IAM 及内嵌管理后台。`lin add lin-community/lin-s3`
+- [lin-community/duckdb](https://github.com/lin-community/duckdb) `(pkg, ffi)` — 基于 `dynload` 动态加载的 DuckDB C API 绑定库，支持预处理语句、Appender 批量写入、事务与 `db.DbConn` 统一适配。`lin add lin-community/duckdb`
 
 ### 缺失 / 求补全
 
 | 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
 | :--- | :---: | :---: | :---: | :--- |
-| DuckDB 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DuckDB+client) |
+| 纯 Lin DuckDB 客户端 | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+DuckDB+client) |
 
 ---
 
@@ -256,13 +268,14 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/supervisor](https://github.com/lin-community/supervisor) `(pkg)` — 纯 Lin 进程/任务守护器，支持退避重启策略、锁外生命周期回调与确定性 LIFO 优雅停机。`lin add lin-community/supervisor`
 - [lin-community/cmdkit](https://github.com/lin-community/cmdkit) `(pkg)` — 零依赖纯 Lin 命令执行器（参数数组防注入、白名单与 Mock）、端口探测/就绪等待、Sans-IO 监听解析与本地服务启停辅助库。`lin add lin-community/cmdkit`
 - [lin-community/sysinfo](https://github.com/lin-community/sysinfo) `(pkg)` — 零依赖纯 Lin 系统监控库，提供有界 Sans-IO `/proc` 解析器与 macOS/Windows 诚实降级。`lin add lin-community/sysinfo`
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| Raft 共识 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Raft+consensus) |
-| SSH 客户端 | `pkg` | 困难 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+SSH+client) |
+- [lin-community/raft](https://github.com/lin-community/raft) `(pkg)` — 纯 Lin 零依赖 Sans-IO Raft 共识状态机引擎，支持 PreVote、快速冲突回退、快照压缩与安装、单节点成员变更、`ReadIndex` 与 CRC32C 二进制 RPC 编解码。`lin add lin-community/raft`
+- [lin-community/ssh](https://github.com/lin-community/ssh) `(pkg)` — 纯 Lin RFC 4251-4254 SSH-2 客户端库，支持 `curve25519-sha256`、AEAD 加密传输、默认 Fail-Closed `known_hosts`、多路复用会话通道与 SFTP v3。`lin add lin-community/ssh`
+- [lin-community/service](https://github.com/lin-community/service) `(pkg)` — 纯 Lin 统一微服务运行时底座：提供 `ServiceChassis` 生命周期、Nacos/etcd 服务发现与客户端负载均衡、熔断/限流/重试治理、Prometheus/OTel 可观测性与零信任 mTLS 策略。`lin add lin-community/service`
+- [lin-community/flags](https://github.com/lin-community/flags) `(pkg)` — 纯 Lin 确定性特性开关引擎：集成 `expr` 规则求值、`blake3` 一致性百分比/AB 分桶、前置依赖环检测、`config` 快照与完整求值审计原因。`lin add lin-community/flags`
+- [lin-community/queue](https://github.com/lin-community/queue) `(pkg)` — 纯 Lin 分布式后台任务队列：提供 `JobBroker` DIP（Memory/Redis/SQL）、优先级调度、延迟与 Cron 任务、`UniqueKey` 去重、指数退避重试、死信队列、有界工作池与 Prometheus 指标。`lin add lin-community/queue`
+- [lin-community/erasure](https://github.com/lin-community/erasure) `(pkg)` — 纯 Lin 零 GC SIMD GF(2^8) Reed-Solomon 纠删码与低延迟包级前向纠错（FEC）单库。`lin add lin-community/erasure`
+- [lin-community/net-pkt](https://github.com/lin-community/net-pkt) `(pkg)` — 零 GC 纯 Lin L2-L4 网络数据包解析器、构造器、流五元组检查与 RFC 校验和核心库。`lin add lin-community/net-pkt`
+- [lin-community/oci](https://github.com/lin-community/oci) `(pkg)` — 纯 Lin 轻量级 OCI / microVM 容器运行时与镜像解包器，基于 `vmm`、`tar`、`gzip`、`zstd-pure`、`s3`、`fs-bare`、`net-bare` 与 `bytes` 构建。`lin add lin-community/oci`
 
 ---
 
@@ -275,6 +288,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/vite-plugin-lin](https://github.com/lin-community/vite-plugin-lin) `(tool)` — TypeScript Vite 插件（npm/Node），支持将 Lin 模块编译为 `js-web`、`js-none`、`wasm32-wasi` 与 `wasm32-none`，内置 HMR 与 `.d.ts` 集成。
 - [lin-community/web](https://github.com/lin-community/web) `(pkg)` — 零依赖浏览器 Web API 绑定（DOM、事件、Window、Canvas、Fetch、WebSocket、Audio、URL）与原生无头 DOM/SSR 运行时。`lin add lin-community/web`
 - [lin-community/loom](https://github.com/lin-community/loom) `(pkg)` — 灵感源自 Vue 3 Vapor Mode 的零 VDOM 细粒度响应式 Web UI 框架，内置 Signals、keyed `For`、`Router`、`.loom` 单文件组件编译器（`loomc`）与热刷新开发服务器。`lin add lin-community/loom`
+- [lin-community/loom-ui](https://github.com/lin-community/loom-ui) `(pkg)` — 纯 Lin 零依赖响应式 Web UI 组件库，内置 Lin Cyan 亮/暗双主题 Token、零信任 SSR 转义与运维大盘组件。`lin add lin-community/loom-ui`
 
 ---
 
@@ -300,6 +314,11 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/gui](https://github.com/lin-community/gui) `(pkg)` — 纯 Lin 渲染器无关的即时模式跨平台 GUI 库，内置弹性/网格布局引擎、明暗主题、完整控件集、DrawList 命令流与软件 RGBA 光栅化器。`lin add lin-community/gui`
 - [lin-community/font](https://github.com/lin-community/font) `(pkg)` — 纯 Lin 实现的 TrueType（`glyf`/`loca`）字体解析、字形轮廓提取与确定性抗锯齿软件光栅化库，支持 `cmap` format 4/12 与严格校验。`lin add lin-community/font`
 - [lin-community/text](https://github.com/lin-community/text) `(pkg)` — 纯 Lin 实现的 2D 文本布局与 Skyline 字形图集底座（自动换行、对齐、富文本 span、quad/UV 渲染列表），基于 `font` 包构建。`lin add lin-community/text`
+- [lin-community/gui-kit](https://github.com/lin-community/gui-kit) `(pkg)` — 纯 Lin 零依赖原生桌面复合 UI 组件库，内置 `UiSurface` 依赖倒置 Trait 与确定性无头 `SoftwareSurface` 光栅后端。`lin add lin-community/gui-kit`
+- [lin-community/ime](https://github.com/lin-community/ime) `(pkg)` — 零依赖纯 Lin 输入法（IME）组合态状态机：严格 UTF-8 字符边界校验、候选词分页导航、死键组合、失焦提交/取消策略与 `ImeHostBridge` 依赖倒置接口。`lin add lin-community/ime`
+- [lin-community/svg](https://github.com/lin-community/svg) `(pkg)` — 纯 Lin SVG 1.1/Tiny 解析与序列化库（复用 `xml`）：含 XSS/SSRF 净化器、完整 Path `d` 解析、2D 仿射变换、线性/径向渐变以及 `draw2d`/`image` 光栅化。`lin add lin-community/svg`
+- [lin-community/icons](https://github.com/lin-community/icons) `(pkg)` — 纯 Lin 几何矢量图标库（覆盖 8 大分类共 208+ 枚 `.rodata` 图标），提供 `IconProvider` Trait、安全内联 SVG 生成、原始 Path `d` 读取与 `draw2d` 光栅化。`lin add lin-community/icons`
+- [lin-community/diagram](https://github.com/lin-community/diagram) `(pkg)` — 纯 Lin 图表与 DAG 自动布局引擎：Sugiyama 分层布局、正交避障连线路由、交互式拾取、流程图/状态机/架构图构建器与 SVG/RGBA 导出。`lin add lin-community/diagram`
 
 ---
 
@@ -316,6 +335,11 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/render3d](https://github.com/lin-community/render3d) `(pkg)` — 纯 Lin 3D 场景图、glTF 蒙皮、BVH 射线拾取、2x2 Quad SIMD 软件光栅化器与 LWG3 WebGPU 二进制命令流编码器。`lin add lin-community/render3d`
 - [lin-community/physics3d](https://github.com/lin-community/physics3d) `(pkg)` — 纯 Lin 确定性 3D 刚体物理引擎：动态 SAH BVH 宽相、GJK+EPA 凸体窄相、4 点接触流形裁剪、`@NoGC` SoA 顺序冲量求解器、睡眠岛与空间查询。`lin add lin-community/physics3d`
 - [lin-community/media](https://github.com/lin-community/media) `(pkg)` — 纯 Lin 无 IO 媒体容器解复用/复用库（MP4、WebM、FLV、MPEG-TS、GIF、APNG），内置 SIMD 色彩空间互转（YUV420p/NV12/RGBA）与像素滤镜链。`lin add lin-community/media`
+- [lin-community/video](https://github.com/lin-community/video) `(pkg)` — 纯 Lin 零依赖视频编解码核心：IVF/Y4M/MJPEG、BT.601/709 YUV420p/RGBA 互转、RFC 6386 VP8 I/P 帧运动补偿编解码与 H.264 Annex-B NAL/SPS/PPS/Slice 解析器。`lin add lin-community/video`
+- [lin-community/player](https://github.com/lin-community/player) `(pkg)` — 纯 Lin 零依赖跨端音视频播放器核，定义 `VideoCodec`/`AudioCodec` 依赖倒置 Trait，内置音频主时钟音画同步、YUV420 转 RGBA8888、三段 EQ 与 LRC 歌词同步。`lin add lin-community/player`
+- [lin-community/rtsp](https://github.com/lin-community/rtsp) `(pkg)` — 纯 Lin 零依赖 RTSP 1.0 / RTMP 1.0 / RTP / RTCP / SDP / H.264 FU-A / HTTP-FLV / GB28181 / ONVIF 流媒体与安防推拉流协议核。`lin add lin-community/rtsp`
+- [lin-community/gb28181](https://github.com/lin-community/gb28181) `(pkg)` — 纯 Lin GB/T 28181-2016/2022 与 GB 35114 视频监控信令与媒体协议库：Sans-IO SIP、MD5/SHA-256/SM3 Digest 认证、MANSCDP XML、PTZ 编解码、MPEG-PS over RTP 与 `smart-socket` TCP/TLS/TLCP 传输适配器。`lin add lin-community/gb28181`
+- [lin-community/media-hub](https://github.com/lin-community/media-hub) `(pkg, tool)` — 纯 Lin 音视频与工业物联网融合中枢，集成 `gb28181`、`webrtc`、HLS MPEG-TS、UDP RTP/RTCP、内嵌 `smart-mqtt`、HTTPS/RTMPS TLS 1.3/mTLS、RTMP/RTSP/HTTP-FLV/LL-HLS、FEC 连麦与 Modbus/TSDB 控制台。`lin add lin-community/media-hub`
 - [lin-community/ecs](https://github.com/lin-community/ecs) `(pkg)` — 纯 Lin 零依赖实体组件系统，提供带代际校验的稀疏集组件存储、延迟 `CommandBuffer` 与确定性查询。`lin add lin-community/ecs`
 - [lin-community/physics2d](https://github.com/lin-community/physics2d) `(pkg)` — 纯 Lin 确定性 2D 物理库：固定步长推进、O(N) 空间哈希宽相、凸形状窄相与 `@NoGC` 顺序冲量求解器。`lin add lin-community/physics2d`
 - [lin-community/pathfinding](https://github.com/lin-community/pathfinding) `(pkg)` — 纯 Lin 网格寻路与导航库（Dijkstra、A*、JPS、Flow Field），内置零分配可复用工作区。`lin add lin-community/pathfinding`
@@ -332,6 +356,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/wgpu](https://github.com/lin-community/wgpu) `(ffi)` — 基于 `std.ffi` 动态加载的 WebGPU（`wgpu-native`）C API 绑定与惯用 GPU 计算/渲染封装。`lin add lin-community/wgpu`
 - [lin-community/gfx-ffi](https://github.com/lin-community/gfx-ffi) `(ffi)` — 基于 `core.ffi` + `std.ffi` 动态加载的跨平台 Vulkan 1.3 与 OpenGL 3.3 Core / 4.6 绑定库，内置纯 Lin 顶点布局、4x4 矩阵工具与高层 GPU 对象封装。`lin add lin-community/gfx-ffi`
 - [lin-community/ffmpeg](https://github.com/lin-community/ffmpeg) `(ffi)` — 基于 `dynload` 动态加载的跨平台 FFmpeg（`libavformat`、`libavcodec`、`libavutil`、`libswscale`、`libswresample`）绑定库，内置无头 CI 离线 Mock 后端。`lin add lin-community/ffmpeg`
+- [lin-community/video-hw](https://github.com/lin-community/video-hw) `(pkg, ffi)` — 跨平台硬件视频编解码桥接库，基于 `dynload` 动态探测 VideoToolbox、VA-API（`libva`）、NVENC/NVDEC 与 MediaCodec 并实现 `player.VideoCodec`。`lin add lin-community/video-hw`
 - [lin-community/webp](https://github.com/lin-community/webp) `(ffi)` — 基于动态加载的 WebP（`libwebp`）图像编解码绑定与惯用封装。`lin add lin-community/webp`
 - [lin-community/jpeg](https://github.com/lin-community/jpeg) `(ffi)` — 基于动态加载的 JPEG（`libjpeg-turbo` / TurboJPEG）图像编解码绑定与惯用封装。`lin add lin-community/jpeg`
 - [lin-community/openal](https://github.com/lin-community/openal) `(ffi)` — 基于 `std.ffi` 动态加载的 OpenAL 1.1（`OpenAL Soft`）绑定与惯用 3D 空间音频封装。`lin add lin-community/openal`
@@ -359,6 +384,22 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/modbus](https://github.com/lin-community/modbus) `(pkg)` — 零依赖纯 Lin Sans-IO Modbus RTU/TCP 编解码库，核心 CRC-16/MODBUS 与 PDU 标注 `@NoGC`（支持 FC01–FC06、FC15–FC16），并提供可选 `ModbusTcpClient`。`lin add lin-community/modbus`
 - [lin-community/can](https://github.com/lin-community/can) `(pkg)` — 纯 Lin `@NoGC` CAN 2.0A/2.0B/CAN-FD 帧编解码与 DBC 信号解析/编码库。`lin add lin-community/can`
 - [lin-community/tsdb-ring](https://github.com/lin-community/tsdb-ring) `(pkg)` — 纯 Lin 零依赖 `@NoGC` 边缘时序定长环形压缩缓冲库（Gorilla XOR F64 与 Delta-of-Delta 时间戳变长编码）。`lin add lin-community/tsdb-ring`
+- [lin-community/fs-bare](https://github.com/lin-community/fs-bare) `(pkg)` — 零 GC 纯 Lin 裸机写时复制（COW）块文件系统：双槽位原子超级块、CRC32C 校验、坏块跳过表与可选 `storage` `PageIo` 适配。`lin add lin-community/fs-bare`
+- [lin-community/net-bare](https://github.com/lin-community/net-bare) `(pkg)` — 基于 `net-pkt` 的零 GC 纯 Lin 裸机 TCP/IP 协议栈：`NetDevice` DIP、ARP 缓存、IPv4/IPv6/ICMP/ICMPv6、UDP 套接字、RFC 9293 TCP 状态机与 DHCPv4 编解码。`lin add lin-community/net-bare`
+- [lin-community/rtos](https://github.com/lin-community/rtos) `(pkg)` — 零 GC 确定性纯 Lin 实时操作系统（RTOS）内核核心：O(1) 优先级位图调度器、优先级继承互斥锁、无滴答增量时间轮、有界静态 IPC 原语与软件看门狗。`lin add lin-community/rtos`
+- [lin-community/vmm](https://github.com/lin-community/vmm) `(pkg)` — 平台无关纯 Lin 微型虚拟机（microVM）编排器，冻结 `HypervisorBackend` DIP 契约，内置 `GuestMemory`、ELF64/裸内核加载器、VirtIO MMIO v2 设备与离线 `MockHypervisorBackend`。`lin add lin-community/vmm`
+- [lin-community/lin-os](https://github.com/lin-community/lin-os) `(pkg)` — 纯 Lin 零 GC 微内核操作系统与 Unikernel 骨架，包含 UEFI/x86_64/AArch64/RISC-V 引导与陷阱抽象、4 级/Sv39 虚拟页表、挂载 `fs-bare` 的 VFS、`net-bare`、`rtos` 调度器、系统调用与交互式 Shell。`lin add lin-community/lin-os`
+- [lin-community/opcua](https://github.com/lin-community/opcua) `(pkg)` — 纯 Lin OPC UA 二进制协议（IEC 62541）Sans-IO 编解码器、SecureChannel/Session/Subscription 状态机与 `smart-socket` TCP 传输适配器。`lin add lin-community/opcua`
+- [lin-community/s7comm](https://github.com/lin-community/s7comm) `(pkg)` — 纯 Lin 西门子 S7comm / ISO-on-TCP（RFC 1006 TPKT、ISO 8073 COTP、S7 PDU）Sans-IO 编解码器、只读安全保护锁与 `smart-socket` 传输适配器。`lin add lin-community/s7comm`
+- [lin-community/energy](https://github.com/lin-community/energy) `(pkg)` — 纯 Lin 电力与能源遥测协议套件：支持 IEC 60870-5-104、DL/T 645-2007 智能电表、OCPP 1.6J/2.0.1 JSON-RPC、IEC 61850 MMS-lite BER/TLV 与 `smart-socket` TCP 适配器。`lin add lin-community/energy`
+- [lin-community/nmea](https://github.com/lin-community/nmea) `(pkg)` — 零 GC 纯 Lin 裸机 NMEA 0183 流式解析/格式化器与基于 `can` 的 NMEA 2000（ISO 11783 / J1939）PGN 与 Fast-Packet 多帧编解码库。`lin add lin-community/nmea`
+- [lin-community/uds](https://github.com/lin-community/uds) `(pkg)` — 零 GC 纯 Lin 裸机 ISO-TP（ISO 15765-2）、内置只读安全策略锁的 UDS（ISO 14229-1）与基于 `can` 的 OBD-II（SAE J1979）诊断协议库。`lin add lin-community/uds`
+- [lin-community/iso7816](https://github.com/lin-community/iso7816) `(pkg)` — 纯 Lin ISO 7816-3/4 智能卡协议核心库：APDU 编解码、ATR 解析、BER-TLV 编解码、`CardTransport` DIP、`CardSession` 分片续传/PIN 校验与 PIV（NIST SP 800-73）公开对象读取。`lin add lin-community/iso7816`
+- [lin-community/kvm](https://github.com/lin-community/kvm) `(pkg, ffi)` — 基于 `dynload` 实现 `vmm.backend.HypervisorBackend` 契约的 Linux `/dev/kvm` ioctl 虚拟化后端，提供 x86_64/aarch64 UAPI ioctl 编号与 `kvm_run` 内存布局。`lin add lin-community/kvm`
+- [lin-community/hvf](https://github.com/lin-community/hvf) `(pkg, ffi)` — 基于 `dynload` 动态符号解析实现 `vmm.backend.HypervisorBackend` 契约的 macOS Hypervisor.framework 虚拟化后端，无需静态硬链接系统框架。`lin add lin-community/hvf`
+- [lin-community/pcsc](https://github.com/lin-community/pcsc) `(pkg, ffi)` — 跨平台 PC/SC 智能卡读卡器传输层，基于 `dynload` 动态加载 `PCSC.framework`、`libpcsclite.so.1` 与 `winscard.dll` 并实现 `iso7816.CardTransport`。`lin add lin-community/pcsc`
+- [lin-community/serial](https://github.com/lin-community/serial) `(pkg, ffi)` — 跨平台串口/UART 适配器：提供 `SerialPort` DIP、`LoopbackSerialPort`、NMEA 0183 与 Modbus RTU 帧辅助函数及基于 `dynload` 的 POSIX `termios` / Win32 动态桥。`lin add lin-community/serial`
+- [lin-community/ble](https://github.com/lin-community/ble) `(pkg, ffi)` — 跨平台 BLE GATT 中心设备与扫描适配器：支持 16/32/128 位 UUID、AD 结构解析器、扫描过滤、连接状态机、`BleAdapter` DIP、`MockBleAdapter` 与 `dynload` 原生桥接。`lin add lin-community/ble`
 
 ---
 
@@ -401,6 +442,11 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/acme](https://github.com/lin-community/acme) `(pkg)` — 纯 Lin RFC 8555 ACME v2 客户端，提供 Sans-IO 状态机、EdDSA/ES256 JWS、可插拔 HTTP-01/DNS-01 钩子、CSR 终结与确定性续期判断。`lin add lin-community/acme`
 - [lin-community/webauthn](https://github.com/lin-community/webauthn) `(pkg)` — 纯 Lin WebAuthn / Passkeys 服务端验签库，内置恒定时间 challenge/origin 校验、禁重键 CBOR/COSE 与 ES256/RS256/EdDSA 鉴证。`lin add lin-community/webauthn`
 - [lin-community/keyring](https://github.com/lin-community/keyring) `(pkg)` — 纯 Lin 加密凭据保险库与 Keyring 抽象，基于 Argon2id 与 AES-256-GCM，支持原子落盘与内存密钥清零。`lin add lin-community/keyring`
+- [lin-community/rsa](https://github.com/lin-community/rsa) `(pkg)` — 纯 Lin RSA-2048/3072/4096（PKCS#1 v1.5、PSS、OAEP）与确定性 RFC 6979 ECDSA（P-256、P-384、secp256k1）。`lin add lin-community/rsa`
+- [lin-community/authz](https://github.com/lin-community/authz) `(pkg)` — 纯 Lin 统一权限引擎：支持 RBAC、多租户域隔离、ABAC（安全 `expr` 虚拟机）与 ReBAC 关系图，提供 Casbin 风格模型/CSV 加载、原子热更新快照、组合策略与决策审计轨迹。`lin add lin-community/authz`
+- [lin-community/ldap](https://github.com/lin-community/ldap) `(pkg)` — 纯 Lin LDAPv3 客户端与 Sans-IO RFC 4511/4515 编解码库，复用 `asn1` 与 `tls`，支持 StartTLS、SASL PLAIN/EXTERNAL、严格过滤器/DN 转义、BER 防炸弹限额与口令内存清零。`lin add lin-community/ldap`
+- [lin-community/captcha](https://github.com/lin-community/captcha) `(pkg)` — 纯 Lin 验证码库，基于 `draw2d` 与 `image` 生成扭曲字符、算术题及滑块拼图缺口 PNG，提供无状态 HMAC-SHA256 令牌与有界防重放 `ReplayCache`。`lin add lin-community/captcha`
+- [lin-community/bastion](https://github.com/lin-community/bastion) `(pkg, tool)` — 纯 Lin 双模零信任堡垒机，集成 `smart-http` 接入、TLS 1.3/mTLS 与国密 TLCP、RFC 4253 SSH-2 跳板服务端、WebAuthn Passkey 与 TOTP 2FA、零 CDN 控制台及防篡改合规报表导出。`lin add lin-community/bastion`
 
 ---
 
@@ -416,12 +462,8 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/msgpack](https://github.com/lin-community/msgpack) `(pkg)` — 纯 Lin 实现的 MessagePack 与 RFC 8949 CBOR 二进制序列化编解码及 JSON 互转库。`lin add lin-community/msgpack`
 - [lin-community/protobuf](https://github.com/lin-community/protobuf) `(pkg, gen)` — 纯 Lin Protocol Buffers（proto2/proto3）二进制编解码器、`.proto` Schema 解析器与 `std.gen` 源码生成器。`lin add lin-community/protobuf`
 - [lin-community/json-schema](https://github.com/lin-community/json-schema) `(pkg)` — 纯 Lin JSON Schema Draft 2020-12 编译器与校验器，采用扁平 Arena、预编译正则与结构化校验错误报告。`lin add lin-community/json-schema`
-
-### 缺失 / 求补全
-
-| 项目 | 归属 | 难度 | 状态 | 认领 / 讨论 |
-| :--- | :---: | :---: | :---: | :--- |
-| 统一配置加载器（env 覆盖、热重载） | `pkg` | 中等 | ⚪ 待认领 | [发起 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=wanted_package.yml&title=Wanted%3A+Unified+config+loader) |
+- [lin-community/cbor](https://github.com/lin-community/cbor) `(pkg)` — 纯 Lin 零依赖 RFC 8949 CBOR 编解码库，支持确定性规范编码、严格 UTF-8 校验与防炸弹硬边界。`lin add lin-community/cbor`
+- [lin-community/config](https://github.com/lin-community/config) `(pkg)` — 纯 Lin 分层配置加载器：支持默认值、TOML/YAML/JSON/`.env` 文件、环境变量前缀映射、点路径强类型查询、敏感字段脱敏与防抖原子热重载。`lin add lin-community/config`
 
 ---
 
@@ -446,6 +488,15 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/xlsx](https://github.com/lin-community/xlsx) `(pkg)` — 纯 Lin 实现的 OOXML `.xlsx` 读写库，支持稀疏单元格存储、sharedStrings 去重与有界 ZIP/XML 安全解析。`lin add lin-community/xlsx`
 - [lin-community/tzdb](https://github.com/lin-community/tzdb) `(pkg)` — 零依赖纯 Lin IANA 时区数据库、POSIX TZ 规则计算与 RFC 8536 TZif v2/v3 解析器（`@NoGC` 偏移查询）。`lin add lin-community/tzdb`
 - [lin-community/highlight](https://github.com/lin-community/highlight) `(pkg)` — 纯 Lin 语法高亮库，输出防 XSS 亮/暗 HTML 与 24 位 ANSI（尊重 `NO_COLOR`）终端着色。`lin add lin-community/highlight`
+- [lin-community/text-rope](https://github.com/lin-community/text-rope) `(pkg)` — 纯 Lin 零依赖平衡 AVL Piece-Tree 大文本编辑核，支持 UTF-8 字符边界安全、行号映射、跨片段 KMP 检索与有界 Undo/Redo。`lin add lin-community/text-rope`
+- [lin-community/validator](https://github.com/lin-community/validator) `(pkg)` — 可组合的纯 Lin 字段校验库，支持结构化多错误收集，内置邮箱、URL、IPv4/IPv6/CIDR、UUID、ISO 日期、Luhn、Decimal 范围、正则、中国大陆手机号、身份证与统一社会信用代码校验。`lin add lin-community/validator`
+- [lin-community/sanitize](https://github.com/lin-community/sanitize) `(pkg)` — 纯 Lin 白名单 HTML 净化器，内置 Strict、UGC 与 RichText 策略、自定义 `PolicyBuilder`、URL 协议防护、CSS 子集过滤及嵌套深度与体积上限保护。`lin add lin-community/sanitize`
+- [lin-community/magic-mime](https://github.com/lin-community/magic-mime) `(pkg)` — 纯 Lin 零依赖 `@NoGC` 文件头魔数类型嗅探与防伪造/防多态上传校验库。`lin add lin-community/magic-mime`
+- [lin-community/i18n](https://github.com/lin-community/i18n) `(pkg)` — 纯 Lin 国际化（i18n）库：支持 BCP-47 语言标签解析与回退链、CLDR 复数规则、安全命名插值与 TOML/JSON/KV/`@Embed` 资源包加载。`lin add lin-community/i18n`
+- [lin-community/pinyin](https://github.com/lin-community/pinyin) `(pkg)` — 零依赖纯 Lin 汉字转拼音库：内置 3,774 个 GB2312/常用汉字读音表、220+ 多音字词组 Trie 消歧、5 种输出风格及 `PinyinMatcher` 拼音前缀/首字母搜索。`lin add lin-community/pinyin`
+- [lin-community/docx](https://github.com/lin-community/docx) `(pkg)` — 纯 Lin OOXML `.docx`（WordprocessingML）读写库，复用 `zip`、`xml`、`image`、`chart` 与 `bytes`，支持富文本样式、标题、列表、表格、DrawingML 图片/图表、页眉页脚、超链接、元数据及 zip-slip/XXE 防护。`lin add lin-community/docx`
+- [lin-community/pptx](https://github.com/lin-community/pptx) `(pkg)` — 纯 Lin OOXML `.pptx`（PresentationML）读写库，复用 `zip`、`xml`、`image`、`chart` 与 `bytes`，支持 16:9/4:3 幻灯片、母版与版式、富文本文本框、形状、表格、嵌入图片/图表、演讲者备注、元数据及 zip-slip/XXE 防护。`lin add lin-community/pptx`
+- [lin-community/report](https://github.com/lin-community/report) `(pkg)` — 纯 Lin 声明式 BI 报表引擎：串联 `dataframe`、`decimal`、`chart`、`barcode`、`icons`、`xlsx`、`pdf-gen` 与 `table`，支持分带布局、水印、动态分页、精确聚合与 XLSX/PDF/HTML/Table 渲染器。`lin add lin-community/report`
 
 ---
 

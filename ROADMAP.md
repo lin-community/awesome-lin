@@ -88,7 +88,7 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 ## 2. Near-Term Priorities
 
-- Re-verify packages against the `Lin 0.22.0` release and publish queued and updated repositories to `linlang-dev/packages` in topological order (`dynload` and lower-layer libraries before protocols and standalone systems).
+- All 237 active `lin-community/*` packages are now published on `linlang-dev/packages` for `Lin 0.22.0-rc.1` in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
 - Expand live interoperability testing against external tools and runtimes (`curl`, `psql`, `redis-cli`, `aws-cli`, `ffmpeg`, LibreOffice, QEMU/KVM/HVF, live GPU/window backends, and hardware peripherals).
 - Implement planned additions strictly bottom-up (`L2 → L3 → L4`), stabilizing columnar, spatial, tensor, and matching-engine contracts before building upper-layer protocols and standalone systems.
 - Keep three distinct repository tracks cleanly separated — libraries, standalone systems, and showcases — with strict acyclic downward dependencies.

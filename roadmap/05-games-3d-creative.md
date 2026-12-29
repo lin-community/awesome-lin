@@ -4,17 +4,20 @@
 
 > **核心架构使命**：主轴 5 不仅是「用 Lin 写 2D/3D 游戏」，更肩负全生态最关键的底层反哺任务——**把 `window`（OS 原生窗口/事件/IME）+ `wgpu`（真实硬件 GPU 渲染）+ `miniaudio`（实时低延迟音频输出）+ `font`/`text`（TrueType + 复杂排版）打穿成一套生产级跨端图形与交互底座，直接反哺主轴 4（三端媒体播放器）与主轴 6（桌面 WPS/Office 与 `gui-kit`）！**
 
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ L4 FFI 7/7 与基础库本地已达 A` · `🚧 阶段二冲刺 S（真机 GPU / 上游二进制实测）`**
+> - **L4 FFI `7/7` 已清零（离线 Mock + 严格 `clang -O2 -Wall -Wextra -Werror` 原生 C ABI shim 验证，跨 `x86_64-linux`/`x86_64-windows` `0w`）：** `gfx-ffi`（`22/22 ×4`，76 项 Vulkan 1.3 引用）、`window`（`11/11 ×4`，新增 16 符号 Wayland 客户端并平滑回退 X11）、`raylib`（`19/19 ×4`，273 符号，待 `dynload 0.1.5` 发布）、`sdl3`（`20/20 ×4`，169 符号，待 `dynload 0.1.5` 发布）、`dialogs`（`17/17 ×4`，tinyfd + tray + 零 DLL 回退）、`godot`（`21/21 ×4`，17 个 Godot 4 类 + `extension_api.json` 代码生成）、`ffmpeg`（`10/10 ×4`，`C→A`）。
+> - **L2/L3 与 Showcase 本地达 A：** `gui-kit`（`7/7 ×4`）、`gui`（`27/27 ×4`）、`tilemap`（`12/12 ×4`）、`media-pdf-studio`（`9/9 ×4`，R4 AES-128 解密 + `gui.SoftwareSurface` 预览）；其余 Showcase 已全部达阶段一 A 档。
+> - **阶段二冲刺 S（诚实差距）：** 在真实 GPU/Metal/Vulkan/Raylib/SDL3/Godot 4/Wayland/Win32 宿主上跑通实机窗口与 `wgpu` + `miniaudio` 声画闭环；待上游编译器修复后收尾 `raylib` 中超过 8 个浮点寄存器的 ABI 边界（`DrawTexturePro`/`DrawModelEx`）。
+
 ---
 
-## 1. 现状诊断（不护短）
+## 1. 现状诊断与阶段二重点
 
-根据当前全生态生产就绪度体检，主轴 5 已经拥有异常丰厚的纯 Lin 算法资产，但也存在清晰的「最后一公里断层」：
-
-| 类别 | 现状评估 | 真实强项 | 核心短板（必须打穿） |
+| 类别 | 当前状态（`2026-12-29`） | 真实强项 | 阶段二 `A → S` 重点 |
 | :--- | :---: | :--- | :--- |
-| **纯 Lin 图形/物理核** | `S/A` | `draw2d`(S), `render3d`(A, 12kL PBR+阴影+BVH+骨骼), `gltf`(A), `physics2d/3d`(A, GJK/EPA/Island), `ecs`(A), `font`(A), `text`(A), `audio-mixer`(A), `anim`/`input`/`replay`(A) | `physics2d/3d` 缺通用关节约束（Joints）与 2D CCD；`text` 缺 BiDi 与复杂脚本塑形；`tilemap`(`B`) 仅支持未压缩正交 JSON，不支持 TMX 与 base64+zlib |
-| **原生硬件绑定层 (L4 FFI)** | `B` | `window`, `wgpu`, `gfx-ffi`, `glfw`, `sdl3`, `raylib`, `miniaudio`, `openal`, `godot` 均已有基础绑定 | 尚未形成「`window` → `wgpu` Surface → 纹理/着色器/UI 批次提交 + `miniaudio` 无锁回调 + IME/剪贴板」的一体化真机跑通模板；`render3d` 的 `webgpu_wire` 尚未直连 `wgpu` 硬件驱动 |
-| **5 个游戏 Showcase** | `B` | `jump-quest`, `neon-survivor-2d`, `stage3d-sandbox`, `voxel-craft`, `media-pdf-studio` 均有可跑逻辑与确定性帧测试 | 多数偏离线/软件渲染验证或轻演示，缺完整资产管线、音效混音接入、手柄/高 DPI 适配与 `--hot-update` 脚本热更闭环 |
+| **纯 Lin 图形/物理核** | **`✅ S / A`** | `draw2d`(S)、`render3d`(A, 12kL PBR+阴影+BVH+骨骼)、`gltf`(A)、`physics2d/3d`(A)、`ecs`(A)、`font`(A)、`text`(A)、`audio-mixer`(A)、`tilemap`(`12/12 ×4` 本地达 A)、`gui-kit`/`gui`(本地达 A) | 补通用关节约束（Joints）、2D CCD 与 BiDi 复杂脚本塑形；验证 `render3d` 直连 `wgpu` 硬件驱动 |
+| **原生硬件绑定层 (L4 FFI)** | **`✅ 本地 7/7 A · 🚧 阶段二实机`** | `gfx-ffi`/`window`(+Wayland)/`raylib`/`sdl3`/`dialogs`/`godot`/`ffmpeg` 全部通过 `Mock*` 与严格原生 C ABI shim 四档测试 | 接入真实上游 Vulkan/Metal GPU、Raylib、SDL3、Godot 4、FFmpeg、`miniaudio`；发布 `dynload 0.1.5` 以解除 `raylib`/`sdl3` 发布前置 |
+| **游戏与多媒体 Showcase** | **`✅ 本地达 A · 🚧 阶段二实机`** | `jump-quest`、`neon-survivor-2d`、`stage3d-sandbox`、`voxel-craft`、`media-pdf-studio`（`9/9 ×4`）本地验证通过 | 阶段二跑通真机 60/120 FPS GPU 渲染、音频混音、手柄/高 DPI 实测与 `--hot-update` 脚本热更闭环 |
 
 ---
 

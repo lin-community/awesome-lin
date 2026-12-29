@@ -2,6 +2,14 @@
 
 # 设计卡：核心中间件 `B → A/S` 批量升维包（`kafka` / `mongo` / `k8s` / `s3` / `llm` / `agent` / `git` / `db`+`orm`）
 
+> **状态（`2026-12-29`）：`✅ 9/9 全部本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S（真实容器 Gate 7）`**
+> - **已验证交付（全部 `none/size/speed/race` 四档全绿）：**
+>   - `db`（`20/20 ×4`，线程安全 `ConnectionPool`，获取释放 `242.9 ns` / `0 allocs`）、`orm`（`17/17 ×4`）；
+>   - `kafka`（`38 passed, 1 skipped ×4`）、`mongo`（`12/12 ×4`）、`k8s`（`17/17 ×4`，已接入真实 RFC 8446 TLS 1.3 mTLS）；
+>   - `s3`（`25/25 ×4`）、`llm`（`15/15 ×4`，彻底移除 `curl`/`std.process`，纯 Lin TLS 1.3 + Anthropic/Gemini）、`agent`（`22/22 ×4`，流式预算中断 + 条件/并行/HITL DAG）、`git`（`11/11 ×4`）。
+> - **同步就绪：** `migrate`（`7/7 ×4`）、`clickhouse`（`10/10 ×4`）、`nacos`（`15/15 ×4`）、`job-queue`（`4/4 ×4`）、`webhook`（`4/4 ×4`）、`policy-auth`（`6/6 ×4`）。
+> - **阶段二冲刺 S：** 在真实 Kafka/Mongo/K8s/Git/MinIO/`lin-s3` 容器集群完成 Gate 7 实网压测与故障注入。
+
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
 - **定位**：集中补齐社区高频后端、AI 与研发基础设施库中「核心架构已扎实、但缺关键生产特性」的 **9 个高杠杆组件**（TLS、SASL、Multipart、去 `curl` 换原生 TLS、连接池、流式 Watch、网络传输），快速把它们从局部可用全面推进到生产可用/很强。

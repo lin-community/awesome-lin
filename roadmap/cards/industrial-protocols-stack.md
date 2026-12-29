@@ -2,6 +2,10 @@
 
 # 设计卡：工业与能源协议全栈（`opcua` / `s7-plc` / `iec-power` / `nmea` / `auto-diag` / `smartcard` + 现有库深化）
 
+> **状态（`2026-12-29`）：`✅ 既有核心库达 A` · `🌱 9 项新建协议与物理口开放认领`**
+> - **已完成本地升级：** `coap`（`B→A`，`19/19 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`）、`edge-aiot-replay` Showcase（`B→A`，`11/11 ×4`，`EAR1` 归档与回环 Modbus→TsdbRing）；既有 `tsdb-ring`（`S`）、`modbus`（`A`）、`can`（`A`）、`smart-mqtt`（`A`）、`mqtt`（`A`）、`mcu-hal`（`A`）可用。
+> - **开放社区认领（尚未开工）：** `opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`、`pcsc`、`serial`、`ble`。
+
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
 - **定位**：构建覆盖「离散制造 PLC（Modbus/OPC UA/S7）+ 光储充电力（IEC 104/DLT645/OCPP）+ 航海（NMEA/AIS）+ 车控诊断（CAN/ISO-TP/UDS/OBD-II）+ 合规读卡（ISO 7816/PC/SC）+ 边缘 MQTT Broker」的完整纯 Lin 工业协议家族。

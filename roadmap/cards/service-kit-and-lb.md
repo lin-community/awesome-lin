@@ -2,6 +2,11 @@
 
 # 设计卡：`service-kit` 微服务治理骨架与统一负载均衡（Client LB ↔ Edge LB）
 
+> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.1.0，待 0.22.0 GA 发布）`**
+> - **已验证交付：** 零 `tram` 依赖环的 `L2` 微服务治理骨架（4 层配置 + LIFO 优雅排空、Nacos/etcd/Memory 发现与 LB、非幂等零重试熔断调用、Prometheus Golden Signals + OTel W3C `traceparent`、强制 `X25519MLKEM768` 后量子 TLS 1.3 mTLS 策略），附双语《微服务与云原生指南》。
+> - **实测指标：** `5/5 ×4`（`none`/`size`/`speed`/`race`），跨 `native --include-tests` 与 `x86_64-linux` 全 `0w`。
+> - **阶段二冲刺 S：** 在真实多节点 Nacos/etcd 与 `grpc` 集群上补充故障注入与长稳压测。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **包名**：`lin-community/service-kit`（新建纯安全 Lin 仓，零 `unsafe`、零 FFI）

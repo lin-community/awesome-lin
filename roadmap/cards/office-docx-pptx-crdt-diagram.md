@@ -2,6 +2,10 @@
 
 # 设计卡：开源协同办公与图形工作台（`docx` + `pptx` + `crdt` + `diagram-kit` + `ime-core` + `gui-kit v0.2`）
 
+> **状态（`2026-12-29`）：`✅ gui-kit / gui 本地已达 A` · `🌱 5 项协同新库开放认领`**
+> - **已完成本地升级：** `gui-kit`（`B→A`，`7/7 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`，`FontProvider`/`GlyphRasterizer` DIP、UTF-8 换行、`ImeCompositionState`）与 `gui`（`B→A`，`27/27 ×4`，`GpuRenderBackend` DIP、无障碍焦点树）；`text-rope`（`S`）、`zip`（`23/23 ×4`）就绪。
+> - **开放社区认领（尚未开工）：** `docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core`（含宿主 OS 桥）。
+
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
 - **定位**：围绕已达 `S` 档的 `text-rope`（PieceTree），补齐 Word/PPT 文档编解码（`docx`/`pptx`）、多人无冲突实时协同引擎（`crdt`）、流程图/架构图引擎（`diagram-kit`）与中文输入法组合层（`ime-core`），同时让 `gui-kit v0.2` 吃进主轴 5 的真 GPU + OS 窗口管线，奠定开源 WPS/Office 与协同工作台底座。

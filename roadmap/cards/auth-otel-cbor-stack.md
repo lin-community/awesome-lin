@@ -2,6 +2,13 @@
 
 # 设计卡：`otel` + `auth-extra` + `oauth2` + `webauthn` + 独立 `cbor`（安全身份与可观测总线）
 
+> **状态（`2026-12-29`）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
+> - **已验证交付：**
+>   - `cbor`（L1 新建）：`4/4 ×4`，跨 4 目标 `0w`，零依赖 RFC 8949 + 确定性编码 + 防炸弹上限（`DecodeAttestation4KB` `8.4 us` / `473.6 MB/s`）；
+>   - `webauthn`（L3）：已成功从阻塞态 `msgpack` 迁移至纯 Lin `cbor >=0.1.0`，`13/13 ×4`，跨 4 目标 `0w`（`ParseAuthData` `849.8 ns`、`VerifyClientData` `2.2 us`）；
+>   - `policy-auth`（L3 新建）：`6/6 ×4`，跨 3 目标 `0w`，统一 RBAC/ABAC(`expr`)/ReBAC + Casbin `.conf/.csv` + 热重载（`RbacEnforce` `5.3 us`）。
+> - **阶段二冲刺 S：** 对接真实 OpenTelemetry Collector（`:4317` gRPC & `:4318` HTTP）与真实浏览器 Passkey 联调。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **覆盖仓库**：

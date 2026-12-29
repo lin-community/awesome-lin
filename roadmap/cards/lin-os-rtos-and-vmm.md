@@ -2,6 +2,10 @@
 
 # 设计卡：`lin-os` + `lin-rtos` + `fs-bare` + `net-bare` + `lin-vmm` (`vmm-kvm`/`vmm-hvf`) + `lin-ctr`
 
+> **状态（`2026-12-29`）：`🌱 开放认领（Open to Claim）`**
+> - 本卡涉及的 8 个新建系统/模块（`fs-bare`、`net-bare`、`lin-rtos`、`lin-os`、`lin-vmm`、`vmm-kvm`、`vmm-hvf`、`lin-ctr`）目前均尚未开工，全量开放社区并发认领。
+> - 下层复用的 `storage-kit`、`net-pkt`、`mcu-hal`、`tar`、`gzip`、`zstd-pure`、`blake3`、`dynload` 已就绪（待 `0.22.0` GA）；建议优先从 `--bare` `@NoGC` 的 `fs-bare` 与 `net-bare` 切入。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **覆盖仓库（全部新建，归属主轴 2）**：

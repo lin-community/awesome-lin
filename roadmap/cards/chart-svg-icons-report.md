@@ -2,6 +2,15 @@
 
 # 设计卡：可视化资产与商业报表家族（`chart v0.2` + `svg` + `icons` + `report` + `pdf`/`pdf-gen v0.2`）
 
+> **状态（`2026-12-29`）：`✅ 全家族本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
+> - **已验证交付：**
+>   - `chart`（`11/11 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`）；
+>   - `svg`（新建纯 Lin，`3/3 ×4`，跨 4 目标 `0w`，严格 XSS/SSRF 清洗仅允许 `#id` `href`；解析清洗 `19.7 us`、32×32 光栅 `32.0 us`）；
+>   - `icons`（新建纯 Lin，`2/2 ×4`，跨 4 目标 `0w`，208 个原创 24×24 `.rodata` 图标 + `IconProvider` DIP）；
+>   - `report`（新建纯 Lin，`3/3 ×4`，跨 4 目标 `0w`，4 个真实 `ReportRenderer`：XLSX/PDF/HTML+SVG/Table，HTML `212.5 us` / XLSX `472.0 us`）；
+>   - `pdf`（`17/17 ×4`，已在 `media-pdf-studio` 验证 R4 AES-128-CBC 解密与 `RenderPageRgbaWithOptions`）、`pdf-gen`（`A`）。
+> - **阶段二冲刺 S：** `pdf-gen` CJK 字体子集化体积与 Preview/`pdftotext` Gate 7 实测、12+ BI 图型浏览器渲染与标签避碰校验。
+
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
 - **定位**：构建 Lin 生态统一的数据可视化、矢量图形、内置图标库、声明式商业报表与生产级 PDF 读写闭环，让所有业务系统无需外置无头浏览器（Puppeteer/Chromium）即可生成 BI 图表、财务单据、中文合同与多端大屏。

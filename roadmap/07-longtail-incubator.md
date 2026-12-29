@@ -4,28 +4,33 @@
 
 > **蓝图定位**：慢节奏按需孵化池——**绝不拖累六大核心主轴并发交付**，但统一遵循 Lin 社区 LV 分层规范、DIP Trait 解耦与「核心必保、零样子货」毕业标准，预留清晰插槽欢迎社区开发者随时认领并零破坏接入大矩阵。
 
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 8/14 刚需单库本地已达 A` · `🌱 6 项刚需 + 7 大远期垂直方向开放认领`**
+> - **已毕业（本地达 A，待 `0.22.0` GA 发布）：** `cbor`、`magic-mime`、`i18n`、`pinyin`、`policy-auth`、`migrate`、`job-queue`、`webhook`；
+> - **仍开放认领（6 项刚需）：** `html-sanitize`、`ua-parser`、`validator`、`captcha`、`feature-flag`、`ldap`/`saml`；
+> - **远期垂直方向（7 大方向）：** 全部开放认领（含 `workflow`、`orderbook`/`ledger`、`arrow`/`lin-olap`、`lin-mail`/`lin-drive`、`lin-emu`/`lin-browser-core`、`pcap`/`mdns`、`geo` 等）。
+
 ---
 
-## 1. 「看似冷门实则高频」生产刚需单库（`14` 个）
+## 1. 「看似冷门实则高频」生产刚需单库（`14` 个：8 项已本地达 A · 6 项开放认领）
 
-> 这些库单看不起眼，但在真实后台、云原生、Web 安全、SaaS、电商与企业集成中**几乎每个项目都会用到**。按 LV 层级由低到高开放认领：
+> 这些库单看不起眼，但在真实后台、云原生、Web 安全、SaaS、电商与企业集成中**几乎每个项目都会用到**。按 LV 层级由低到高追踪：
 
-| # | 建议包名 | LV | 竞品对标 | 复用已有底座 | 核心必保能力（拒绝薄壳） | 准入触发条件 | 联动设计卡 / 主轴 |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| **1** | **`cbor`** | **L1** | `ciborium` / `fxamacker/cbor` | `bytes` | 完整 **RFC 8949**（确定性编码 Canonical/Core Deterministic、Tag、Byte/Text/Array/Map、Indefinite、硬深度/体积上限防炸弹）+ 零 `std.json` 依赖 | **立即可做**：直接解绑 `webauthn` 对外部 CBOR 实现的传递依赖 | [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) · [主轴 1](01-microservices-cloud.md) |
-| **2** | **`magic-mime`** | **L1** | `infer` / `mimetype` | `bytes` | 纯文件头魔数嗅探（图片/音视频/PDF/OOXML/ZIP/TAR/GZ/ZSTD/ELF/Mach-O/PE/SQLite/WASM），绝不信任扩展名，防上传伪装 | `lin-s3` / `web-kit` / 业务后台启用文件上传安全校验时 | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
-| **3** | **`html-sanitize`** | **L2** | `bluemonday` / `ammonia` | `grove.html` / `url` | 白名单标签/属性/URL 协议清洗（严防 `javascript:`/`on*`/`svg` XSS/表单劫持/样式注入），预设 `Strict` / `UGCPolicy` / `RichText` | 后台、CMS、论坛、Webmail 或 `loom-ui` 需要渲染用户富文本时 | [主轴 6](06-office-bi-workspace.md) / [主轴 1](01-microservices-cloud.md) |
-| **4** | **`i18n`** | **L2** | `go-i18n` / `fluent` | `toml` / `yaml` | BCP-47 语言匹配回退、CLDR 复数规则（zero/one/two/few/many/other）、命名插值、嵌入式翻译包、缺失键显式告警 | `loom-ui` / `gui-kit` / 办公与多语言出海应用启动时 | [主轴 6](06-office-bi-workspace.md) / [主轴 5](05-games-3d-creative.md) |
-| **5** | **`pinyin`** | **L2** | `go-pinyin` / `pinyin-pro` | `encoding` / `bytes` | 常用汉字与 GBK/GB18030 基本区、声调/无声调/首字母简拼输出、常用多音字词典、Trie 前缀检索加速 | 通讯录、城市选择、中文联想搜索或 `ime-core` 启动时 | [主轴 6](06-office-bi-workspace.md) / [主轴 1](01-microservices-cloud.md) |
-| **6** | **`ua-parser`** | **L2** | `uap-go` / `ua-parser-js` | `regex` / `bytes` | 零 ReDoS 线性解析 Browser/OS/Device/Bot，含长度硬上限防恶构 UA 攻击 | 审计日志、`lin-edge` 访问分析、设备会话管理上线时 | [主轴 1](01-microservices-cloud.md) |
-| **7** | **`validator`** | **L2** | `go-playground/validator` | `regex` / `url` / `decimal` | 规则组合校验 + 本土高频校验（手机号、18 位身份证 GB 11643 校验码、统一社会信用代码 GB 32100、银行卡 Luhn、邮箱、IP/CIDR、金额区间） | `web-kit` / 业务表单 / 电商后台接入时 | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
-| **8** | **`captcha`** | **L2** | `base64Captcha` / `gocaptcha` | `draw2d` / `font` / `image` / `argon2` | 图形干扰扭曲码 + 算术码 + **滑块缺口拼图码**（服务端一次性 Token + 容差窗口 + 防重放 + 限频） | `lin-edge` / `lin-bastion` / 登录抗爆破启用时 | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
-| **9** | **`policy-auth`**（`casbin` 级） | **L3** | `casbin` / `OPA-lite` | `expr` / `kv` / `db` | 统一策略模型：**RBAC + 域/租户 + ABAC（复用 `expr` 安全 VM）+ ReBAC 关系图**、规则热加载、决策审计追踪 | 多租户 SaaS、`lin-bastion`、`lin-s3` IAM 策略细化时 | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
-| **10** | **`migrate`** | **L3** | `Flyway` / `golang-migrate` | `db` / `blake3` / `storage-kit` | 版本化 SQL 上/下迁移、BLAKE3/SHA-256 防篡改校验、咨询锁防并发双跑、dry-run 预览，适配 `postgres`/`mysql`/`sqlite`/`lindb` | 业务服务进入多版本 Schema 演进阶段时 | [主轴 1](01-microservices-cloud.md) · [`cards/middleware-b-to-a-batch.md`](cards/middleware-b-to-a-batch.md) |
-| **11** | **`job-queue`** | **L3** | `Sidekiq` / `Asynq` / `River` | `redis` / `db` / `cron` / `resilience` | 持久化异步任务队列（指数退避重试、延迟调度、死信队列 DLQ、唯一键防重、Worker 并发控制、优雅停机、Prometheus 指标） | 百万行 `xlsx` 异步导出、邮件/Webhook 投递、媒体转码等任务 | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
-| **12** | **`feature-flag`** | **L3** | `Unleash-lite` / `OpenFeature` | `config` / `blake3` / `ip-trie` | 百分比灰度（一致性哈希分桶）、白名单/人群规则、多环境快照、远程拉取+本地离线兜底、变更审计 | 多环境灰度发布或 A/B 实验需求出现时 | [主轴 1](01-microservices-cloud.md) |
-| **13** | **`webhook`** | **L3** | `Svix-lite` | `grove.http` / `tls` / `ip-trie` / `resilience` | 出站投递（HMAC-SHA256 签名+时间戳防重放、指数退避重试、熔断、**严格 SSRF 内网/IPv6 封禁**）+ 入站验签辅助器 | `lin-s3` 桶事件通知、`job-queue` / 回调系统接入时 | [主轴 1](01-microservices-cloud.md) · [`cards/lin-s3-rustfs-minio.md`](cards/lin-s3-rustfs-minio.md) |
-| **14** | **`ldap`** / **`saml`** | **L3** | `go-ldap` / `crewjam/saml` | `asn1` / `tls` / `xml` | **LDAP v3**（BER/Bind/Search/AD 同步，`ldaps://` TLS）；**SAML 2.0**（SP Metadata/AuthnRequest/Assertion XML-DSig 严防 XML 签名包裹攻击与 XXE） | 企业接入 Active Directory / Okta / Keycloak SSO 时 | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
+| # | 建议包名 | LV | 当前状态（`2026-12-29`） | 竞品对标 | 复用已有底座 | 核心必保能力 / 已验证摘要 | 联动设计卡 / 主轴 |
+| :---: | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
+| **1** | **`cbor`** | **L1** | `✅ 本地已达 A` | `ciborium` / `fxamacker/cbor` | `bytes` | **已交付：** `4/4 ×4`（跨 4 目标 `0w`），零依赖 RFC 8949 + 确定性编码 + 防炸弹上限，已解绑 `webauthn` | [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) · [主轴 1](01-microservices-cloud.md) |
+| **2** | **`magic-mime`** | **L1** | `✅ 本地已达 A` | `infer` / `mimetype` | `bytes` | **已交付：** `3/3 ×4`（跨 5 目标含 `--bare` `0w`），`@file:NoGC` 29 格式魔数嗅探与防多态伪装（PNG `44.3 ns`，0 allocs） | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
+| **3** | **`html-sanitize`** | **L2** | `🌱 开放认领` | `bluemonday` / `ammonia` | `grove.html` / `url` | 白名单标签/属性/URL 协议清洗（严防 `javascript:`/`on*`/`svg` XSS/表单劫持/样式注入），预设 `Strict` / `UGCPolicy` / `RichText` | [主轴 6](06-office-bi-workspace.md) / [主轴 1](01-microservices-cloud.md) |
+| **4** | **`i18n`** | **L2** | `✅ 本地已达 A` | `go-i18n` / `fluent` | `toml` / `yaml` | **已交付：** `3/3 ×4`（跨 4 目标 `0w`），BCP-47 回退链、CLDR 基/序数复数、HTML 转义插值、`BundleSource` DIP（`3.4 us`） | [主轴 6](06-office-bi-workspace.md) / [主轴 5](05-games-3d-creative.md) |
+| **5** | **`pinyin`** | **L2** | `✅ 本地已达 A` | `go-pinyin` / `pinyin-pro` | `encoding` / `bytes` | **已交付：** `3/3 ×4`（跨 5 目标含 `--bare` `0w`），零依赖 GB2312 一级 3,774 汉字 + 224 多音词 Trie（`16.5 us`） | [主轴 6](06-office-bi-workspace.md) / [主轴 1](01-microservices-cloud.md) |
+| **6** | **`ua-parser`** | **L2** | `🌱 开放认领` | `uap-go` / `ua-parser-js` | `regex` / `bytes` | 零 ReDoS 线性解析 Browser/OS/Device/Bot，含长度硬上限防恶构 UA 攻击 | [主轴 1](01-microservices-cloud.md) |
+| **7** | **`validator`** | **L2** | `🌱 开放认领` | `go-playground/validator` | `regex` / `url` / `decimal` | 规则组合校验 + 本土高频校验（手机号、18 位身份证 GB 11643 校验码、统一社会信用代码 GB 32100、银行卡 Luhn、邮箱、IP/CIDR、金额区间） | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
+| **8** | **`captcha`** | **L2** | `🌱 开放认领` | `base64Captcha` / `gocaptcha` | `draw2d` / `font` / `image` / `argon2` | 图形干扰扭曲码 + 算术码 + **滑块缺口拼图码**（服务端一次性 Token + 容差窗口 + 防重放 + 限频） | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
+| **9** | **`policy-auth`**（`casbin` 级） | **L3** | `✅ 本地已达 A` | `casbin` / `OPA-lite` | `expr` / `kv` / `db` | **已交付：** `6/6 ×4`（跨 3 目标 `0w`），统一 RBAC/ABAC(`expr`)/ReBAC（深度上限 16 防环）+ Casbin `.conf/.csv` + 原子热重载（RBAC `5.3 us`） | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
+| **10** | **`migrate`** | **L3** | `✅ 本地已达 A` | `Flyway` / `golang-migrate` | `db` / `blake3` / `storage-kit` | **已交付：** `7/7 ×4`（跨 4 目标 `0w`），零依赖 `@Embed` 滚动迁移引擎（`ROLL001–ROLL006`、锁、SHA-256 校验、Dirty 自锁） | [主轴 1](01-microservices-cloud.md) · [`cards/middleware-b-to-a-batch.md`](cards/middleware-b-to-a-batch.md) |
+| **11** | **`job-queue`** | **L3** | `✅ 本地已达 A` | `Sidekiq` / `Asynq` / `River` | `redis` / `db` / `cron` / `resilience` | **已交付：** `4/4 ×4`（跨 3 目标 `0w`），`JobBroker` DIP（Memory/Redis/SQL）、DLQ、cron（WASI 无锁回退）、4-worker `--race`；阶段二补真实 Redis/SQL 对拍 | [主轴 1](01-microservices-cloud.md) / [主轴 6](06-office-bi-workspace.md) |
+| **12** | **`feature-flag`** | **L3** | `🌱 开放认领` | `Unleash-lite` / `OpenFeature` | `config` / `blake3` / `ip-trie` | 百分比灰度（一致性哈希分桶）、白名单/人群规则、多环境快照、远程拉取+本地离线兜底、变更审计 | [主轴 1](01-microservices-cloud.md) |
+| **13** | **`webhook`** | **L3** | `✅ 本地已达 A` | `Svix-lite` | `grove.http` / `tls` / `ip-trie` / `resilience` | **已交付：** `4/4 ×4`（跨 3 目标 `0w`），Standard Webhooks 1.0 恒定时间验签、失败关闭 SSRF 防护、重试/熔断/DLQ 与回环 HTTP 实测（签发 `2.4 us`） | [主轴 1](01-microservices-cloud.md) · [`cards/lin-s3-rustfs-minio.md`](cards/lin-s3-rustfs-minio.md) |
+| **14** | **`ldap`** / **`saml`** | **L3** | `🌱 开放认领` | `go-ldap` / `crewjam/saml` | `asn1` / `tls` / `xml` | **LDAP v3**（BER/Bind/Search/AD 同步，`ldaps://` TLS）；**SAML 2.0**（SP Metadata/AuthnRequest/Assertion XML-DSig 严防 XML 签名包裹攻击与 XXE） | [主轴 1](01-microservices-cloud.md) · [`cards/auth-otel-cbor-stack.md`](cards/auth-otel-cbor-stack.md) |
 
 > **安全红线**：`captcha`、`magic-mime`、`html-sanitize`、`webhook`、`ldap`/`saml` 统一遵循无溢出减法边界、防 SSRF/XSS/XXE/XML 签名包裹与恒定时间比对。
 

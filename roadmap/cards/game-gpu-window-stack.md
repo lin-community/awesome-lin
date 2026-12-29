@@ -2,6 +2,14 @@
 
 # 设计卡：`wgpu` + `window` + `miniaudio` + `render3d` / `physics2d/3d` / `tilemap` / `godot`（GPU 窗口反哺大动脉）
 
+> **状态（`2026-12-29`）：`✅ L4 FFI 7/7 清零与基础核本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S（真机 GPU / 上游动态库）`**
+> - **已验证交付：**
+>   - `gfx-ffi`：`22/22 ×4`（76 项 Vulkan 1.3 引用 + RAII 延迟父子销毁），跨 `x86_64-linux`/`x86_64-windows` `0w`；
+>   - `window`：`11/11 ×4`（Clipboard/IME/FileDrop/ScaleFactor + 新增 16 符号 Wayland 客户端并平滑回退 X11），`ConvertRgbaToBgra720p` `467.4 us`（`7.35 GB/s`）；
+>   - `raylib`（`19/19 ×4`，273 符号，待 `dynload 0.1.5` 发布）、`sdl3`（`20/20 ×4`，169 符号，待 `dynload 0.1.5` 发布）、`dialogs`（`17/17 ×4`，tinyfd + tray + 零 DLL 回退）、`godot`（`21/21 ×4`，17 个 Godot 4 类 + `extension_api.json` 代码生成）；
+>   - `tilemap`（`12/12 ×4`）、`gui-kit`（`7/7 ×4`）、`gui`（`27/27 ×4`）、`media-pdf-studio`（`9/9 ×4`）本地达 A。
+> - **阶段二诚实差距：** 以上 L4 FFI 当前通过无头 `Mock*` 与严格 `clang -O2 -Wall -Wextra -Werror` 原生 C ABI shim 验证，尚未挂载真实上游 Vulkan/Metal GPU、Raylib、SDL3、Godot 4、Wayland/Win32 动态库与 `miniaudio` 实时声卡；`raylib` 的 `DrawTexturePro`/`DrawModelEx`（>8 个浮点寄存器溢出）待上游编译器修复后复验。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **覆盖仓库**：

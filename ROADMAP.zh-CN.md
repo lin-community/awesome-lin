@@ -2,7 +2,7 @@
 
 # Lin 社区四层分形生态蓝图 v3.0（Roadmap）
 
-**一花一世界 · 一叶一菩提 —— 6 大核心主轴同步推进 × 相互验证 × 10 大共用大动脉 × 18 张单库/单系统深度设计卡**
+**一花一世界 · 一叶一菩提 —— 6 大核心主轴同步推进 × 相互验证 × 10 大共用大动脉 × 19 张单库/单系统深度设计卡**
 
 [**返回 Awesome Lin 清单**](README.zh-CN.md) · [**自由认领任意项 / 脑补新提案**](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) · [**官方包索引**](https://linlang-dev.github.io/packages/) · [**贡献指南**](CONTRIBUTING.md)
 
@@ -13,7 +13,7 @@
 ---
 
 > **治理总纲：高兼容、可扩展、功能可克制但核心绝不能少、零样子货。**
-> - **全量并发开放认领（不限时间、不限并发人数）**：6 大主轴、长尾孵化池与 18 张设计卡中的**任意库/系统，以及跳出清单的任意全新脑补创意**，即日起全面开放社区并发认领——绝不设名额锁或排期锁！
+> - **全量并发开放认领（不限时间、不限并发人数）**：6 大主轴、长尾孵化池与 19 张设计卡中的**任意待建项、阶段二硬化目标，以及跳出清单的任意全新脑补创意**，即日起全面开放社区并发认领——绝不设名额锁或排期锁！
 > - **三道客观质量闸门（防低质 PR 爆炸，绝不误伤高质量贡献者）**：
 >   1. **先上架索引再提 1 行收录 PR**：独立库必须先发布并确认上架 [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) 索引，才允许向 `awesome-lin` 提交 1 行收录 PR（保持首页 `README.zh-CN.md` 极度克制，天然挡掉空壳与假仓）；
 >   2. **先开 Issue 认领 + 强制勾选 5 项硬自检（严禁盲提占位 PR）**：开工前通过 [`claim_roadmap.yml`](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) 开 Issue 认领并勾选 5 项硬自检（三件套+`--race` `0w`、`@Bench`、真实外部对拍或无头 `Mock*`、LV DAG `scripts/check_lv.py`、安全合规红线）；
@@ -21,13 +21,54 @@
 
 ---
 
-## 核心维护组进展与生态现状（截至 Lin `0.22.0` 周期）
+## 当前进展总览（`2026-12-29` · Lin `0.22.0` 预发布周期）
 
-- **已完成核心里程碑**：
-  - 全生态 `180+` 既有社区包完成 `LV` 无环分层治理与性能压榨；
-  - 首批 **10 个高杠杆共享底座库**（`erasure`、`storage-kit`、`loom-ui`、`gui-kit`、`lin-link`、`text-rope`、`net-pkt`、`vt100`、`media-player`、`rtsp`）与 **5 个标杆旗舰系统**（`lin-edge`、`lindb`、`lin-redis`、`lin-bastion`、`iot-media-hub`）均已本地开发完备并通过四档差分/竞态与真工具联调，**待 `lin 0.22.0` 正式发版后统一上架官方包索引**。
-- **v3.0 下一阶段实话实干（不护短、零样子货）**：
-  - 对标业界生产竞品（Nginx/Caddy、RustFS/MinIO、SQLite/PG、Redis、JumpServer/RustDesk、SRS/ZLMediaKit、excelize、Bevy/wgpu），诚实识别现有半成品短板（如 `lin-edge`/`lin-bastion` 补真 TLS/WebSocket 代理、`iot-media-hub` 补真 UDP RTP/可播 HLS 分片、`xlsx` 补样式/合并/流式、`chart` 扩 12+ BI 图型、`wgpu`+`window`+`miniaudio` 补真 GPU 窗口反哺全生态），以 **6 大主轴同步推进、互相验证、18 张深度设计卡**驱动全生态冲刺生产级！
+> **状态徽章说明：**
+> - `✅ 本地已达 A（待 0.22.0 GA 发布）` — 已在本地 `lin 0.22.0-dev` 通过四档优化差分 + `--race` + 跨目标 `0w` 独立验证，待 `0.22.0` 正式版发布后按 DAG 顺序上架官方索引。
+> - `🚧 阶段二冲刺 S（压测 / 故障注入 / Gate 7 真工具对拍）` — 正聚焦真机 GPU/上游动态库实连、容器互操作与长稳故障注入冲刺 `S`。
+> - `🌱 开放认领（Open to Claim）` — 尚未开工，欢迎社区通过 [`claim_roadmap.yml`](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) 立即并发认领。
+
+### 阶段一（`All-to-A`）：本地已收官（`217/220` 活跃仓）
+
+- **生态成熟度基线（共 `220` 个活跃仓，覆盖 L1–L4、Showcases、旗舰系统与 Campaign 4）：** **`38 S` + `179 A` = `217/220`**，**可修 `C` 档 `0` 个**，**已审计层级遗留 `B` 档 `0` 个**。
+- **发布依赖图与 CI 规范：** `199` 个库仓组成 `4` 个发布波次、**`0` 依赖环**；`203` 个仓通过本地 LV 分层校验；`167` 个仓（`168` 个工作流文件）完成稳定版 CI 升级。
+- **仅剩 3 个非活跃修复仓等待 `0.22.0` GA：** `msgpack` 与 `protobuf`（均受上游编译器缺陷阻塞，修复已合入上游 `main`，待 `beta.4`/GA 复验），外加空模板仓 `lin-pkg-template`。
+- **本轮新增本地完备交付件（待 `Lin 0.22.0` GA 后统一发版注册）：**
+  - **`tram` v0.2.0（`L4`，6 层无环 DAG）：** 5 层加固 `/_install` 安装向导（HMAC 签名 `install.lock` 永久 404 熔断）、零 CDN `/_docs` 交互文档、OpenAPI 3.1 `components.schemas`、`tram docs gen [--check]`、`TRAM001–TRAM010` 静态护栏、`starter` / `pro`（11 适配器）/ `gov-pqc` 三档预设；CLI `1.64 MiB`，演示应用 `5.17 MiB`，`10` 组跨目标 `check --deny-warnings` `0w`，`pro,gov-pqc 30/30`（3 档），`starter 21/21 ×4`。
+  - **`lin-s3` v0.2.0（`L4`，对标 RustFS/MinIO）：** S3 核心 + Multipart + RS(`4+2`) 纠删码 Bit-rot 自动自愈 + WORM + TOTP 防重放 + AES-256-GCM 加密 `iam.wal` + `loom-ui` Web Console；剥离二进制 `5.57 MiB`，`7/7 ×4`，HTTP `/healthz` `85.9k req/s`，OpenSSL 3 TLS 1.3 mTLS 实测通过。
+  - **`service-kit` v0.1.0（`L2`，新建）：** 零环微服务治理骨架（4 层配置、LIFO 排空、Nacos/etcd/Memory 发现与 LB、非幂等零重试熔断调用、Prometheus Golden Signals + OTel W3C `traceparent`、强制 `X25519MLKEM768` TLS 1.3 mTLS 策略）；`5/5 ×4`。
+  - **5 大旗舰 v0.2.0（全部完成无环 DAG 模块化）：**
+    - `lin-edge`（`3.8 MiB`，`13/13 ×4`，`/healthz` `50.3k req/s`，CLI TLS 1.3/mTLS 失败关闭参数，WS/gRPC 5B/流式 2 MiB 代理，Nacos/etcd，OTel）；
+    - `lindb`（`4.13 MiB`，`10/10 ×4`，PG Wire v3.0 TLS 1.3/mTLS + SCRAM-SHA-256，复合索引，`ALTER TABLE` WAL 恢复，外键，子查询，真实 `SIGKILL` 崩溃恢复）；
+    - `lin-redis`（`3.33 MiB`，`8/8 ×4`，Streams + WaiterHub 阻塞操作 + TLS 1.3/mTLS + `PSYNC` 主从复制，`457.9k SET / 574.7k GET ops/s`，`SIGKILL` RDB+AOF+Stream 恢复）；
+    - `lin-bastion`（`5.5 MiB`，`12/12 ×4`，HTTPS TLS 1.3 mTLS，Passkey WebAuthn + TOTP，真 SSH/WS→SSH-2 TCP 代理，SSRF 防护，主机私钥清零）；
+    - `iot-media-hub`（`4.0 MiB`，`15/15 ×4`，6 并发监听，`22.4k req/s` HLS `.m3u8`，合法 188B MPEG-TS，GB/T 28181 PS/SIP Digest 重放防护，TLS 1.3 mTLS HTTPS/RTMPS）。
+  - **5 进程全栈端到端联调（`lin-edge` + `tram` + `lindb` + `lin-redis` + `lin-s3`）：** 剥离二进制总计 **`21.69 MiB`**，空闲 RSS 总计 **`38.70 MiB`**，压测后 RSS 总计 **`55.59 MiB`**，全项通过且零残留进程/端口。
+  - **Campaign 4 — `10/10` 全新纯 Lin 基础与协议库：** `pinyin`、`i18n`、`svg`（XSS/SSRF 加固）、`icons`（208 个原创 24×24 `.rodata` 图标）、`report`（4 渲染器）、`quic`（QUIC v1 + H3 + QPACK）、`webrtc-lite`（ICE-Lite/DTLS/SRTP/WHIP/WHEP）、`policy-auth`（RBAC/ABAC/ReBAC + Casbin）、`webhook`（Standard Webhooks 1.0 + SSRF 失败关闭）、`job-queue`（Memory/Redis/SQL DIP + DLQ + cron）。
+  - **`12` 个应用/旗舰完成无环 DAG 模块化（`0` 环）：** `tram`、`lin-s3`、`lin-edge`、`lindb`、`lin-redis`、`lin-bastion`、`iot-media-hub`，以及 5 个 Showcase（`ops-tui`、`grove-pulse`、`local-ai-desk`、`api-gateway-example`、`secure-core-multiplatform`）。
+  - **L4 FFI `7/7` 清零：** `ffmpeg`（`C → A`，12 符号可审计 C shim）、`gfx-ffi`（76 项 Vulkan 1.3 引用）、`window`（新增 16 符号 Wayland 客户端并平滑回退 X11）、`raylib`（273 符号）、`sdl3`（169 符号）、`dialogs`（tinyfd + tray + 零 DLL 回退）、`godot`（17 个 Godot 4 类 + `extension_api.json` 代码生成）。当前通过无头 `Mock*` 与严格 `clang -O2 -Wall -Wextra -Werror` 原生 C ABI shim 验证；`raylib` 与 `sdl3` 需待 `dynload 0.1.5` 发布后跟进发版。
+  - **基础底座、中间件与跨端桥接：** `db`（线程安全 `ConnectionPool`）、`migrate`（`@Embed` 滚动迁移与 `ROLL001–ROLL006`）、`cbor`（RFC 8949）、`webauthn`（由 `msgpack` 迁至 `cbor`）、`magic-mime`（29 格式 `@NoGC` 魔数嗅探）、`bridge-core` + `ios`/`android`/`ohos`-bridge、`gui-kit`/`media-player`/`gui`/`video`/`media`、`wasm32-wasi` 升级（`cache`、`resilience`、`prometheus`、`grove`）、Campaign 1 L1/L3 批次（`ansi`、`semver`、`ulid`、`sysinfo`、`zip`、`csv`、`search`、`tilemap`、`cmdkit`、`memcached`、`graphql`、`aws`、`coap`、`imap`、`cdp`、`uuid`、`mongo`、`kafka`、`k8s`、`git`、`repl`、`fsnotify`、`llm` [原生 TLS 零 `curl`]、`s3`、`xlsx`、`chart`、`tui`、`pdf`、`orm`、`nacos`、`clickhouse`、`tls` `A→S`、`agent`），以及 4 个退役旧仓导流横幅（`crypto`、`hmac`、`prop-test`、`web-api`）。
+
+### 阶段二（`A → S` 生产级硬化与 Gate 7 跨实现互操作）
+
+| 工作流 | 当前状态 | 诚实的 `A → S` 差距与攻关点 |
+| :--- | :---: | :--- |
+| **`0.22.0` GA 复验与按序发布** | `🚧 阶段二冲刺 S` | 在 `lin 0.22.0` 正式版全量复验；待上游修复发版后解封 `msgpack`/`protobuf`；先发 `dynload 0.1.5` 再发 `raylib`/`sdl3`；按 4 波次 DAG 顺序发布。 |
+| **Gate 7 真实外部二进制对拍** | `🚧 阶段二冲刺 S` | `quic` 对拍外部 `curl --http3-only` / `quic-go`；`webrtc-lite` 对拍真实浏览器 WHIP/WHEP；真 `psql`/`redis-cli`/`aws-cli`/Nacos/etcd/Kafka/Mongo 容器联调；补齐 `S3TlcpServer` / `EdgeTlcpServer` / `lin-bastion` SM2 双证书闭环与 `tram` 生成 TS SDK 的 `tsc --noEmit`。 |
+| **真 GPU / 窗口 / 上游 FFI 实机测试** | `🚧 阶段二冲刺 S` | 接入真实上游 FFmpeg、Vulkan/Metal GPU（`wgpu` + `window` + `miniaudio`）、Raylib、SDL3、Godot 4 与 Wayland/Win32 宿主；待上游编译器修复后收尾 `raylib` 中超过 8 个浮点寄存器的 ABI 边界（`DrawTexturePro`/`DrawModelEx`）。 |
+| **旗舰 v0.3 硬化与长稳压测** | `🚧 阶段二冲刺 S` | `lin-redis` `PSYNC` 节点间 TLS；`lindb` 独立 `/metrics` HTTP 端口及 CTE/窗口函数；`lin-edge` gRPC 代理 H2 多路复用；`lin-s3` 持久化控制台会话；`lin-bastion` 全异步双工 WS→SSH 转发；待标准库补齐信号回调后接入原生 `SIGTERM` 优雅停机。 |
+
+### 开放认领清单（`🌱 开放认领` / Open to Claim）
+
+以下领域**尚未开工**，欢迎社区开发者立即通过 [`claim_roadmap.yml`](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) 并发认领：
+
+| 主轴 / 领域 | 待建包与系统 | 认领建议 |
+| :--- | :--- | :--- |
+| **主轴 2 — OS / RTOS / 虚拟化** | `lin-os`、`lin-rtos`、`fs-bare`、`net-bare`、`lin-vmm`、`vmm-kvm`、`vmm-hvf`、`lin-ctr` | 建议先认领 `--bare` `@NoGC` 的 `fs-bare` 与 `net-bare` 底座，再推进 QEMU/KVM/HVF 启动验证。 |
+| **主轴 3 — 工业 / 能源 / 车控 / 读卡** | `opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`、`pcsc`、`serial`、`ble` | 严格遵守 ISO 26262 非 ASIL-D 与智能卡仅合规公开标准红线。 |
+| **主轴 4 — 完整 GB28181 与硬解** | 独立完整 `gb28181`（SIP + MPEG-PS + PTZ + GB 35114）、`hwcodec`（VideoToolbox/VAAPI/MediaCodec） | `iot-media-hub` v0.2 已含基础 PS/SIP Digest 重放防护，完整状态机独立库开放认领。 |
+| **主轴 6 — 协同办公与文档** | `docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core` | 复用既有 `zip`、`xml`、`text-rope`、`svg`、`icons`、`gui-kit`。 |
+| **长尾刚需与远期垂直池** | `html-sanitize`、`ua-parser`、`validator`、`captcha`、`feature-flag`、`ldap`/`saml`，以及 7 大远期垂直方向（`workflow`、`orderbook`、`arrow`、`lin-mail`、`lin-drive`、`lin-emu`、`pcap`/`mdns` 等） | 注：`cbor`、`migrate`、`magic-mime`、`i18n`、`pinyin`、`policy-auth`、`job-queue`、`webhook` **已在本地达 A**。 |
 
 ---
 
@@ -42,8 +83,8 @@ flowchart TD
     P4["04 主轴 4: 音视频 · 直播 · 完整 GB28181 · RTC"]
     P5["05 主轴 5: 游戏 · 3D/物理 · GPU 窗口反哺"]
     P6["06 主轴 6: Office · Excel · BI 图表 · 报表反哺"]
-    P7["07 长尾孵化池: 14 冷门高刚需单库 + 远期垂直池"]
-    Cards["Level 2: roadmap/cards/*.md (18 张单库/单系统深度设计卡 · 竞品三维对比 · Gate 1-7)"]
+    P7["07 长尾孵化池: 14 项冷门高刚需单库（8 项本地 A · 6 项开放）+ 7 垂直池"]
+    Cards["Level 2: roadmap/cards/*.md (19 张单库/单系统深度设计卡 · 竞品三维对比 · Gate 1-7)"]
     LV["Level 3: L4 应用/FFI -> L3 协议/中间件 -> L2 引擎/核心 -> L1 基础算法 严格无环依赖"]
 
     L0 --> P1 & P2 & P3 & P4 & P5 & P6 & P7
@@ -53,8 +94,6 @@ flowchart TD
 ---
 
 ## 六大主轴同步推进 × 相互验证共振全景
-
-六大主轴绝非孤岛，而是**互相喂单、互相压测、互相反哺底层大动脉**的协同网络：
 
 ```mermaid
 flowchart LR
@@ -77,33 +116,31 @@ flowchart LR
 
 ### 六大主轴交叉验证矩阵
 
-| 主轴 | 核心建设方向 | 互证与反哺关系 |
-| :--- | :--- | :--- |
-| **[01 微服务 · 云原生 · 存储](roadmap/01-microservices-cloud.md)** | 厘清网关侧 LB（`lin-edge`）vs 客户端 LB（`service-kit`+`grpc`）、统一 `nacos`/`etcd` 发现、**新建对标 RustFS/MinIO 的 `lin-s3`（含 `loom-ui` Web Console）**、`lin-edge`/`lindb`/`lin-redis`/`lin-bastion` v0.2 升级、`otel`+2FA/Passkey+`cbor`、`quic`/HTTP3 | 为主轴 4/5/6 提供统一边缘网关、对象存储、数据库、缓存与鉴权底座；引入主轴 2 `lin-vmm` 沙箱与主轴 6 图表/报表导出 |
-| **[02 Lin-OS · RTOS · 虚拟化](roadmap/02-lin-os-virtualization.md)** | `lin-os` 裸机微内核、`lin-rtos` 硬实时内核、`fs-bare`/`net-bare` 零堆核心、Firecracker 级 `lin-vmm`（`vmm-kvm`/`vmm-hvf`）与 `lin-ctr` | 用主轴 1 的 `lindb`/`lin-redis`/`lin-fn` 烤机 `virtio-blk/net` 与冷启沙箱；与主轴 3 共用 `--bare` `@NoGC` 固件基座 |
-| **[03 工业 · 能源 · 海洋 · 车控](roadmap/03-industrial-iot-edge.md)** | 深化 `modbus`/`can`/`smart-mqtt`/`tsdb-ring`/`mcu-hal`，新建 `opcua`/`s7-plc`/`iec-power`/`nmea`/`auto-diag`/`smartcard`+`pcsc`/`serial`/`ble` | 传感器越限联动主轴 4 GB28181 抓拍；边缘数据归档主轴 1 `lin-s3` 并由主轴 6 导出工业日报；共享主轴 2 `--bare` 实时内核 |
-| **[04 音视频 · 直播 · GB28181 · RTC](roadmap/04-av-live-rtc.md)** | 升级 `iot-media-hub` v0.2（真 UDP RTP/RTCP + 可播 HLS `.ts`/fMP4）、新建完整国标 **`gb28181`**（MPEG-PS + SIP + GB 35114）、`webrtc-lite`、`hwcodec` 与三端播放器 | 吃主轴 5 `wgpu`+`window`+`miniaudio` 实现真桌面硬件渲染播放；吃主轴 1 `lin-edge` CDN + `lin-s3` 录像 + `lin-redis` 弹幕 |
-| **[05 游戏 · 3D · GPU 窗口反哺](roadmap/05-games-3d-creative.md)** | 打穿 **`window` + `wgpu` + `miniaudio` + `GfxSurface` 统一 GPU/窗口/IME/音频管线**，升级 `render3d`/`physics2d/3d`/`tilemap`/`godot`、5 大可玩 Showcase 与 `--hot-update` 热更 | **生态图形心脏**：真 GPU + OS 窗口 + IME + 低延迟音频直接反哺主轴 4 播放器与主轴 6 桌面 WPS/Office；资产热更走主轴 1 `lin-s3`+`lin-edge` |
-| **[06 WPS/Office · BI · 报表反哺](roadmap/06-office-bi-workspace.md)** | 升级 `xlsx` v0.2（样式/合并/公式/百万行流式）与 `chart`（12+ BI 图型），新建 `svg`/`icons`/`report`/`docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` | 为全部 6 大主轴后台提供统一 `DataFrame → Report → XLSX/PDF/HTML/SVG` 商业报表与图标大盘；桌面端吃主轴 5 GPU 窗口升级 |
+| 主轴 | 状态（`2026-12-29`） | 核心建设方向与互证关系 |
+| :--- | :---: | :--- |
+| **[01 微服务 · 云原生 · 存储](roadmap/01-microservices-cloud.md)** | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `tram` v0.2.0、`lin-s3` v0.2.0、`service-kit` v0.1.0、`lin-edge`/`lindb`/`lin-redis`/`lin-bastion` v0.2.0、`quic`、`policy-auth`、`webhook`、`job-queue`、`cbor`/`webauthn`/`migrate`/`magic-mime` 及 Campaign 1 中间件均已本地验证。阶段二聚焦 Gate 7 容器互操作与 v0.3 TLS/H2 硬化。 |
+| **[02 Lin-OS · RTOS · 虚拟化](roadmap/02-lin-os-virtualization.md)** | `🌱 开放认领` | `lin-os` 裸机微内核、`lin-rtos` 硬实时内核、`fs-bare`/`net-bare` 零堆核心、Firecracker 级 `lin-vmm`（`vmm-kvm`/`vmm-hvf`）与 `lin-ctr`，全组件开放认领。 |
+| **[03 工业 · 能源 · 海洋 · 车控](roadmap/03-industrial-iot-edge.md)** | `✅ 核心 A · 🌱 新协议开放` | 既有 `tsdb-ring`/`modbus`/`can`/`smart-mqtt`/`mqtt`/`mcu-hal`/`coap` 已完成本地升级；`opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`+`pcsc`、`serial`、`ble` 开放认领。 |
+| **[04 音视频 · 直播 · GB28181 · RTC](roadmap/04-av-live-rtc.md)** | `✅ 本地已达 A · 🚧 阶段二冲刺 S · 🌱 GB28181 开放` | `iot-media-hub` v0.2.0、`webrtc-lite`、`ffmpeg`（`C→A`）、`media`、`video`、`media-player` 本地验证通过；阶段二推进浏览器 WHIP/WHEP 与真实 FFmpeg/GPU 对拍；独立完整 `gb28181` 与 `hwcodec` 开放认领。 |
+| **[05 游戏 · 3D · GPU 窗口反哺](roadmap/05-games-3d-creative.md)** | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | L4 FFI `7/7` 清零（`gfx-ffi`、`window`+Wayland、`raylib`、`sdl3`、`dialogs`、`godot`、`ffmpeg`），`gui-kit`/`gui`/`tilemap` 达 A，7 个 Showcase 通过验证；阶段二聚焦真机 GPU/Metal/Vulkan/上游库与 `wgpu`+`miniaudio` 联调。 |
+| **[06 WPS/Office · BI · 报表反哺](roadmap/06-office-bi-workspace.md)** | `✅ 核心 A · 🌱 协同开放` | `xlsx`、`chart`、`svg`、`icons`、`report`、`pdf`、`pdf-gen`、`pinyin`、`i18n`、`zip`、`csv` 均已本地验证；`docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core` 开放认领。 |
 
 ---
 
 ## 十大跨主轴共用大动脉
 
-所有新建与升级工作**严禁重复造轮子**，统一沉淀到 10 条严格遵守 `L1 → L4` 无环分层的共用大动脉：
-
-| # | 共用大动脉 | 核心库 | LV 层级 | 核心契约与职责 |
-| :-: | :--- | :--- | :---: | :--- |
-| 1 | **微服务治理骨架** | `service-kit` + `resilience` + `config` | L1/L2/L3 | 5 大 Trait（`Registry`/`LoadBalancer`/`Middleware`/`Codec`/`HealthProbe`）统一网关与客户端 LB |
-| 2 | **高性能传输与加密** | `smart-socket` ↔ `tls` / `tlcp` ↔ `grpc` / `ws` / `quic` | L2 | 原生 TLS 1.3 + 国密 TLCP 双合规通道，彻底告别调用外部 `curl` 子进程 |
-| 3 | **持久化与纠删码** | `storage-kit` + `erasure` + `raft` | L1/L2 | `PageIo` + CRC32C WAL + LRU `PageCache` + SIMD RS 纠删码 Bit-rot 自愈 + Sans-IO Raft |
-| 4 | **零信任身份与观测** | `otel` + `prometheus` + `auth-extra` + `jwt` + `oauth2` + `webauthn` + `cbor` | L1/L3 | W3C TraceContext、OTLP/gRPC+HTTP、2FA/Passkey 统一身份、独立 RFC 8949 `cbor` |
-| 5 | **Web/桌面 UI 与图表** | `loom-ui` + `gui-kit` + `svg` + `icons` + `chart` | L2/L3 | Lin Cyan 双主题 Web 管理台（`lin-s3`/`lin-edge`/`lin-bastion`/`iot-media-hub` 共享）+ 12+ BI 图型 |
-| 6 | **封包与抗弱网隧道** | `net-pkt` + `lin-link` + `smux` + `rudp` | L2/L3 | L2–L4 零拷贝封包（供裸机/VMM）+ X25519/RS-FEC 15% 丢包恢复多路复用 |
-| 7 | **原生 GPU/窗口/音频** | `window` + `wgpu` + `miniaudio` + `font` + `text` | L2/L4 | 主轴 5 扛起打穿，统一 `GfxSurface` + 原生 IME + 无锁音频回调，反哺主轴 4 与主轴 6 |
-| 8 | **时序压缩与消息总线** | `tsdb-ring` + `smart-mqtt` + `nats` + `kafka` | L3 | `@NoGC` 边缘时序压缩 + 单二进制 MQTT Broker + 云端高吞吐事件流 |
-| 9 | **数据与商业报表导出** | `dataframe` + `xlsx` + `pdf-gen` + `report` + `barcode` | L2/L3 | 统一 `DataFrame → Report → XLSX/PDF/HTML/SVG` 流水线，百万行恒定内存流式导出 |
-| 10 | **裸机与安全基础算法** | `bytes` + `encoding` + `zstd-pure`/`lz4`/`gzip` + `gm` + `mcu-hal` | L1/L3 | 零 FFI 确定性基座，通吃 native / `wasm32` / `js-none` / 移动三端 / `--bare` |
+| # | 共用大动脉 | 核心库 | LV 层级 | 当前状态 |
+| :-: | :--- | :--- | :---: | :---: |
+| 1 | **微服务治理骨架** | `service-kit` + `resilience` + `config` | L1/L2/L3 | `✅ 本地已达 A` |
+| 2 | **高性能传输与加密** | `smart-socket` ↔ `tls` / `tlcp` ↔ `grpc` / `ws` / `quic` | L2 | `✅ 本地已达 A / S` |
+| 3 | **持久化与纠删码** | `storage-kit` + `erasure` + `raft` | L1/L2 | `✅ 本地已达 A / S` |
+| 4 | **零信任身份与观测** | `otel` + `prometheus` + `auth-extra` + `jwt` + `oauth2` + `webauthn` + `cbor` + `policy-auth` | L1/L3 | `✅ 本地已达 A / S` |
+| 5 | **Web/桌面 UI 与图表** | `loom-ui` + `gui-kit` + `svg` + `icons` + `chart` | L2/L3 | `✅ 本地已达 A` |
+| 6 | **封包与抗弱网隧道** | `net-pkt` + `lin-link` + `smux` + `rudp` | L2/L3 | `✅ 本地已达 A / S` |
+| 7 | **原生 GPU/窗口/音频** | `window` + `wgpu` + `miniaudio` + `font` + `text` + `gfx-ffi` | L2/L4 | `🚧 阶段二冲刺 S` |
+| 8 | **时序压缩与消息总线** | `tsdb-ring` + `smart-mqtt` + `nats` + `kafka` | L3 | `✅ 本地已达 A / S` |
+| 9 | **数据与商业报表导出** | `dataframe` + `xlsx` + `pdf-gen` + `report` + `barcode` | L2/L3 | `✅ 本地已达 A / S` |
+| 10 | **裸机与安全基础算法** | `bytes` + `encoding` + `zstd-pure`/`lz4`/`gzip` + `gm` + `mcu-hal` + `magic-mime` | L1/L3 | `✅ 本地已达 A / S` |
 
 ---
 
@@ -111,47 +148,47 @@ flowchart LR
 
 1. **严格单向依赖（`scripts/check_lv.py --strict`）**：`L4 (应用/FFI/旗舰) → L3 (协议/中间件) → L2 (引擎/核心) → L1 (零依赖基础) → std/core`。跨层扩展一律通过 DIP Trait（`PageIo`、`VideoCodec`、`Registry`、`GfxSurface`、`CardTransport`、`ByteStreamPort`、`HypervisorBackend`）注入。
 2. **新主轴准入三问**：任何新主轴或大提案只需说明：① 复用哪 `>=3` 条既有大动脉；② 能为哪些主轴提供反向验证或生态收益；③ 列出明确克制边界与 Gate 1–7 真外部工具验收方案。
-3. **冷门高刚需库与长尾孵化**：高频刚需单库（如 `cbor`、`magic-mime`、`validator`、`migrate`、`job-queue`、`casbin`、`webhook`、`pinyin` 等 14 项）与远期垂直领域统一收纳在 [07-longtail-incubator.md](roadmap/07-longtail-incubator.md)，社区可随时并发认领，成熟即毕业。
+3. **冷门高刚需库与长尾孵化**：14 项高频刚需单库中 **8 项已在本地达 A**（`cbor`、`magic-mime`、`i18n`、`pinyin`、`policy-auth`、`migrate`、`job-queue`、`webhook`），其余 **6 项刚需库**（`html-sanitize`、`ua-parser`、`validator`、`captcha`、`feature-flag`、`ldap`/`saml`）与 **7 大远期垂直方向**在 [07-longtail-incubator.md](roadmap/07-longtail-incubator.md) 开放认领。
 
 ---
 
-## 完整分形导航表（7 份领域卷 + 18 张深度设计卡，一键直达）
+## 完整分形导航表（7 份领域卷 + 19 张深度设计卡，一键直达）
 
 ### Level 1 — 六大核心主轴与长尾孵化池（7 份）
 
-| 编号 | 领域卷 | 核心涵盖方向 |
-| :---: | :--- | :--- |
-| `01` | [roadmap/01-microservices-cloud.md](roadmap/01-microservices-cloud.md) | 主轴 1：微服务治理、`service-kit`、`lin-s3`、`lin-edge`/`lindb`/`lin-redis`/`lin-bastion` v0.2、`nacos`/`etcd`/`grpc`/`otel`/`quic` |
-| `02` | [roadmap/02-lin-os-virtualization.md](roadmap/02-lin-os-virtualization.md) | 主轴 2：`lin-os` 微内核、`lin-rtos`、`fs-bare`/`net-bare`、`lin-vmm` (`vmm-kvm`/`vmm-hvf`)、`lin-ctr` |
-| `03` | [roadmap/03-industrial-iot-edge.md](roadmap/03-industrial-iot-edge.md) | 主轴 3：工业 PLC (`modbus`/`opcua`/`s7-plc`)、光储充 (`iec-power`)、海洋 (`nmea`)、车控诊断 (`can`/`auto-diag`)、合规读卡 (`smartcard`/`pcsc`) |
-| `04` | [roadmap/04-av-live-rtc.md](roadmap/04-av-live-rtc.md) | 主轴 4：`iot-media-hub` v0.2、完整国标 `gb28181`、`rtsp`、`webrtc-lite`、`hwcodec`、三端 `media-player` |
-| `05` | [roadmap/05-games-3d-creative.md](roadmap/05-games-3d-creative.md) | 主轴 5：`window`+`wgpu`+`miniaudio` GPU 窗口大动脉、`render3d`/`physics2d/3d`/`tilemap`/`godot`、5 大可玩游戏与 `--hot-update` |
-| `06` | [roadmap/06-office-bi-workspace.md](roadmap/06-office-bi-workspace.md) | 主轴 6：`xlsx` v0.2、`chart` 12+ BI 图、`svg`/`icons`/`report`、`pdf`/`pdf-gen`、`docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` |
-| `07` | [roadmap/07-longtail-incubator.md](roadmap/07-longtail-incubator.md) | 长尾孵化池：14 个冷门高刚需单库（`cbor`/`magic-mime`/`validator`/`migrate`/`job-queue`/`webhook` 等）+ 远期垂直池 |
+| 编号 | 领域卷 | 当前状态 | 核心涵盖方向 |
+| :---: | :--- | :---: | :--- |
+| `01` | [roadmap/01-microservices-cloud.md](roadmap/01-microservices-cloud.md) | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | 主轴 1：`tram`、`service-kit`、`lin-s3`、`lin-edge`/`lindb`/`lin-redis`/`lin-bastion` v0.2、`nacos`/`etcd`/`grpc`/`otel`/`quic` |
+| `02` | [roadmap/02-lin-os-virtualization.md](roadmap/02-lin-os-virtualization.md) | `🌱 开放认领` | 主轴 2：`lin-os` 微内核、`lin-rtos`、`fs-bare`/`net-bare`、`lin-vmm` (`vmm-kvm`/`vmm-hvf`)、`lin-ctr` |
+| `03` | [roadmap/03-industrial-iot-edge.md](roadmap/03-industrial-iot-edge.md) | `✅ 核心 A · 🌱 新协议开放` | 主轴 3：`modbus`/`can`/`smart-mqtt`/`tsdb-ring`/`mcu-hal`/`coap` + 待建 `opcua`/`s7-plc`/`iec-power`/`nmea`/`auto-diag`/`smartcard`/`pcsc`/`serial`/`ble` |
+| `04` | [roadmap/04-av-live-rtc.md](roadmap/04-av-live-rtc.md) | `✅ 本地已达 A · 🚧 阶段二冲刺 S · 🌱 GB28181 开放` | 主轴 4：`iot-media-hub` v0.2、`webrtc-lite`、`ffmpeg`（`C→A`）、`media`/`video`/`media-player` + 待建完整 `gb28181`/`hwcodec` |
+| `05` | [roadmap/05-games-3d-creative.md](roadmap/05-games-3d-creative.md) | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | 主轴 5：L4 FFI `7/7`、`gui-kit`/`gui`/`tilemap`、Showcase + 阶段二真机 GPU/音频/`wgpu`/`miniaudio` 联调 |
+| `06` | [roadmap/06-office-bi-workspace.md](roadmap/06-office-bi-workspace.md) | `✅ 核心 A · 🌱 协同开放` | 主轴 6：`xlsx`、`chart`、`svg`、`icons`、`report`、`pdf`/`pdf-gen`、`pinyin`/`i18n` + 待建 `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` |
+| `07` | [roadmap/07-longtail-incubator.md](roadmap/07-longtail-incubator.md) | `✅ 8/14 本地 A · 🌱 6 + 7 垂直池开放` | 长尾孵化池：14 个冷门高刚需单库 + 7 大远期垂直方向 |
 
-### Level 2 — 19 张单库 / 单系统深度设计卡（统一 6 节模板：竞品三维对比 · 克制边界 · LV 依赖树 · 跨轴互证 · Gate 1–7）
+### Level 2 — 19 张单库 / 单系统深度设计卡
 
-| # | 深度设计卡 | 归属主轴 | 核心升级 / 新建目标 |
-| :-: | :--- | :---: | :--- |
-| 01 | [service-kit-and-lb.md](roadmap/cards/service-kit-and-lb.md) | 主轴 1 | 新建 `L2` 微服务治理骨架（5 大 Trait + P2C/EWMA 统一客户端/网关 LB） |
-| 02 | [grpc-smart-socket-and-nacos.md](roadmap/cards/grpc-smart-socket-and-nacos.md) | 主轴 1 | `smart-socket` 原生 TLS/TLCP、`grpc` 全双工 BidiStream、`nacos` 2.x gRPC 9848 长连推送 |
-| 03 | [lin-s3-rustfs-minio.md](roadmap/cards/lin-s3-rustfs-minio.md) | 主轴 1 | 新建对标 RustFS/MinIO 的 `lin-s3`（Multipart + `erasure` Bit-rot 自愈 + `loom-ui` Console + IAM/Webhook） |
-| 04 | [lin-edge-v02.md](roadmap/cards/lin-edge-v02.md) | 主轴 1 | `lin-edge` v0.2：真 TLS 1.3 / TLCP 终结 + HTTP/2 + WebSocket 代理 + 零缓冲流式转发 |
-| 05 | [lindb-and-lin-redis-v02.md](roadmap/cards/lindb-and-lin-redis-v02.md) | 主轴 1 | `lindb`（PG TLS/ALTER/FK/窗口/CTE/Group Commit）+ `lin-redis`（TLS/主从 `PSYNC`/Streams/阻塞队列） |
-| 06 | [lin-bastion-v02.md](roadmap/cards/lin-bastion-v02.md) | 主轴 1 | `lin-bastion` v0.2：真 HTTPS + WebSocket↔目标 SSH TCP 代理 + SFTP + 真桌面捕获注入 |
-| 07 | [auth-otel-cbor-stack.md](roadmap/cards/auth-otel-cbor-stack.md) | 主轴 1 / 全轴 | 独立 L1 `cbor` 解绑 `webauthn`、`otel` 补 OTLP/gRPC + Logs、`jwt` 补 RS256/ES256 签发 |
-| 08 | [lin-os-rtos-and-vmm.md](roadmap/cards/lin-os-rtos-and-vmm.md) | 主轴 2 | `lin-os` + `lin-rtos` + `fs-bare`/`net-bare` + `lin-vmm` (`vmm-kvm`/`vmm-hvf`) + `lin-ctr` |
-| 09 | [quic-and-http3.md](roadmap/cards/quic-and-http3.md) | 主轴 1 / 4 | 纯 Lin RFC 9000–9114 `quic` + HTTP/3（QPACK + 连接迁移 + 无队头阻塞） |
-| 10 | [game-gpu-window-stack.md](roadmap/cards/game-gpu-window-stack.md) | 主轴 5 → 4/6 | `wgpu` + `window`（含 IME/剪贴板）+ `miniaudio` + `GfxSurface` 反哺播放器与桌面 Office |
-| 11 | [gb28181-full-stack.md](roadmap/cards/gb28181-full-stack.md) | 主轴 4 / 3 | 完整国标 `gb28181`（MPEG-PS + UDP/TCP SIP + PTZ/历史回放 + GB 35114 国密认证） |
-| 12 | [iot-media-hub-v02-and-webrtc.md](roadmap/cards/iot-media-hub-v02-and-webrtc.md) | 主轴 4 | `iot-media-hub` v0.2（真 UDP RTP/RTCP + 可播 HLS `.ts`/fMP4 + `webrtc-lite` + 硬件编解码） |
-| 13 | [industrial-protocols-stack.md](roadmap/cards/industrial-protocols-stack.md) | 主轴 3 | `opcua`/`s7-plc`/`iec-power`/`nmea`/`auto-diag`/`smartcard`/`pcsc` + `modbus`/`can`/`smart-mqtt` 深化 |
-| 14 | [xlsx-v02-enterprise.md](roadmap/cards/xlsx-v02-enterprise.md) | 主轴 6 | `xlsx` v0.2 对标 `excelize`/EasyExcel：`styles.xml` + `mergeCells` + 公式求值 + 百万行流式 |
-| 15 | [chart-svg-icons-report.md](roadmap/cards/chart-svg-icons-report.md) | 主轴 6 | `chart` 扩 12+ BI 图型 + `svg`/`icons`/`report` 统一报表引擎 + `pdf`/`pdf-gen` 字体子集与加密 |
-| 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | 主轴 6 | `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` + `gui-kit` GPU 桌面化 → 开源 WPS/Office |
-| 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | 主轴 1 / 全轴 | 批量升级关键中间件：`kafka`/`mongo`/`k8s`/`s3`/`llm`(去 `curl` 换原生 TLS)/`agent`/`git`/`db`/`orm` |
-| 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | 全轴 Wave 0 | 彻底清零生态短板仓（`sysinfo`/`ansi`/`ffmpeg` 等）+ L1 压缩/数据基础库（`zip` ZIP64、`csv`/`uuid`/`semver`/`ulid`）升级 |
-| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | 主轴 1 / 全轴 | 新建 `tram` 全栈框架（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc`） |
+| # | 深度设计卡 | 归属主轴 | 当前状态 | 核心升级 / 新建目标 |
+| :-: | :--- | :---: | :---: | :--- |
+| 01 | [service-kit-and-lb.md](roadmap/cards/service-kit-and-lb.md) | 主轴 1 | `✅ 本地已达 A` | `service-kit` v0.1.0 微服务治理骨架（5 大 Trait + P2C/EWMA + PQ TLS 策略） |
+| 02 | [grpc-smart-socket-and-nacos.md](roadmap/cards/grpc-smart-socket-and-nacos.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `smart-socket`/`grpc`/`nacos` 2.x 已升级；阶段二对拍真 Nacos/`grpcurl` |
+| 03 | [lin-s3-rustfs-minio.md](roadmap/cards/lin-s3-rustfs-minio.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `lin-s3` v0.2.0（RS(4+2) 自愈、WORM、加密 `iam.wal`、Web Console） |
+| 04 | [lin-edge-v02.md](roadmap/cards/lin-edge-v02.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `lin-edge` v0.2.0（CLI TLS 1.3/mTLS、WS/gRPC 5B/流式、Nacos/etcd、OTel） |
+| 05 | [lindb-and-lin-redis-v02.md](roadmap/cards/lindb-and-lin-redis-v02.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `lindb` v0.2.0 与 `lin-redis` v0.2.0（TLS 1.3/mTLS、DDL/FK、Streams、`PSYNC`、`SIGKILL` 恢复） |
+| 06 | [lin-bastion-v02.md](roadmap/cards/lin-bastion-v02.md) | 主轴 1 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `lin-bastion` v0.2.0（HTTPS mTLS、Passkey/TOTP、真 WS→SSH-2 TCP 代理、SSRF 防护） |
+| 07 | [auth-otel-cbor-stack.md](roadmap/cards/auth-otel-cbor-stack.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | 独立 `cbor` 解绑 `webauthn`；`otel`/`jwt`/`oauth2`/`auth-extra` 待对拍 Collector |
+| 08 | [lin-os-rtos-and-vmm.md](roadmap/cards/lin-os-rtos-and-vmm.md) | 主轴 2 | `🌱 开放认领` | `lin-os` + `lin-rtos` + `fs-bare`/`net-bare` + `lin-vmm` (`vmm-kvm`/`vmm-hvf`) + `lin-ctr` |
+| 09 | [quic-and-http3.md](roadmap/cards/quic-and-http3.md) | 主轴 1 / 4 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | 纯 Lin `quic` + H3 + QPACK（`8/8 ×4`、回环验证）；阶段二 `curl --http3-only`/`quic-go` 对拍 |
+| 10 | [game-gpu-window-stack.md](roadmap/cards/game-gpu-window-stack.md) | 主轴 5 → 4/6 | `✅ FFI 7/7 A · 🚧 阶段二冲刺 S` | `window`+Wayland、`gfx-ffi`、`raylib`、`sdl3`、`dialogs`、`godot`、`gui-kit`/`gui`/`tilemap`；阶段二真机 GPU/音频对拍 |
+| 11 | [gb28181-full-stack.md](roadmap/cards/gb28181-full-stack.md) | 主轴 4 / 3 | `🌱 开放认领` | 独立完整国标 `gb28181`（MPEG-PS + UDP/TCP SIP + PTZ/历史回放 + GB 35114） |
+| 12 | [iot-media-hub-v02-and-webrtc.md](roadmap/cards/iot-media-hub-v02-and-webrtc.md) | 主轴 4 | `✅ 本地已达 A · 🚧 阶段二冲刺 S · 🌱 hwcodec 开放` | `iot-media-hub` v0.2.0（`15/15 ×4`）、`webrtc-lite`（`9/9 ×4`）、`ffmpeg`（`C→A`）、`media`/`video`/`media-player` |
+| 13 | [industrial-protocols-stack.md](roadmap/cards/industrial-protocols-stack.md) | 主轴 3 | `✅ 核心 A · 🌱 9 项开放` | `coap`/`modbus`/`can`/`smart-mqtt`/`mcu-hal` 已就绪；`opcua`/`s7-plc`/`iec-power`/`nmea`/`auto-diag`/`smartcard`/`pcsc`/`serial`/`ble` 开放 |
+| 14 | [xlsx-v02-enterprise.md](roadmap/cards/xlsx-v02-enterprise.md) | 主轴 6 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `xlsx` 已升级（`20/20 ×4`，流式 `6.9 ms/1k×6`）；阶段二 LibreOffice/百万行 Gate 7 |
+| 15 | [chart-svg-icons-report.md](roadmap/cards/chart-svg-icons-report.md) | 主轴 6 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `chart`（`11/11`）、`svg`（XSS 加固）、`icons`（208）、`report`（4 渲染器）、`pdf`（`17/17`）、`pdf-gen` |
+| 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | 主轴 6 | `✅ gui-kit A · 🌱 5 项开放` | `gui-kit`（`7/7 ×4`）与 `gui`（`27/27 ×4`）达 A；`docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` 开放 |
+| 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `db`、`orm`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`s3`、`llm`（零 `curl`）、`agent`、`git` 均达 A |
+| 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | 全轴 Wave 0 | `✅ 可修 C=0 · 遗留 B=0` | `ffmpeg`/`sysinfo`/`ansi` + `zip`/`csv`/`uuid`/`semver`/`ulid` + `cbor` 清零；仅 `msgpack`/`protobuf` 待 `0.22.0` GA |
+| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | 主轴 1 / 全轴 | `✅ 本地已达 A · 🚧 阶段二冲刺 S` | `tram` v0.2.0（6 层无环 DAG、`/_install`、`/_docs`、OpenAPI 3.1、`TRAM001–TRAM010`、`starter`/`pro`/`gov-pqc`） |
 
 ---
 

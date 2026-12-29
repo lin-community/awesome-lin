@@ -2,6 +2,11 @@
 
 # 设计卡：`lin-s3` — 对标 RustFS / MinIO 的纯 Lin 分布式对象存储（含 Web 管理后台 Console）
 
+> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
+> - **已验证交付：** 已完成无环 DAG 模块化；支持 S3 核心 + Multipart、6 盘 RS(`4+2`) 纠删码与物理删盘/1 字节 Bit-rot 自动自愈至 SHA-256 精确一致、WORM 防覆盖删除、TOTP 防重放、AES-256-GCM 加密 `iam.wal`（篡改/复活失败关闭 + `Zeroize()`）以及 `loom-ui` Web Console。
+> - **实测指标：** 剥离二进制 `5.57 MiB`（含 `tls`+`tlcp`），空闲 RSS `20.39 MiB` / 压测后 `27.06 MiB`；`7/7 ×4`，跨 `native`/`cmd/lin-s3`/`x86_64-linux` `0w`；HTTP `/healthz` `85,883.60 req/s`（P99 `0 ms`）、预签名 4 KiB RS(4+2) GET `9,455.85 req/s`（P99 `4 ms`）；Node v24 OpenSSL 3 TLS 1.3 mTLS `/healthz` `10,249.5 req/s`、4 KiB GET `3,538.5 req/s`（无证书拒收）。
+> - **阶段二诚实差距：** `S3TlcpServer` 尚未在 `lin-s3` 仓内跑 SM2 双证书闭环（已在 `tlcp` 仓验证）；`ConsoleSession` 当前为有界内存态（上限 `1024`）；待补 `aws-cli`/MinIO `mc` 100 MB 流式实测。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **包名**：`lin-community/lin-s3`（新建独立单二进制旗舰仓，100% 纯安全 Lin，零 FFI）

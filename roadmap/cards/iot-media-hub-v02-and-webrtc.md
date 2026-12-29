@@ -2,6 +2,13 @@
 
 # 设计卡：`iot-media-hub v0.2` + `webrtc-lite` + `ffmpeg` 根治（SRS/ZLMediaKit 生产级跃迁）
 
+> **状态（`2026-12-29`）：`✅ 核心组件本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S` · `🌱 hwcodec 开放认领`**
+> - **已验证交付：**
+>   - `iot-media-hub` v0.2.0（已完成无环 DAG 模块化）：`15/15 ×4`，`4.0 MiB`（空闲 RSS `3.73 MiB` / 压测后 `14.17 MiB`），6 并发监听（HTTP/RTMP/RTSP/smart-mqtt/UDP RTP+RTCP），`ab -n 1000 -c 16 -k /live/demo/index.m3u8` `22,402.94 req/s`（P99 `1 ms`），合法 4×188B MPEG-TS，GB/T 28181 PS/SIP Digest `nc` 重放防护，TLS 1.3 mTLS HTTPS+RTMPS，BYE 会话回收与 MQTT 鉴权加固；
+>   - `webrtc-lite`（新建纯 Lin）：`9/9 ×4`，跨 `native`/`x86_64-linux`/`wasm32-wasi` `0w`，STUN/ICE-Lite（3× 防放大）、SDP、DTLS（双 epoch 重放+恒定时间 Cookie）、SRTP GCM/CM-HMAC（GCM `1.4 us` / `807.5 MB/s`）、NACK/PLI/FIR、RS-FEC、WHIP/WHEP 1 对 N SFU，真实 UDP 回环验证；
+>   - `ffmpeg`（`C→A`）：`10/10 ×4`（离线 + 原生 `clang -O2 -Wall -Wextra -Werror` 12 符号 C shim），端到端解复用/解码/RGBA 缩放 CRC32 校验；`media`（`20/20 ×4`）、`video`（`11/11 ×4`）、`media-player`（`6/6 ×4`）同步达 A。
+> - **阶段二诚实差距与开放项：** `webrtc-lite` 外部浏览器 WHIP/WHEP 互通、`ffmpeg` 接真实上游动态库、`iot-media-hub` SM2 双证书 TLCP 监听与持久化 HLS 分片待阶段二推进；**`hwcodec`（VideoToolbox/VAAPI/MediaCodec）仍开放社区认领**。
+
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
 - **定位**：将旗舰流媒体中枢 `iot-media-hub` 升级为**对标 SRS / ZLMediaKit / LiveKit-lite 的生产级单二进制流媒体与 IoT 融合中枢**；同步补齐纯 Lin `webrtc-lite` 并彻底根治 `ffmpeg`（L4）原生解码能力。

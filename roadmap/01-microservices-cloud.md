@@ -4,17 +4,22 @@
 
 > **定位**：打造对标 Go-Zero / Kratos / Spring Cloud + Nginx/Caddy + RustFS/MinIO + SQLite/PG + Redis + JumpServer 的纯 Lin 云原生基础设施矩阵。单二进制、低 RSS、零 GC 抖动、原生 TLS 1.3 + 国密 TLCP 双合规。
 
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
+> - **已本地完备（阶段一清零）：** `service-kit` v0.1.0（`5/5 ×4`）、`tram` v0.2.0（6 层无环 DAG，CLI `1.64 MiB`，Demo `5.17 MiB`）、`lin-s3` v0.2.0（`5.57 MiB`，RS(4+2) Bit-rot 自愈 + 加密 `iam.wal` + Web Console）、`lin-edge` v0.2.0（`3.8 MiB`，`13/13 ×4`）、`lindb` v0.2.0（`4.13 MiB`，`10/10 ×4`）、`lin-redis` v0.2.0（`3.33 MiB`，`8/8 ×4`，`457.9k SET / 574.7k GET ops/s`）、`lin-bastion` v0.2.0（`5.5 MiB`，`12/12 ×4`），全部完成无环 DAG 模块化并通过 5 进程全栈联调（合计 stripped `21.69 MiB` / 空闲 RSS `38.70 MiB`）；
+> - **新纯 Lin 基础与协议库均达 A：** `quic`（`8/8 ×4`）、`policy-auth`（`6/6 ×4`）、`webhook`（`4/4 ×4`）、`job-queue`（`4/4 ×4`）、`cbor`、`migrate`、`magic-mime`、`webauthn`（已迁离 `msgpack`）、`db`（线程安全 `ConnectionPool`）、`orm`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`s3`、`llm`（原生 TLS 零 `curl`）、`agent`、`git`、`nacos`、`clickhouse`、`tls`（`A→S`，`54/54 ×4`）；
+> - **阶段二冲刺 S（诚实差距）：** `quic` 外网 `curl --http3-only` / `quic-go` 对拍；真 Kafka/Mongo/Nacos/etcd/OTel Collector 容器联调；`lin-s3`/`lin-edge`/`lin-bastion` SM2 双证书 TLCP 闭环；`lin-redis` 节点间复制 TLS；`lindb` 独立 `/metrics` HTTP 端口及 CTE/窗口函数；`lin-edge` gRPC 代理 H2 多路复用。
+
 ---
 
-## 1. 现状诊断与核心差距（说真话）
+## 1. 现状诊断与演进追踪
 
-基于当前全生态生产就绪度体检，主轴 1 已有强底盘（`ws`/`smux`/`raft`/`erasure`/`mysql`/`prometheus`/`config`/`auth-extra` 为 `S`；`tls`/`tlcp`/`grpc`/`smart-socket`/`lindb`/`lin-redis`/`postgres`/`redis`/`etcd`/`otel`/`s3` 为 `A`），但距离「企业直接拿来建微服务集群」仍有 **5 个硬缺口**：
+阶段一已彻底消除「缺微服务胶水层 / 明文网关 / 缺自托管对象存储 / 中间件 B 档 / 缺高阶单机数据项」5 大历史缺口，目前仅剩阶段二 `A → S` 生产硬化项：
 
-1. **缺统一的微服务治理胶水层（`service-kit`）**：注册发现、客户端负载均衡、熔断限流、链路透传目前散落在各仓，开发者无法像 Go-Zero/Kratos 那样 30 行拉起规范微服务。
-2. **网关与堡垒机未打通真 TLS 终结与完整代理面**：`lin-edge`(`B`) 仅明文 HTTP/1.1，缺真 TLS/TLCP 终结、HTTP/2、WebSocket 与流式零缓冲；`lin-bastion`(`B`) 缺真 HTTPS 与 WebSocket→目标主机 SSH TCP 代理闭环。
-3. **缺对标 RustFS / MinIO 的分布式对象存储服务端（`lin-s3`）**：当前仅有 `s3` 客户端（且缺 Multipart），整个生态的录像、文档、模型、备份、静态资源都缺自托管对象存储底座。
-4. **核心中间件仍有 7 个 `B` 档半成品**：`nacos`(缺 gRPC 9848 与自动保活)、`kafka`(缺 SASL/CG/压缩)、`mongo`(缺 TLS/副本集)、`k8s`(缺流式 Watch/mTLS)、`db`/`orm`(缺连接池与关联预加载)、`webauthn`(受 `msgpack` 牵连需独立 `cbor`)。
-5. **两大单机数据旗舰尚缺高阶生产项**：`lindb`(`A`) 缺 PG TLS / `ALTER TABLE` / 外键 / 窗口函数 / 并发写；`lin-redis`(`A`) 缺 TLS / 主从复制 (`PSYNC`) / Streams / 阻塞队列。
+1. **`✅ 本地已达 A` — 微服务治理骨架（`service-kit` v0.1.0）：** 已落地 4 层配置、LIFO 优雅排空、Nacos/etcd/Memory 发现与 LB、非幂等零重试熔断调用、Prometheus Golden Signals + OTel W3C `traceparent` 与强制 `X25519MLKEM768` TLS 1.3 mTLS 策略。
+2. **`✅ 本地已达 A` — 网关、堡垒机与对象存储 v0.2.0：** `lin-edge` 已补齐 CLI TLS 1.3/mTLS 失败关闭参数与 WS/gRPC 5B/流式代理；`lin-bastion` 已打通 HTTPS mTLS、Passkey/TOTP 与真 WS→SSH-2 TCP 代理；`lin-s3` 已交付 RS(4+2) 自愈、WORM、加密 `iam.wal` 与 Web Console。
+3. **`✅ 本地已达 A` — 核心中间件批量清零：** `nacos`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`db`/`orm`、`webauthn`（切换至独立 `cbor`）、`s3`、`llm`（去 `curl` 换原生 TLS）、`agent`、`git` 均已本地通过 `none/size/speed/race` 验证。
+4. **`✅ 本地已达 A` — 两大单机数据旗舰 v0.2.0：** `lindb` 已补齐 PG Wire v3.0 TLS 1.3/mTLS + SCRAM-SHA-256、复合索引、`ALTER TABLE` WAL 恢复、外键与子查询；`lin-redis` 已补齐 Streams、WaiterHub 阻塞操作、TLS 1.3/mTLS 与 `PSYNC` 主从复制。
+5. **`🚧 阶段二冲刺 S` — 剩余诚实差距与发布前置：** `msgpack` 与 `protobuf` 仍待上游 `0.22.0` GA 发版复验；全栈待补真外部工具/容器 Gate 7 对拍与长稳压测；`std.os` 原生 `SIGTERM` 信号回调待标准库补齐后接线。
 
 ---
 

@@ -4,6 +4,10 @@
 
 > **定位**：充分发挥 Lin 语言 `--bare`（裸机无 OS）、`@NoGC`（硬实时零停顿）与极小静态体积优势，打造从 **MCU 硬实时内核 (`lin-rtos`) → 裸机微内核 (`lin-os`) → Firecracker 级轻量 MicroVM (`lin-vmm`) → 极简容器运行时 (`lin-ctr`)** 的垂直系统栈。
 
+> **当前状态（`2026-12-29`）：`🌱 开放认领（Open to Claim）`**
+> - 本主轴全部 8 个新建系统/组件（`fs-bare`、`net-bare`、`lin-rtos`、`lin-os`、`lin-vmm`、`vmm-kvm`、`vmm-hvf`、`lin-ctr`）目前均**尚未开工**，全量开放社区并发认领！
+> - **依赖底座已就绪（本地已达 A/S，待 `0.22.0` GA 发布）：** 下层复用的 `storage-kit`、`net-pkt`、`mcu-hal`、`bytes`、`encoding`、`tar`、`gzip`、`zstd-pure`、`blake3` 与 `dynload` 均已具备可复用契约；建议认领者优先从 `--bare` `@NoGC` 的 `fs-bare` 与 `net-bare` 切入。
+
 ---
 
 ## 1. 架构愿景与诚实边界

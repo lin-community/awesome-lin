@@ -2,6 +2,10 @@
 
 # 设计卡：`lindb` & `lin-redis` v0.2（两大单机数据旗舰从 `A` 冲击 `S`）
 
+> **状态（`2026-12-29`）：`✅ 本地已达 A（双旗舰 v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
+> - **`lindb` v0.2.0（已完成无环 DAG 模块化）：** 剥离二进制 `4.13 MiB`，空闲 RSS `5.39–5.44 MiB` / 恢复后 `6.83–7.16 MiB`；`10/10 ×4`，跨 `native`/`cmd/lindb`/`x86_64-linux` `0w`；支持 PG Wire v3.0 原生 TLS 1.3 + 可选 mTLS（`--tls-require` 拒明文 `28000`）+ SCRAM-SHA-256、多列复合索引、`ALTER TABLE` WAL 恢复、外键 `RESTRICT/CASCADE/SET NULL`、`IN/NOT IN` 与标量子查询、Prometheus/OTel API，并通过 Node v24 真实 `SIGKILL` 崩溃恢复。**诚实差距：** 相关子查询与 CTE/窗口函数不在 v0.2 范围；尚未暴露独立 HTTP `/metrics` 端口。
+> - **`lin-redis` v0.2.0（已完成无环 DAG 模块化）：** 剥离二进制 `3.33 MiB`，空闲 RSS `3.44–3.75 MiB` / 压测后 `14.19–15.70 MiB`；`8/8 ×4`，跨 `native`/`cmd/lin-redis`/`x86_64-linux` `0w`；支持 Streams（`XADD *` 已修复为 Unix epoch ms 单调不回退）、`WaiterHub` 阻塞唤醒、原生 TLS 1.3 + mTLS、`PSYNC` 主从复制（1 MiB backlog + LZ4 RDB）；Node v24 `-c 50 -P 16` 实测 **SET `457,934 ops/s`（P99 `3.83 ms`）/ GET `574,739 ops/s`（P99 `3.04 ms`）**，通过 `SIGKILL` RDB+AOF+Stream 恢复。**诚实差距：** `PSYNC` 复制通道当前为明文 TCP + `masterAuth`（节点间 TLS 规划 v0.3）；Redis Cluster 与嵌入式 Lua 不在 v0.2 范围。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **覆盖仓库**：

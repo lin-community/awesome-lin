@@ -4,22 +4,30 @@
 
 > **蓝图定位**：这是 Lin 社区**横跨全部 6 大主轴的通用生产力与输出中枢**。无论是主轴 1 的微服务后台与对象存储管理台、主轴 3 的 SCADA 工业报表、主轴 4 的导播台巡检报告，还是独立的开源办公与协同文档（对标 **excelize / EasyExcel / ECharts / JasperReports / OnlyOffice-lite / Excalidraw**），都依赖本主轴提供生产级数据导出、可视化与富文档能力。
 
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 核心报表与图形资产本地已达 A` · `🌱 5 项协同办公新库开放认领`**
+> - **已本地完备（待 `0.22.0` GA 发布）：** `xlsx`（`20/20 ×4`，流式 `6.9 ms/1k×6`）、`chart`（`11/11 ×4`）、`svg`（`3/3 ×4`，XSS/SSRF 加固）、`icons`（`2/2 ×4`，208 个原创 24×24 `.rodata` 图标）、`report`（`3/3 ×4`，4 渲染器：XLSX/PDF/HTML/Table）、`pdf`（`17/17 ×4`）、`pdf-gen`（`A`）、`gui-kit`（`7/7 ×4`）、`gui`（`27/27 ×4`）、`pinyin`（`3/3 ×4`）、`i18n`（`3/3 ×4`）、`zip`（`23/23 ×4`）、`csv`（`18/18 ×4`）。
+> - **阶段二冲刺 S：** LibreOffice/Excel 对 `xlsx` 与百万行流式表 Gate 7 实测、`pdf-gen` CJK 子集化 PDF 体积与预览验证、`gui-kit` 接入主轴 5 真机 GPU 窗口与 `ime-core`。
+> - **开放认领（尚未开工）：** `docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core`。
+
 ---
 
-## 1. 现状评估与真实短板
+## 1. 现状评估与认领矩阵
 
-| 仓库 | LV | 现状档位 | 非测行数 | 真实能力 | 生产关键缺失（优先补齐） | 目标档位 |
+| 仓库 | LV | 当前状态（`2026-12-29`） | 非测行数 | 已验证真实能力 | 阶段二 / 开放差距 | 目标档位 |
 |---|---|---|---|---|---|---|
-| `text-rope` | L1 | **S** | `1,335L` | 红黑树 PieceTree + UTF-8 行列索引，大文本编辑扎实 | 需与新建 `crdt` 对接协作编辑 | **S** |
-| `markdown` | L3 | **S** | `3,069L` | 完整 GFM AST + 表格/TOC/安全 HTML | 作为轻量文档源格式与 `docx`/`pdf-gen` 互通 | **S** |
-| `barcode` | L3 | **S** | `6,884L` | QR V1–40 + 10 种 1D 条码全量编解码 | 嵌入 `report`/`pdf-gen`/`xlsx` 商业单据（发票/物流单） | **S** |
-| `loom-ui` | L2 | **A** | `2,022L` | Lin Cyan 双主题 SSR 组件 + 防 XSS | 需融入 `icons` + `svg` + `chart`，支撑全生态后台 | **S** |
-| `pdf-gen` | L3 | **A** | `2,320L` | 精确 xref/FlateDecode/表格/图片/嵌 TrueType CJK | **缺 TrueType 字体子集化（嵌整套中文字体动辄 10MB+）、缺自动折行/分页续表/页眉页脚** | **S** |
-| `xlsx` | L3 | **B** | `2,043L` | OOXML 基础读写 + 防 ZIP 炸弹/XXE | **缺 `styles.xml`（字体/颜色/边框/对齐/数字日期格式）、缺 `mergeCells`、缺列宽行高/冻结/筛选、缺常用公式求值、缺百万行流式 `StreamWriter` 与 ZIP64** | **S** |
-| `chart` | L3 | **B** | `2,815L` | SVG/PNG 双后端 + 3 主题 | **仅 5 种基础静态图（Line/Bar/Area/Scatter/Pie）**，缺堆叠/双轴/K线/热力/雷达/箱线/仪表盘/漏斗、无真实标签碰撞避让 | **S** |
-| `pdf` | L3 | **B** | `4,164L` | XRef/ObjStm 解析、文本/书签/表单提取 | **不支持加密 PDF（RC4/AES-128/256 全拒收）且 `RenderPageRgba` 页面光栅化未实现** | **A** |
-| `gui-kit` | L2 | **B** | `2,724L` | 停靠布局 + 离屏 `SoftwareSurface` + 控件 | **仅 8×8 点阵字 + 纯软离屏渲染，无 GPU/OS 窗口后端、无 TrueType 中文与 IME 输入法** | **A** |
-| **空白项** | L1–L3 | **待建** | `0L` | 现代 BI、办公套件与协同底座 | 缺 `svg`、`icons`、`report`、`docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core` | **S / A** |
+| `text-rope` | L1 | **`✅ S`** | `1,335L` | 红黑树 PieceTree + UTF-8 行列索引，大文本编辑扎实 | 需与开放项 `crdt` 对接协作编辑 | **S** |
+| `markdown` | L3 | **`✅ S`** | `3,069L` | 完整 GFM AST + 表格/TOC/安全 HTML | 作为轻量文档源格式与 `docx`/`pdf-gen` 互通 | **S** |
+| `barcode` | L3 | **`✅ S`** | `6,884L` | QR V1–40 + 10 种 1D 条码全量编解码 | 已嵌入 `report`/`pdf-gen`/`xlsx` 商业单据 | **S** |
+| `loom-ui` | L2 | **`✅ A`** | `2,022L` | Lin Cyan 双主题 SSR 组件 + 防 XSS | 持续融合 `icons` + `svg` + `chart` | **S** |
+| `pdf-gen` | L3 | **`✅ A`** | `2,320L` | 精确 xref/FlateDecode/表格/图片/嵌 TrueType CJK | 阶段二推进 CJK 字体子集化与跨页续表 Gate 7 校验 | **S** |
+| `xlsx` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `2,043L+` | `20/20 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`，流式写 `6.9 ms`（1000×6，2.3 MB） | 阶段二补 LibreOffice/openpyxl 复杂样式/公式与百万行流式 RSS Gate 7 对拍 | **S** |
+| `chart` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `2,815L+` | `11/11 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`，SVG/PNG 双后端 | 阶段二补 12+ BI 图型浏览器渲染与标签避碰校验 | **S** |
+| `svg` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | 新建纯 Lin | `3/3 ×4`，XML DOM + 路径/变换/渐变光栅 + XSS/SSRF 严格清洗（仅允许 `#id` `href`） | 阶段二对拍更多真实矢量样本 | **S** |
+| `icons` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | 新建纯 Lin | `2/2 ×4`，208 个原创 24×24 几何图标（8 类×26）`.rodata` + `IconProvider` DIP | 持续按需扩充业务图标集 | **S** |
+| `report` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | 新建纯 Lin | `3/3 ×4`，4 个真实 `ReportRenderer`（XLSX/PDF/XSS 安全 HTML+SVG/Table），HTML `212.5 us` / XLSX `472.0 us` | 阶段二深化分页续表、水印与中文 PDF 子集化联动 | **S** |
+| `pdf` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `4,164L+` | `17/17 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`；已在 `media-pdf-studio` 验证 R4 AES-128-CBC 解密与 `RenderPageRgbaWithOptions` | 阶段二补更多加密 PDF 与复杂字体实样回归 | **S** |
+| `gui-kit` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `2,724L+` | `7/7 ×4`，零依赖 `FontProvider`/`GlyphRasterizer` DIP、UTF-8 换行、`ImeCompositionState`、Mock 窗口/剪贴板 | 阶段二接主轴 5 `wgpu`+`window` 真机 GPU 渲染与系统中文 IME | **S** |
+| **空白项** | L2–L3 | **`🌱 开放认领`** | `0L` | 协同办公文档与流程图底座 | 开放认领 `docx`、`pptx`、`crdt`、`diagram-kit`、`ime-core` | **S / A** |
 
 ---
 

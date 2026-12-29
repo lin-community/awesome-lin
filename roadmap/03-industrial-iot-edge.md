@@ -4,20 +4,24 @@
 
 > **蓝图定位**：以纯 Lin `@NoGC` / `--bare` 确定性编解码与单二进制低内存（`< 5 MiB` RSS）优势，直击工业现场「C/C++ 内存越界多、Go GC 抖动大、Java 吃内存」三重痛点，打通「MCU/PLC 现场总线 → 边缘数采网关 → 云边时序与视频联动 → 合规报表与审计」全链路。欢迎社区开发者按[认领流程](../ROADMAP.zh-CN.md)并发认领任一模块！
 
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 核心库本地已达 A` · `🌱 9 项新协议开放认领`**
+> - **已完成本地升级：** `coap`（`B→A`，`19/19 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w`）、`edge-aiot-replay` Showcase（`B→A`，`11/11 ×4`，`EAR1` 归档与回环 Modbus→TsdbRing，支持 `--bare src/core`）；既有 `tsdb-ring`（`S`）、`modbus`（`A`）、`can`（`A`）、`smart-mqtt`（`A`）、`mqtt`（`A`）、`mcu-hal`（`A`）保持可用。
+> - **开放社区认领（尚未开工）：** `opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`、`pcsc`、`serial`、`ble`。
+
 ---
 
-## 1. 现状评估与真实短板
+## 1. 现状评估与认领矩阵
 
-| 仓库 | LV | 现状档位 | 非测行数 | 真实能力 | 生产关键缺失 | 目标档位 |
+| 仓库 | LV | 当前状态（`2026-12-29`） | 非测行数 | 真实能力 | 阶段二 / 开放差距 | 目标档位 |
 |---|---|---|---|---|---|---|
-| `tsdb-ring` | L3 | **S** | `1,345L` | `@NoGC` Gorilla XOR + Delta-of-Delta + SIMD 聚合，过 `--bare` | 单序列内存环；多点位持久化需配 `storage-kit`/`lindb` | **S** |
-| `modbus` | L3 | **A** | `1,516L` | 无溢出 CRC-16 + RTU 编解码 + TCP MBAP 客户端（FC01–06/15/16） | 缺 RS-485 串口驱动、从站（Slave）服务端与 Modbus/TCP Security（TLS） | **S** |
-| `can` | L3 | **A** | `1,163L` | Classic CAN / CAN FD + DBC 解析与 Intel/Motorola 位信号提取 | 缺 DBC 多路复用（`M`/`m0`）、`VAL_` 枚举表与 Linux SocketCAN 适配 | **S** |
-| `smart-mqtt` | L3 | **A** | `2,364L` | 单二进制 MQTT 3.1.1/5.0 Broker（TopicTrie/Retain/LWT/Auth/ACL/TLS） | 缺 QoS 2、持久化 WAL、WebSocket 接入与边缘桥接（Bridge） | **S** |
-| `mqtt` | L3 | **A** | `2,705L` | MQTT 3.1.1/5.0（含 Properties）+ TLS 1.3 客户端 | 缺 QoS 2、断线自动重连与离线消息队列 | **S** |
-| `mcu-hal` | L3 | **A** | `3,199L` | `@NoGC` / `bare=true` HAL Traits + STM32F4/ESP32-C3/RP2040 驱动 | 缺 DMA/中断向量封装、I2C/SPI 完整硬件驱动与实板长烤 | **S** |
-| `coap` | L3 | **B** | `1,583L` | UDP 帧编解码、Blockwise 与重传追踪 | **无 DTLS 安全层**、缺 Observe 服务端完整推送状态机 | **A** |
-| **空白项** | L2–L4 | **待建** | `0L` | 工业自动化、电力调度、航海、车控诊断、合规读卡与物理串口/BLE | 缺 `opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`+`pcsc`、`serial`、`ble` | **A / S** |
+| `tsdb-ring` | L3 | **`✅ S`** | `1,345L` | `@NoGC` Gorilla XOR + Delta-of-Delta + SIMD 聚合，过 `--bare` | 单序列内存环；多点位持久化需配 `storage-kit`/`lindb` | **S** |
+| `modbus` | L3 | **`✅ A`** | `1,516L` | 无溢出 CRC-16 + RTU 编解码 + TCP MBAP 客户端（FC01–06/15/16） | 缺 RS-485 串口驱动、从站（Slave）服务端与 Modbus/TCP Security（TLS） | **S** |
+| `can` | L3 | **`✅ A`** | `1,163L` | Classic CAN / CAN FD + DBC 解析与 Intel/Motorola 位信号提取 | 缺 DBC 多路复用（`M`/`m0`）、`VAL_` 枚举表与 Linux SocketCAN 适配 | **S** |
+| `smart-mqtt` | L3 | **`✅ A`** | `2,364L` | 单二进制 MQTT 3.1.1/5.0 Broker（TopicTrie/Retain/LWT/Auth/ACL/TLS） | 缺 QoS 2、持久化 WAL、WebSocket 接入与边缘桥接（Bridge） | **S** |
+| `mqtt` | L3 | **`✅ A`** | `2,705L` | MQTT 3.1.1/5.0（含 Properties）+ TLS 1.3 客户端 | 缺 QoS 2、断线自动重连与离线消息队列 | **S** |
+| `mcu-hal` | L3 | **`✅ A`** | `3,199L` | `@NoGC` / `bare=true` HAL Traits + STM32F4/ESP32-C3/RP2040 驱动 | 缺 DMA/中断向量封装、I2C/SPI 完整硬件驱动与实板长烤 | **S** |
+| `coap` | L3 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `1,583L` | UDP 帧编解码、Blockwise 与重传追踪；`19/19 ×4`，跨 `x86_64-linux`/`wasm32-wasi` `0w` | 阶段二补真 DTLS 外部对拍与 Observe 服务端压测 | **S** |
+| **空白项** | L2–L4 | **`🌱 开放认领`** | `0L` | 工业自动化、电力调度、航海、车控诊断、合规读卡与物理串口/BLE | 待建 `opcua`、`s7-plc`、`iec-power`、`nmea`、`auto-diag`、`smartcard`+`pcsc`、`serial`、`ble` | **A / S** |
 
 ---
 

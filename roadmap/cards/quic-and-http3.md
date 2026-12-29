@@ -2,6 +2,11 @@
 
 # 设计卡：`quic` & HTTP/3 — 纯 Lin RFC 9000–9114 下一代传输皇冠协议
 
+> **状态（`2026-12-29`）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S（待外部对拍）`**
+> - **已验证交付：** 纯 Lin QUIC v1 + HTTP/3 + 99 项 QPACK 静态表（3× 防放大、0-RTT 默认关闭、恒定时间 Retry/Ed25519 校验、真实 UDP 回环测试通过）。
+> - **实测指标：** `8/8 ×4`，跨 `native --include-tests`/`x86_64-linux`/`wasm32-wasi` `0w`；`@Bench`：`VarintEncodeDecode` `280.3 ns`（0 allocs）、`1RttProtectUnprotect1KB` `7.3 us`（`133.7 MB/s`）、`FrameEncodeDecode` `1.7 us`（`287.9 MB/s`）、`QpackEncodeDecodeHeaders` `10.3 us`、`H3FrameEncodeDecode` `510.6 ns`（`1.87 GB/s`）。
+> - **阶段二诚实差距：** 外部 `curl --http3-only` 与 Go `quic-go` 跨实现 Gate 7 互操作待阶段二补齐。
+
 ## 1. 定位、LV 层级与演进定级
 
 - **包名**：`lin-community/quic`（新建纯安全 Lin 仓，Sans-IO 核心 + `@When(HAS_NET)` UDP 传输）

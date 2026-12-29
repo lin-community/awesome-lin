@@ -7,34 +7,36 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 ## Roadmap Overview
 
 ```mermaid
-flowchart LR
-    subgraph base["Foundation Layers (L0 → L3)"]
-        L0["L0 core/std"]
-        L1["L1 Primitives (bytes/formats/crypto/compress)"]
-        L2["L2 Engines (smart-socket/smart-http/tls/db/storage/gui-kit/vmm)"]
-        L3["L3 Protocols (MQ/DB/cloud/industrial/AI/office)"]
-        L0 --> L1 --> L2 --> L3
+flowchart TD
+    subgraph L4["L4 Showcases & Flagship Systems"]
+        S4["edge/tram/bastion/lindb/lin-redis/lin-s3/media-hub/lin-os/oci"]
+        F4["L4 FFI: dynload/wgpu/window/raylib/sdl3/ffmpeg/kvm/hvf/sqlite"]
+        P4["Planned: lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu"]
+        S4 ~~~ F4 ~~~ P4
     end
-
-    subgraph active["L4 Core Tracks (Built Locally · 0.22.0 Release & Live Hardening)"]
-        D1["Cloud (edge/tram/bastion/lindb/lin-redis/lin-s3)"]
-        D2["OS/Virt (lin-os/oci/vmm)"]
-        D3["Industrial IoT (opcua/s7comm/energy/uds)"]
-        D4["AV/RTC (media-hub/gb28181/webrtc)"]
-        D5["Games/GPU (wgpu/window/raylib/sdl3)"]
-        D6["Office/Collab (xlsx/docx/pptx/crdt/report)"]
+    subgraph L3["L3 Domain Protocols & Middleware"]
+        direction LR
+        M3A["DB/MQ/Cloud/Sec/IoT/AI/Office"]
+        P3["Planned: workflow/ledger/saml/pcap/robotics"]
     end
-
-    subgraph planned["Planned Waves (Bottom-Up On Demand)"]
-        P2["L2 Base (arrow/geo/tensor/orderbook)"]
-        P3["L3 Engines (workflow/ledger/pcap/saml)"]
-        P4["L4 Systems (lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu)"]
-        P2 --> P3 --> P4
+    subgraph L2["L2 Core Engines & Abstractions"]
+        E2["smart-socket/smart-http/tls/tlcp/grpc/quic/ws · storage/db/orm/gui-kit/loom/grove/vmm/rtos"]
+        P2["Planned: arrow/geo/tensor/orderbook"]
+        E2 ~~~ P2
     end
-
-    L3 --> D1 & D2 & D3 & D4 & D5 & D6
-    L3 --> P2
-    D1 & D6 -.-> P4
+    subgraph L1["L1 Primitives & Pure Algorithms"]
+        direction LR
+        B1A["bytes/formats"]; B1B["compress/crypto"]; B1C["math/erasure/raft"]; B1D["cache/resilience"]
+    end
+    subgraph L0["L0 Official Foundation (lin compiler / core / std / packages)"]
+        direction LR
+        O1["lin compiler & runtime"]; O2["core no-OS primitives"]; O3["std library (IO/net/async)"]; O4["packages official index"]
+    end
+    L4 --> L3 --> L2 --> L1 --> L0
+    P4 -.-> L3
+    P2 -.-> L1
+    classDef planned stroke-dasharray: 5 5
+    class P4,P3,P2 planned
 ```
 
 ## 1. Bottom-Up Ecosystem Layer Matrix

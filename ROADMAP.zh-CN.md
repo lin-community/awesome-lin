@@ -7,34 +7,36 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 ## 路线图总览
 
 ```mermaid
-flowchart LR
-    subgraph base["底座分层 (L0 → L3)"]
-        L0["L0 core/std"]
-        L1["L1 基础原语 (bytes/formats/crypto/compress)"]
-        L2["L2 核心引擎 (smart-socket/smart-http/tls/db/storage/gui-kit/vmm)"]
-        L3["L3 领域协议 (MQ/DB/云原生/工业/AI/办公)"]
-        L0 --> L1 --> L2 --> L3
+flowchart TD
+    subgraph L4["L4 Showcase & 独立旗舰系统"]
+        S4["edge/tram/bastion/lindb/lin-redis/lin-s3/media-hub/lin-os/oci"]
+        F4["L4 FFI: dynload/wgpu/window/raylib/sdl3/ffmpeg/kvm/hvf/sqlite"]
+        P4["计划中: lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu"]
+        S4 ~~~ F4 ~~~ P4
     end
-
-    subgraph active["L4 核心方向 (已本地建成 · 0.22.0 发布与真工具硬化)"]
-        D1["云原生 (edge/tram/bastion/lindb/lin-redis/lin-s3)"]
-        D2["OS/虚拟化 (lin-os/oci/vmm)"]
-        D3["工业物联网 (opcua/s7comm/energy/uds)"]
-        D4["音视频 (media-hub/gb28181/webrtc)"]
-        D5["游戏图形 (wgpu/window/raylib/sdl3)"]
-        D6["办公协同 (xlsx/docx/pptx/crdt/report)"]
+    subgraph L3["L3 领域协议与中间件"]
+        direction LR
+        M3A["DB/MQ/云原生/安全/工业/AI/办公"]
+        P3["计划中: workflow/ledger/saml/pcap/robotics"]
     end
-
-    subgraph planned["规划演进 (按需自下而上)"]
-        P2["L2 底座 (arrow/geo/tensor/orderbook)"]
-        P3["L3 引擎 (workflow/ledger/pcap/saml)"]
-        P4["L4 扩展系统 (lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu)"]
-        P2 --> P3 --> P4
+    subgraph L2["L2 核心引擎与统一抽象"]
+        E2["smart-socket/smart-http/tls/tlcp/grpc/quic/ws · storage/db/orm/gui-kit/loom/grove/vmm/rtos"]
+        P2["计划中: arrow/geo/tensor/orderbook"]
+        E2 ~~~ P2
     end
-
-    L3 --> D1 & D2 & D3 & D4 & D5 & D6
-    L3 --> P2
-    D1 & D6 -.-> P4
+    subgraph L1["L1 基础原语与纯算法"]
+        direction LR
+        B1A["bytes/formats"]; B1B["compress/crypto"]; B1C["math/erasure/raft"]; B1D["cache/resilience"]
+    end
+    subgraph L0["L0 官方底座 (lin 编译器 / core / std / packages)"]
+        direction LR
+        O1["lin 编译器与运行时"]; O2["core 零 OS 原语"]; O3["std 标准库 (IO/网络/并发)"]; O4["packages 官方包索引"]
+    end
+    L4 --> L3 --> L2 --> L1 --> L0
+    P4 -.-> L3
+    P2 -.-> L1
+    classDef planned stroke-dasharray: 5 5
+    class P4,P3,P2 planned
 ```
 
 ## 1. 自下而上生态分层总表

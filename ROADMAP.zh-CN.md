@@ -6,7 +6,7 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 ## 路线图总览
 
-![Lin 生态分层金字塔](roadmap/ecosystem-pyramid.zh-CN.svg)
+<img src="roadmap/ecosystem-pyramid.zh-CN.svg" alt="Lin 生态分层金字塔" width="100%">
 
 ## 1. 自下而上生态分层总表
 

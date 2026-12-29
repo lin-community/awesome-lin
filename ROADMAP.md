@@ -6,7 +6,7 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 ## Roadmap Overview
 
-![Lin Ecosystem Layer Pyramid](roadmap/ecosystem-pyramid.en.svg)
+<img src="roadmap/ecosystem-pyramid.en.svg" alt="Lin Ecosystem Layer Pyramid" width="100%">
 
 ## 1. Bottom-Up Ecosystem Layer Matrix
 

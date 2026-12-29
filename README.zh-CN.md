@@ -42,7 +42,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 | :--- | :---: | :--- | :--- |
 | [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`lint`、`audit`、`fix`、`spec`、`semver-check`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、`intellij-lin`、DWARF 调试与 VS Code 插件 | — |
-| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`、`tram`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
+| [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`、`arbor`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、`loom-ui`（响应式 Web UI 组件库）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
 | [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`、`barcode`、`geo`、`gltf`、`render3d`、`physics3d`、`pointcloud`、`media`、`video`（VP8 与 H.264 解析）、`player`、`rtsp`、`gb28181`、`media-hub`、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`、`mp3`、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`、`ffmpeg`、`video-hw`、`godot`、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码器（H.264/VP9/AV1） |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M 固件、`draw2d`（`@NoGC`）、`mcu-hal`、`fs-bare`、`net-bare`、`rtos`、`vmm`、`kvm`/`hvf`（FFI）、`lin-os`、`mqtt`、`coap`、`modbus`、`can`、`opcua`、`s7comm`、`energy`、`nmea`、`uds`、`iso7816`、`pcsc`/`serial`/`ble`（FFI）、`tsdb-ring`（见 `edge-aiot-replay`、`LinScope`） | 纯 Lin BLE / 传感器驱动 |
@@ -91,7 +91,7 @@ L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
 
 L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
     • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, duckdb, zstd, jpeg, webp, ffmpeg, video-hw, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, kvm, hvf, pcsc, serial, ble, dts, lin-tls, lin-grpc
-    • 独立系统与服务：edge, tram, bastion, lindb, lin-redis, lin-s3, media-hub, lin-os, oci
+    • 独立系统与服务：edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, lin-os, oci
     • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
 
@@ -202,7 +202,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/ua](https://github.com/lin-community/ua) `(pkg)` — 零 ReDoS、线性时间 O(n) 的纯 Lin User-Agent 解析库，识别浏览器、内核、操作系统、设备类型、命令行 HTTP 客户端与爬虫，并强制执行输入上限。`lin add lin-community/ua`
 - [lin-community/webhook](https://github.com/lin-community/webhook) `(pkg)` — 纯 Lin Standard Webhooks / Svix 兼容签名验签与出站分发库，内置 fail-closed SSRF 防线、指数退避、熔断器与死信队列回调。`lin add lin-community/webhook`
 - [lin-community/edge](https://github.com/lin-community/edge) `(pkg, tool)` — 纯 Lin 一体化边缘代理，集成 `smart-http`、`quic` HTTP/3、TLS 1.3/mTLS 与国密 TLCP、WebSocket/gRPC/流式转发、Nacos/etcd 动态上游、OTel 链路追踪、二级 CDN 与 Singleflight 及 Prometheus 指标。`lin add lin-community/edge`
-- [lin-community/tram](https://github.com/lin-community/tram) `(pkg, tool)` — 面向 Lin 的 AI-Native 无状态全栈 Web 框架，内置纵向切片、`@Embed` 滚动迁移、三态前端与可选三级等保/国密 TLCP/抗量子合规栈。`lin add lin-community/tram`
+- [lin-community/arbor](https://github.com/lin-community/arbor) `(pkg, tool)` — 根植 Lin 原生的官方全栈 Web 框架（纯 Lin 核心，与 `grove` 一脉相承，继任 [tram](https://github.com/lin-community/tram)）：内置单端口四合一（HTTP+WS+SSE+MCP）、编译期零反射 `@Attribute` + `std.gen`、`std.hot` Ed25519 签名热更新、`@Embed` 单二进制 SPA 与滚动迁移、纵向切片、可选三级等保/国密 TLCP/抗量子合规栈与[开发者门户](https://lin-community.github.io/arbor/)。`lin add lin-community/arbor`
 - [lin-community/smux](https://github.com/lin-community/smux) `(pkg)` — 纯 Lin 实现的流多路复用协议库，线格式严格兼容 `xtaci/smux` v1/v2，支持 `std.io` 流契约、心跳保活与 v2 窗口流控。`lin add lin-community/smux`
 - [lin-community/ip-trie](https://github.com/lin-community/ip-trie) `(pkg)` — 基于扁平 Arena 的纯 Lin 双栈 IPv4/IPv6 CIDR 最长前缀匹配树，查询路径零堆分配。`lin add lin-community/ip-trie`
 - [lin-community/mmdb](https://github.com/lin-community/mmdb) `(pkg)` — 纯 Lin MaxMind DB（`.mmdb`）GeoIP 解析器，支持 24/28/32 位记录、IPv6 树内 IPv4 查询与防环限深指针解码。`lin add lin-community/mmdb`

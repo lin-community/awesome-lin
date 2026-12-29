@@ -34,7 +34,8 @@
    - **`pro`**（按需勾选）：`redis`（缓存/分布式锁）、`s3`（对象存储）、`otel`（链路追踪）、`ck`（ClickHouse 分析）、`jobs`（异步任务）、`nacos`（服务发现/配置中心）；
    - **`gov-pqc`**（政务/金融/关键基础设施合规档）：**三级等保三员分立（系统管理员/安全保密管理员/安全审计员，权责互斥）** + 2FA (`auth-extra` TOTP) / Passkey (`webauthn` 走独立 `cbor`) + **国密 TLCP / SM2 / SM3 / SM4** (`tlcp`/`gm`) + **反量子混合密钥交换 `X25519MLKEM768` 与 `ML-KEM-768` / `ML-DSA`** (`pqc`/`tls`)。
 5. **单体平滑演进微服务**：业务切片通过 `service-kit` 抽象 Trait 调用，前期同进程直调，流量增长后零改业务代码拆分为独立 `grpc`/`smart-socket` 微服务（挂 `nacos`/`etcd`）。
-6. **9 大生产级工程护栏内置**：① 统一 `RequestContext`（TraceId/TenantId/Actor/Deadline）；② 优雅停机（排水在飞请求与后台任务）；③ Transactional **Outbox** + API **幂等键**（防重复下单/扣款）；④ SQL **N+1 拦截**（请求级查询计数与阈值告警/阻断）；⑤ 行级**多租户**隔离；⑥ 启动 **Fail-Fast 配置校验**（`config`）；⑦ **RFC 9457 Problem Details** 标准错误响应；⑧ **`magic-mime` 流式文件上传**（文件头魔数校验+体积硬上限，拒信任扩展名）；⑨ 开发态 **Dev Toolbar**（SQL 耗时/N+1/Trace/路由调试条，生产强制关闭）。
+6. **9 大生产级工程护栏内置**：① 统一 `RequestContext`（TraceId/TenantId/Actor/Deadline）；② 优雅停机（排水在飞请求与后台任务）；③ Transactional **Outbox** + API **幂等键**（防重复下单/扣款）；④ SQL **N+1 拦截**（请求级查询计数与阈值告警/阻断）；⑤ 行级**多租户**隔离；⑥ 启动 **Fail-Fast 配置校验**（`config`）；⑦ **RFC 9457 Problem Details** 标准错误响应；⑧ **`ObjectStorage` 多后端 + `magic-mime` 企业级文件治理**（`local` 默认 / `s3` 兼容 **RustFS**·MinIO·`lin-s3`·AWS·R2·OSS / `custom` 驱动；强制 UUIDv7/ULID 存储键、`<bucket>/<tenant_id>/<biz_domain>/<yyyy>/<mm>/<dd>/<id>.<ext>` 分桶路由、桶级策略与 `Public`/`Tenant`/`Private` 三级可见性、短时签名下载 URL [SigV4 或常数时间 HMAC/EdDSA + `nosniff` + RFC 5987 `attachment`]、SHA-256 校验与 `AuditChain` 留痕）；⑨ 开发态 **Dev Toolbar**（SQL 耗时/N+1/Trace/路由调试条，生产强制关闭）。
+7. **五端全栖部署架构（Sans-IO `Dispatch` / `DispatchJson` 同核驱动）**：① **Server**（Linux/macOS/Windows 静态单二进制 / `3–6 MB` `FROM scratch` Docker）；② **Desktop `.exe`/`.app`**（本机回环 + 一次性令牌 + `grove-webview` ~5 MB 零 Chromium）；③ **Mobile Android/iOS/OHOS**（原生 `.so`/`.xcframework` 经 `android-bridge`/`ios-bridge`/`ohos-bridge`）；④ **浏览器纯 WASM + Service Worker + IndexedDB/OPFS**（零服务端 Local-First）；⑤ **浏览器扩展**（`tram build --target extension` MV3 SW 调 `DispatchJson`）。**诚实安全边界**：浏览器 WASM/扩展仅限 Local-First 单用户本地数据，无原始 TCP PG/MySQL，严禁内嵌服务端等保主密钥或集中式审计权威。
 
 ### 3.2 诚实克制与合规红线
 
@@ -51,7 +52,7 @@
   - `gov-pqc` 可选：`oauth2`、`webauthn`（依赖 L1 `cbor`，解耦阻塞依赖）、`keyring`
 - **L2（核心引擎与治理契约）**：`grove`（`web`/`tmpl`/`http`/`log`）、`service-kit`（5 大治理 Trait + 客户端 LB）、`db`（生产 `ConnectionPool`）、`orm` / `sql-builder`、`loom-ui`、`tls` / `tlcp`、`grpc` / `smart-socket`
 - **L1（零依赖基础算法）**：`bytes`、`cbor`、`decimal`、`erasure`、`gm`、`pqc`、`argon2`、`blake3`、`regex`、`url`、`router`、`resilience`、`cache`、`toml`、`yaml`、`zip`、`csv`
-- **核心 DIP Trait 契约**：`MigrationExecutor`（定义在 `migrate` L3，适配 `db`/`lindb`/`postgres`/`mysql`/`sqlite`）、`StorageBackend`（本地盘 vs `s3`/`lin-s3`）、`JobQueue`（内存/DB/Redis）、`AuditSink`（防篡改哈希链落盘）。
+- **核心 DIP Trait 契约**：`MigrationExecutor`（定义在 `migrate` L3，适配 `db`/`lindb`/`postgres`/`mysql`/`sqlite`）、`ObjectStorage`（`PutObject`/`GetObject`/`DeleteObject`/`HeadObject`/`PresignGet`/`PresignPut`，适配 `local` / `s3` [RustFS·MinIO·`lin-s3`·AWS·R2·OSS] / `custom`）、`JobQueue`（内存/DB/Redis）、`AuditSink`（防篡改哈希链落盘）。
 
 ## 5. 跨主轴互相验证闭环
 

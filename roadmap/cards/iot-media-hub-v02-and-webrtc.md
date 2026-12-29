@@ -2,20 +2,20 @@
 
 # 设计卡：`iot-media-hub v0.2` + `webrtc-lite` + `ffmpeg` 根治（SRS/ZLMediaKit 生产级跃迁）
 
-> **状态（`2026-12-29`）：`✅ 核心组件本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S` · `🌱 hwcodec 开放认领`**
+> **状态（`2026-12-29`）：`✅ 核心组件 + video-hw 全部本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段 B 冲刺 S`**
 > - **已验证交付：**
->   - `iot-media-hub` v0.2.0（已完成无环 DAG 模块化）：`15/15 ×4`，`4.0 MiB`（空闲 RSS `3.73 MiB` / 压测后 `14.17 MiB`），6 并发监听（HTTP/RTMP/RTSP/smart-mqtt/UDP RTP+RTCP），`ab -n 1000 -c 16 -k /live/demo/index.m3u8` `22,402.94 req/s`（P99 `1 ms`），合法 4×188B MPEG-TS，GB/T 28181 PS/SIP Digest `nc` 重放防护，TLS 1.3 mTLS HTTPS+RTMPS，BYE 会话回收与 MQTT 鉴权加固；
+>   - `iot-media-hub` v0.2.0（`v0.3` 推进中，已完成无环 DAG 模块化）：`15/15 ×4`，`4.0 MiB`（空闲 RSS `3.73 MiB` / 压测后 `14.17 MiB`），6 并发监听（HTTP/RTMP/RTSP/smart-mqtt/UDP RTP+RTCP），`ab -n 1000 -c 16 -k /live/demo/index.m3u8` `22,402.94 req/s`（P99 `1 ms`），合法 4×188B MPEG-TS，GB/T 28181 PS/SIP Digest `nc` 重放防护，TLS 1.3 mTLS HTTPS+RTMPS，BYE 会话回收与 MQTT 鉴权加固；
 >   - `webrtc-lite`（新建纯 Lin）：`9/9 ×4`，跨 `native`/`x86_64-linux`/`wasm32-wasi` `0w`，STUN/ICE-Lite（3× 防放大）、SDP、DTLS（双 epoch 重放+恒定时间 Cookie）、SRTP GCM/CM-HMAC（GCM `1.4 us` / `807.5 MB/s`）、NACK/PLI/FIR、RS-FEC、WHIP/WHEP 1 对 N SFU，真实 UDP 回环验证；
->   - `ffmpeg`（`C→A`）：`10/10 ×4`（离线 + 原生 `clang -O2 -Wall -Wextra -Werror` 12 符号 C shim），端到端解复用/解码/RGBA 缩放 CRC32 校验；`media`（`20/20 ×4`）、`video`（`11/11 ×4`）、`media-player`（`6/6 ×4`）同步达 A。
-> - **阶段二诚实差距与开放项：** `webrtc-lite` 外部浏览器 WHIP/WHEP 互通、`ffmpeg` 接真实上游动态库、`iot-media-hub` SM2 双证书 TLCP 监听与持久化 HLS 分片待阶段二推进；**`hwcodec`（VideoToolbox/VAAPI/MediaCodec）仍开放社区认领**。
+>   - `ffmpeg`（`C→A`）：`10/10 ×4`（离线 + 原生 `clang -O2 -Wall -Wextra -Werror` 12 符号 C shim），端到端解复用/解码/RGBA 缩放 CRC32 校验；`video-hw`（Gate C PASS，`dynload ^0.1.5` 实现 `media_player.VideoCodec` DIP）；`media`（`20/20 ×4`）、`video`（`11/11 ×4`）、`media-player`（`6/6 ×4`）同步达 A。
+> - **阶段 B 诚实差距：** `webrtc-lite` 外部浏览器 WHIP/WHEP 互通、`ffmpeg`/`video-hw` 接真实上游动态库/硬解器、`iot-media-hub` SM2 双证书 TLCP 监听与持久化 HLS 分片待阶段 B 推进。
 
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
-- **定位**：将旗舰流媒体中枢 `iot-media-hub` 升级为**对标 SRS / ZLMediaKit / LiveKit-lite 的生产级单二进制流媒体与 IoT 融合中枢**；同步补齐纯 Lin `webrtc-lite` 并彻底根治 `ffmpeg`（L4）原生解码能力。
-- **LV 层级**：`iot-media-hub`（旗舰应用中枢）、`webrtc-lite`（L3 纯 Lin）、`hwcodec`（L4 可选硬解）、`ffmpeg`（L4 动态绑定根治）。
+- **定位**：将旗舰流媒体中枢 `iot-media-hub` 升级为**对标 SRS / ZLMediaKit / LiveKit-lite 的生产级单二进制流媒体与 IoT 融合中枢**；同步补齐纯 Lin `webrtc-lite`、`video-hw` 并彻底根治 `ffmpeg`（L4）原生解码能力。
+- **LV 层级**：`iot-media-hub`（旗舰应用中枢）、`webrtc-lite`（L3 纯 Lin）、`video-hw`（L4 可选硬解）、`ffmpeg`（L4 动态绑定根治）。
 - **定级跃迁**：
   - `iot-media-hub`：**`B → S`**
-  - `webrtc-lite`：**待建 → `A`**
+  - `webrtc-lite` / `video-hw`：**阶段 A 已达 `A`**
   - `ffmpeg`：**`C → A`**
   - `media` / `video` / `media-player`：**`B → A`**
 
@@ -36,7 +36,7 @@
 | 分类 | 具体清单 |
 |---|---|
 | **核心必保（根治 v0.1 全部短板）** | ① **真 UDP RTP/RTCP 媒体面**：RTSP `SETUP` 真正分配/绑定 UDP RTP+RTCP 端口对（保留 TCP `$` Interleaved），收发真实 H.264/H.265/AAC RTP 包与 RTCP SR/RR；② **真实可播 HLS `.ts` / CMAF fMP4 分片**：在 `media` 补齐 188B MPEG-TS（PAT/PMT/PES）与 fMP4（`ftyp`/`moov`/`moof`/`mdat`）复用器，`GET /live/<id>/seg_N.ts` 与 `.m4s` 可被 VLC / Safari / `hls.js` 直接解码播放；③ **全端口 TLS 加密**：接入 `lin-community/tls` 启用 HTTPS（FLV/HLS/Console）、RTMPS 与 RTSPS；④ **完整接入 `gb28181`**：实时接管国标摄像头注册、目录、点播、PTZ 与回放；⑤ **`webrtc-lite`（WHIP/WHEP）**：STUN/ICE-Lite + DTLS 1.2/1.3 + SRTP(AES-GCM/CM) + NACK/PLI + `erasure` RS-FEC；⑥ **生态联动**：南向接 `smart-mqtt v0.2` 实时订阅 IoT 告警，录像归档直写 `lin-s3`，弹幕走 `lin-redis v0.2` Pub/Sub，元数据落 `lindb v0.2`，外部由 `lin-edge v0.2` 反代缓存；⑦ **`ffmpeg` 根治**：补齐 `libavformat`/`libavcodec`/`libswscale` 真原生解复用与解码，不再返回 `.UnsupportedAbi`。 |
-| **诚实克制** | ① 不内置纯 Lin H.264/H.265 软件编码器（直播转发坚持零转码透传，转码需求显式走 `ffmpeg`/`hwcodec`）；② `webrtc-lite` 首期聚焦 1 对 N 直播推拉（WHIP/WHEP）与 4–8 人连麦 SFU，不做百人级 Simulcast/SVC 复杂路由；③ SRT 协议预留扩展槽。 |
+| **诚实克制** | ① 不内置纯 Lin H.264/H.265 软件编码器（直播转发坚持零转码透传，转码需求显式走 `ffmpeg`/`video-hw`）；② `webrtc-lite` 首期聚焦 1 对 N 直播推拉（WHIP/WHEP）与 4–8 人连麦 SFU，不做百人级 Simulcast/SVC 复杂路由；③ SRT 协议预留扩展槽。 |
 
 ---
 
@@ -55,13 +55,13 @@ Application: iot-media-hub v0.2 (HTTP/HTTPS + RTMP/RTMPS + RTSP/UDP + GB28181 + 
  ├── L2: tls           (HTTPS / RTMPS / RTSPS / DTLS 加密基座)
  ├── L2: loom-ui / icons (Web 导播台与矢量图标)
  ├── L2: media-player + video (纯 Lin VP8 DIP 播放与预览)
- └── L4 (可选独立播放器/转码进程): ffmpeg (根治后) / hwcodec / miniaudio / wgpu / window
+ └── L4 (可选独立播放器/转码进程): ffmpeg (根治后) / video-hw / miniaudio / wgpu / window
 ```
 
 ### 核心 DIP Trait 契约
 - `pub trait SegmentStore`：HLS `.ts`/`.m4s` 与录像分片存储契约（内存环形缓冲 / `storage-kit` 本地盘 / `lin-s3` 远端桶三实现互换）。
 - `pub trait DanmakuBroker`：弹幕广播契约（单机内存 / `lin-redis v0.2` Pub/Sub 集群透明切换）。
-- `pub trait media_player.VideoCodec`：纯 Lin `video` VP8、`ffmpeg` 解码器与 `hwcodec` 硬解统一实现同一 DIP 接口，核心服务端继续保持 100% `[pure]` 零 FFI。
+- `pub trait media_player.VideoCodec`：纯 Lin `video` VP8、`ffmpeg` 解码器与 `video-hw` 硬解统一实现同一 DIP 接口，核心服务端继续保持 100% `[pure]` 零 FFI。
 
 ---
 

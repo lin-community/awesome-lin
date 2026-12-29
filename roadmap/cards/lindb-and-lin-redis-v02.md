@@ -59,7 +59,7 @@ L4: lindb v0.2 / lin-redis v0.2
 ## 5. 跨主轴互相验证闭环
 
 - **主轴 1**：`lindb` 承载 `lin-bastion` 资产/工单/审计持久化与微服务业务库；`lin-redis` 承载 `lin-edge` 分布式限流与 `job-queue` 任务队列（利用 `BLPOP`/Streams）。
-- **主轴 2**：在 `lin-vmm` MicroVM 中作为 `virtio-blk` + `virtio-net` 最高压实测负载。
+- **主轴 2**：在 `vmm` MicroVM 中作为 `virtio-blk` + `virtio-net` 最高压实测负载。
 - **主轴 4/6**：`lin-redis` 承接 `iot-media-hub` 弹幕削峰与在线人数统计；`lindb` 为 `report`/`chart`/`xlsx` 提供标准 PG SQL 报表数据源。
 
 ---

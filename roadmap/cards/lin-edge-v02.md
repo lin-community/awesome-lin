@@ -2,10 +2,10 @@
 
 # 设计卡：`lin-edge` v0.2 — 补齐真 TLS/TLCP 终结、HTTP/2、WS 与流式代理
 
-> **状态（`2026-12-29`）：`✅ 本地已达 A（v0.2.0，待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已验证交付：** 已完成无环 DAG 模块化；支持 CLI TLS 1.3 + mTLS 失败关闭参数（`--tls-listen`/`--tls-cert`/`--tls-key`/`--tls-client-ca`/`--tls-require-client-cert`）、防伪造 `x-tls-client-cn`、热换证书、WS/gRPC 5B/流式 2 MiB 代理、Nacos/etcd 发现与 OTel W3C `traceparent`。
-> - **实测指标：** 剥离二进制 `3.8 MiB`（`cmd/lin-edge` 含 CLI TLS），空闲 RSS `3.98 MiB` / 压测后 `18.19 MiB`；`13/13 ×4`，跨 `native`/`cmd/lin-edge`/`x86_64-linux` `0w`；`ab -n 3000 -c 16 -k` `/healthz` `50,283.26 req/s`（P99 `2 ms`）、`/fn/hello` `44,924.98 req/s`（P99 `4 ms`）。
-> - **阶段二诚实差距：** `EdgeTlcpServer` 与外部 Nacos/etcd 进程尚未离线联调；gRPC 代理当前为 HTTP/1.1 + 5B 帧 + chunked trailers（H2 多路复用待 v0.3）。
+> **状态（`2026-12-29`）：`✅ v0.3 本地已达 A（49e065d 独立审计 PASS，待 0.22.0 GA 发布）` · `🚧 阶段 B 冲刺 S`**
+> - **v0.3 已验证交付（`49e065d`，`18/18 ×4`，10 基准）：** 接入 `smart-http ^0.1.0` L7 入口与基数路由（`maxKeepAliveRequests = 0`、RFC 9112 走私防护、`RequestCtxPool` 零泄漏、`SwitchableProtocol` WS 升级 / `Hijack`）、`quic ^0.1.0` HTTP/3 监听 + `Alt-Svc` + OTel `"h3"` 追踪、已验证 GM/T 0024 SM2 `tlcp ^0.1.4` 双证书监听（KeyUsage 分离 + GCM/CBC + mTLS）及零 CDN CSP-nonce `svg`/`icons`/`chart`/`loom-ui` 运维控制台。
+> - **v0.3 基准指标（`--samples 3 --time 150ms`）：** `BenchRouteMatch` `64.7 ns`（`0B/0a`）、`BenchCdnCacheHit4KB` `297.3 ns`（`12.83 GB/s`，`0B/0a`）、`BenchSmartHttpRadixDispatch` `12.9 us`、`BenchH3EdgeTranslation` `12.9 us`、`BenchRenderZeroCdnDashboard` `382.8 us`。
+> - **阶段 B 诚实差距：** 外网 `curl --http3-only` 互操作与外部 Nacos/etcd 进程联调属 Gate 7；gRPC 代理 H2 多路复用待后续演进。
 
 ## 1. 定位、LV 层级与演进定级
 

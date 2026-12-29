@@ -4,10 +4,10 @@
 
 > **定位**：打造对标 Go-Zero / Kratos / Spring Cloud + Nginx/Caddy + RustFS/MinIO + SQLite/PG + Redis + JumpServer 的纯 Lin 云原生基础设施矩阵。单二进制、低 RSS、零 GC 抖动、原生 TLS 1.3 + 国密 TLCP 双合规。
 
-> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S`**
-> - **已本地完备（阶段一清零）：** `service-kit` v0.1.0（`5/5 ×4`）、`tram` v0.2.0（6 层无环 DAG，CLI `1.64 MiB`，Demo `5.17 MiB`）、`lin-s3` v0.2.0（`5.57 MiB`，RS(4+2) Bit-rot 自愈 + 加密 `iam.wal` + Web Console）、`lin-edge` v0.2.0（`3.8 MiB`，`13/13 ×4`）、`lindb` v0.2.0（`4.13 MiB`，`10/10 ×4`）、`lin-redis` v0.2.0（`3.33 MiB`，`8/8 ×4`，`457.9k SET / 574.7k GET ops/s`）、`lin-bastion` v0.2.0（`5.5 MiB`，`12/12 ×4`），全部完成无环 DAG 模块化并通过 5 进程全栈联调（合计 stripped `21.69 MiB` / 空闲 RSS `38.70 MiB`）；
-> - **新纯 Lin 基础与协议库均达 A：** `quic`（`8/8 ×4`）、`policy-auth`（`6/6 ×4`）、`webhook`（`4/4 ×4`）、`job-queue`（`4/4 ×4`）、`cbor`、`migrate`、`magic-mime`、`webauthn`（已迁离 `msgpack`）、`db`（线程安全 `ConnectionPool`）、`orm`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`s3`、`llm`（原生 TLS 零 `curl`）、`agent`、`git`、`nacos`、`clickhouse`、`tls`（`A→S`，`54/54 ×4`）；
-> - **阶段二冲刺 S（诚实差距）：** `quic` 外网 `curl --http3-only` / `quic-go` 对拍；真 Kafka/Mongo/Nacos/etcd/OTel Collector 容器联调；`lin-s3`/`lin-edge`/`lin-bastion` SM2 双证书 TLCP 闭环；`lin-redis` 节点间复制 TLS；`lindb` 独立 `/metrics` HTTP 端口及 CTE/窗口函数；`lin-edge` gRPC 代理 H2 多路复用。
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段 B 冲刺 S`**
+> - **已本地完备（阶段一清零 + 阶段 A 蓝图清零）：** `smart-http`（Gate B PASS，基于 `smart-socket` + `tls` 0.5.0 + 可选 `tlcp`）、`service-kit` v0.1.0（`5/5 ×4`）、`tram` v0.2.0（`v0.3` 推进中，6 层无环 DAG，CLI `1.64 MiB`，Demo `5.17 MiB`）、`lin-s3` v0.2.0（`v0.3` 推进中，`5.57 MiB`，RS(4+2) Bit-rot 自愈 + 加密 `iam.wal` + Web Console）、`lin-edge v0.3`（`49e065d` **PASS**，`18/18 ×4`，`smart-http` + `quic` H3 + SM2 `tlcp` + 零 CDN 控制台）、`lindb` v0.2.0（`v0.3` 推进中，`4.13 MiB`，`10/10 ×4`）、`lin-redis` v0.2.0（`v0.3` 推进中，`3.33 MiB`，`8/8 ×4`，`457.9k SET / 574.7k GET ops/s`）、`lin-bastion` v0.2.0（`v0.3` 推进中，`5.5 MiB`，`12/12 ×4`），全部完成无环 DAG 模块化并通过 5 进程全栈联调（合计 stripped `21.69 MiB` / 空闲 RSS `38.70 MiB`）；
+> - **新纯 Lin 基础与协议库均达 A：** `quic`（`8/8 ×4`）、`policy-auth`（`6/6 ×4`）、`webhook`（`4/4 ×4`）、`job-queue`（`4/4 ×4`）、`feature-flag`、`ldap`、`html-sanitize`、`ua-parser`、`validator`、`captcha`、`cbor`、`migrate`、`magic-mime`、`webauthn`（已迁离 `msgpack`）、`db`（线程安全 `ConnectionPool`）、`orm`、`kafka`、`mongo`、`k8s`（真 TLS 1.3 mTLS）、`s3`、`llm`（原生 TLS 零 `curl`）、`agent`、`git`、`nacos`、`clickhouse`、`tls`（`A→S`，`54/54 ×4`）；
+> - **阶段 B 冲刺 S（诚实差距）：** `quic` 外网 `curl --http3-only` / `quic-go` 对拍；真 Kafka/Mongo/Nacos/etcd/OTel Collector 容器联调；`lin-s3`/`lin-bastion` SM2 双证书 TLCP 闭环；`lin-redis` 节点间复制 TLS；`lindb` 独立 `/metrics` HTTP 端口及 CTE/窗口函数；`lin-edge` gRPC 代理 H2 多路复用。
 
 ---
 
@@ -98,7 +98,7 @@ flowchart LR
 3. **服务发现与双向安全**：一键切换 `nacos`（gRPC 9848）或 `etcd`（Lease+Watch），开启 `tls` mTLS / 国密 `tlcp` 与 `auth-extra`+`jwt`+`webauthn` 零信任鉴权。
 4. **数据与对象存储**：`db` 连接池 + `sql-builder`/`orm` 接入 `lindb`/`postgres`/`mysql`；缓存与分布式锁接入 `lin-redis`；大文件/导出件流式直传 `lin-s3`（预签名 URL + Multipart）。
 5. **可观测性三支柱**：`otel` 自动注入 `traceparent` 跨 HTTP/gRPC/MQ 透传 + `prometheus` `/metrics` 暴露 + 结构化脱敏日志 + `lin-edge` 网关仪表盘联动。
-6. **单二进制部署与 MicroVM 隔离**：`--no-libc --opt speed --strip` 生成 `<3 MB` 静态 ELF64，一键部署至 `k8s` 或主轴 2 的 `lin-vmm`/`lin-ctr` 沙箱。
+6. **单二进制部署与 MicroVM 隔离**：`--no-libc --opt speed --strip` 生成 `<3 MB` 静态 ELF64，一键部署至 `k8s` 或主轴 2 的 `vmm`/`oci-runtime` 沙箱。
 
 ---
 

@@ -55,7 +55,7 @@ L1 解绑: cbor (0 依赖, RFC 8949, 立即解绑 webauthn) · 追踪解封 msgp
 ```
 
 ### 核心 DIP Trait 契约
-- `ffmpeg.Decoder` 直接实现 `media_player.VideoCodec` 与 `media_player.AudioCodec`（与纯 Lin `video` VP8 与 `hwcodec` 无缝热切换）；
+- `ffmpeg.Decoder` 直接实现 `media_player.VideoCodec` 与 `media_player.AudioCodec`（与纯 Lin `video` VP8 与 `video-hw` 无缝热切换）；
 - `sysinfo.SysInfoProvider` 区分 `LinuxProcProvider`（100% 纯 Lin）、`NativeOsProvider`（macOS/Windows 真系统调用）与 `MockSysInfoProvider`（测试），绝不静默返回假零值；
 - `zip.StreamSink` 统一抽象文件与网络流写入，供 `xlsx v0.2`/`docx`/`pptx` 共享。
 

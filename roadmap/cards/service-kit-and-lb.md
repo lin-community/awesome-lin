@@ -93,7 +93,7 @@ pub trait HealthProbe {
 
 - **主轴 1 内部闭环**：`lin-edge v0.2` 复用 `EndpointPicker` 做网关侧南北向 LB；`grpc` + `nacos` + `etcd` 实现 `Registry` 做东西向客户端 LB；`otel` 实现 `Middleware` 自动传递 `traceparent`。
 - **主轴 3/4 复用验证**：`iot-media-hub` 与 `smart-mqtt` 边缘集群复用 `HealthProbe` 与优雅停机；多节点推流路由复用一致性哈希 `LoadBalancer`。
-- **主轴 2 沙箱验证**：在 `lin-vmm` MicroVM 中验证收到 `SIGTERM` 后 `<500 ms` 完成反注册 + 在途请求排空。
+- **主轴 2 沙箱验证**：在 `vmm` MicroVM 中验证收到 `SIGTERM` 后 `<500 ms` 完成反注册 + 在途请求排空。
 
 ---
 

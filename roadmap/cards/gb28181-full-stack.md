@@ -2,9 +2,9 @@
 
 # 设计卡：`gb28181` 完整国标安防视频联网全栈（GB/T 28181-2022 + GB 35114）
 
-> **状态（`2026-12-29`）：`🌱 开放认领（Open to Claim）`**
-> - 独立的完整 `gb28181` 协议库（全状态机 UDP/TCP SIP 事务、`Catalog`/PTZ/历史回放与下载、GB 35114 双向认证）目前**尚未开工**，开放社区并发认领。
-> - `iot-media-hub` v0.2.0 已先行验证基础 PS/SIP Digest `nc` 重放防护；认领者可直接复用 `rtsp`、`smart-socket`、`tls`/`tlcp`、`xml`、`gm`、`asn1` 与 `bytes`。
+> **状态（`2026-12-29`）：`✅ 本地已达 A（Gate B PASS，待 0.22.0 GA 统一复验发版）`**
+> - 独立的完整 `gb28181` 协议库（SIP 信令 + PS/RTP 编解码与 Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）已在冻结 `lin 0.22.0-dev @ d511180` 上通过 Gate B 独立验证；`iot-media-hub` v0.2.0 亦已完成基线验证。
+> - 阶段 B 聚焦真实国标摄像头/模拟器联调与 `iot-media-hub v0.3` 集成。
 
 ## 1. 定位、LV 层级与定级跃迁（当前 → 目标）
 
@@ -56,7 +56,7 @@ L3: gb28181 (SIP信令事务机 + MPEG-PS引擎 + PTZ/Catalog/回放 + GB 35114)
 ## 5. 跨主轴互相验证闭环
 
 - **↔ 主轴 4（`iot-media-hub v0.2`）**：作为国标南向核心引擎，将摄像头 MPEG-PS 流实时转为 HTTP-FLV / LL-HLS / WebRTC 供浏览器播放。
-- **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：`modbus`/`opcua`/`iec-power` 告警直接下发 `gb28181.SendPtzPreset(camId, preset)` 转向故障设备并触发录像抓取。
+- **↔ 主轴 3（[工业与 IoT](../03-industrial-iot-edge.md)）**：`modbus`/`opcua`/`power-grid` 告警直接下发 `gb28181.SendPtzPreset(camId, preset)` 转向故障设备并触发录像抓取。
 - **↔ 主轴 1（[微服务与云原生](../01-microservices-cloud.md)）**：历史录像回放/下载流直接切片写入 `lin-s3`，设备目录与心跳审计持久化到 `lindb`。
 
 ---

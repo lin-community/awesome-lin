@@ -2,11 +2,12 @@
 
 # 主轴 4：音视频 · 直播中枢 · 完整国标 GB/T 28181 · RTC 会议 · 三端播放器
 
-> **蓝图定位**：打造纯 Lin（核心协议与流媒体引擎零 FFI）+ 可选硬件加速桥（`hwcodec`/`ffmpeg` 生产可用）的音视频全栈，对标 **SRS / ZLMediaKit / WVP-GB28181 / LiveKit-lite / VLC-lite**，实现「国标监控接入 → 低延迟推拉流分发 → 抗丢包 RTC 连麦 → 录像云归档 → 桌面/Web/移动端三端播放」完整生产闭环。
+> **蓝图定位**：打造纯 Lin（核心协议与流媒体引擎零 FFI）+ 可选硬件加速桥（`video-hw`/`ffmpeg` 生产可用）的音视频全栈，对标 **SRS / ZLMediaKit / WVP-GB28181 / LiveKit-lite / VLC-lite**，实现「国标监控接入 → 低延迟推拉流分发 → 抗丢包 RTC 连麦 → 录像云归档 → 桌面/Web/移动端三端播放」完整生产闭环。
 
-> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 本地已达 A（待 0.22.0 GA 发布）` · `🚧 阶段二冲刺 S` · `🌱 独立 gb28181 / hwcodec 开放认领`**
-> - **已完成本地升级：** `iot-media-hub` v0.2.0（`15/15 ×4`，`4.0 MiB`，6 并发监听，HLS `.m3u8` `22.4k req/s`，合法 188B MPEG-TS，TLS 1.3 mTLS HTTPS/RTMPS，GB/T 28181 PS/SIP Digest 重放防护，已完成无环 DAG 模块化）；`webrtc-lite`（`9/9 ×4`，ICE-Lite/SDP/DTLS/SRTP/NACK/PLI/FIR/RS-FEC/WHIP/WHEP）；`ffmpeg`（`C→A`，12 符号可审计 C shim，端到端解复用/解码/RGBA 缩放）；`media`（`20/20 ×4`，fMP4 + CENC 元数据解析）、`video`（`11/11 ×4`，VP8 P-Frame 帧间压缩 + H.264/AVC 头解析）、`media-player`（`6/6 ×4`，零丢帧管线 DIP）。
-> - **阶段二冲刺 S 与开放项：** `webrtc-lite` 真浏览器 WHIP/WHEP 互操作、`ffmpeg` 接真实上游动态库、桌面播放器接 `wgpu`+`window`+`miniaudio` 真机 GPU/音频输出；**独立完整 `gb28181` 协议库与 `hwcodec`（VideoToolbox/VAAPI/MediaCodec）仍开放社区认领**。
+> **当前状态（`2026-12-29` · Lin `0.22.0` 预发布周期）：`✅ 全部核心组件本地已达 A（含 gb28181 / video-hw，待 0.22.0 GA 发布）` · `🚧 阶段 B 冲刺 S`**
+> - **已完成本地升级：** `iot-media-hub` v0.2.0（`v0.3` 推进中，`15/15 ×4`，`4.0 MiB`，6 并发监听，HLS `.m3u8` `22.4k req/s`，合法 188B MPEG-TS，TLS 1.3 mTLS HTTPS/RTMPS，GB/T 28181 PS/SIP Digest 重放防护，已完成无环 DAG 模块化）；`webrtc-lite`（`9/9 ×4`）；`ffmpeg`（`C→A`，12 符号可审计 C shim）；`media`（`20/20 ×4`）；`video`（`11/11 ×4`）；`media-player`（`6/6 ×4`）。
+> - **阶段 A 新建 `2/2` 全部独立验证 PASS：** 独立完整 **`gb28181`**（Gate B，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1`）与 **`video-hw`**（Gate C，实现 `media_player.VideoCodec` DIP，基于 `dynload ^0.1.5`）。
+> - **阶段 B 冲刺 S：** `webrtc-lite` 真浏览器 WHIP/WHEP 互操作、`ffmpeg` 与 `video-hw` 接真实上游动态库/硬件编码器、桌面播放器接 `wgpu`+`window`+`miniaudio` 真机 GPU/音频输出、`iot-media-hub v0.3` 集成升级。
 
 ---
 
@@ -21,7 +22,8 @@
 | `video` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `2,955L+` | `11/11 ×4`，纯 Lin RFC 6386 VP8 P-Frame 帧间编解码（静止 `-97.3%/-98.6%`、平移 GOP `-74.8%`、PSNR `44.20 dB`）+ H.264/AVC Annex-B/SPS/PPS/Slice 头解析 | H.264 目前仅头部解析；阶段二评估与标准 libvpx 码流对拍 | **A / S** |
 | `media-player` | L2 | **`✅ 本地已达 A（待 0.22.0 GA）`** | `1,310L+` | `6/6 ×4`，零依赖 `StreamSource`/`Demuxer`/`AudioOutputSink` DIP、零丢帧 `PlaybackPipeline`、`CodecRegistry` 与饱和 PCM 转换 | 阶段二接入主轴 5 `miniaudio` + `wgpu`/`window` 真机声画输出 | **S** |
 | `ffmpeg` | L4 | **`✅ C→A 本地已达 A（待 0.22.0 GA）`** | C shim + Lin | `10/10 ×4`（离线 + 原生 `clang -O2 -Wall -Wextra -Werror` 12 符号 C shim），端到端解复用/解码/RGBA 缩放 CRC32 校验，跨 `x86_64-linux`/`x86_64-windows` `0w` | 阶段二接入真实上游 FFmpeg 动态库完成实盘 `.mp4`/`.mkv` 验证 | **A / S** |
-| **空白项** | L3–L4 | **`🌱 开放认领`** | `0L` | 完整国标安防与硬解加速 | 开放认领独立完整 **`gb28181`**（MPEG-PS+SIP+PTZ+GB 35114）、**`hwcodec`**（VideoToolbox/VAAPI/MediaCodec） | **S / A** |
+| `gb28181` | L3 | **`✅ 本地已达 A（Gate B PASS）`** | 纯 Lin 平铺 `src/` | 完整 GB/T 28181 SIP + PS/RTP + Digest 重放防护，复用 `rtsp`/`smart-socket`/`tls`/`tlcp`/`xml`/`gm`/`asn1` | 阶段 B 接真实国标摄像头/模拟器与 `iot-media-hub v0.3` 联调 | **S** |
+| `video-hw` | L4 | **`✅ 本地已达 A（Gate C PASS）`** | FFI 平铺 `src/` | VideoToolbox/VA-API/NVENC/MediaCodec 探测与 shim，经 `dynload ^0.1.5` 实现 `media_player.VideoCodec` | 阶段 B 接真实硬件加速动态库验证（`dynload 0.1.5` 先行发布） | **S / A** |
 
 ---
 
@@ -46,7 +48,7 @@ flowchart LR
   subgraph Dist["分发、互动与三端播放"]
     CDN["lin-edge v0.2\n(HTTPS/WSS/HTTP-FLV/LL-HLS 边缘缓存)"]
     DM["lin-redis v0.2 (Pub/Sub 实时弹幕)"]
-    PLAY["三端播放器\n(media-player + hwcodec/ffmpeg + miniaudio + wgpu/window)"]
+    PLAY["三端播放器\n(media-player + video-hw/ffmpeg + miniaudio + wgpu/window)"]
   end
 
   CAM --> GB --> GOP
@@ -78,9 +80,9 @@ flowchart LR
 ### 3.3 **`webrtc-lite`（L3 纯 Lin）**：低延迟会议与浏览器直连
 复用 `lin-link` 的 STUN/ICE-Lite + RS-FEC，补齐 **DTLS 1.2/1.3 + RFC 3711 SRTP/SRTCP + WHIP/WHEP HTTP 信令**，实现浏览器 `< 300ms` 免插件推拉流与连麦。
 
-### 3.4 根治 `ffmpeg`（`C → A`）+ `hwcodec`（L4）+ 真桌面播放器
+### 3.4 根治 `ffmpeg`（`C → A`）+ `video-hw`（L4）+ 真桌面播放器
 - **`ffmpeg`（L4）**：彻底移除 `.UnsupportedAbi` 占位实现，通过 ABI 偏移表封装 `libavformat`/`libavcodec`/`libswscale`/`libswresample`，真机跑通 `.mp4`/`.mkv` 解复用与解码。
-- **`hwcodec`（L4 可选）**：薄封装 macOS VideoToolbox、Linux VAAPI、Android MediaCodec，统一实现 `media_player.VideoCodec` DIP Trait。
+- **`video-hw`（L4 可选）**：薄封装 macOS VideoToolbox、Linux VAAPI、NVENC、Android MediaCodec，统一实现 `media_player.VideoCodec` DIP Trait。
 - **三端播放器**：吃进主轴 5 的 `wgpu` + `window`（GPU 硬件 YUV 渲染）与 `miniaudio`（实时声卡输出）。
 
 ---
@@ -89,7 +91,7 @@ flowchart LR
 
 | 层次 | 模块 | 向下依赖 | 职责 |
 |---|---|---|---|
-| **L4 硬件/音画出口** | `ffmpeg`（根治）, `hwcodec`, `miniaudio`, `wgpu`, `window` | `dynload`, OS C API | 真实 H.264/H.265 硬/软解码、低延迟音频播放、GPU 纹理渲染 |
+| **L4 硬件/音画出口** | `ffmpeg`（根治）, `video-hw`, `miniaudio`, `wgpu`, `window` | `dynload`, OS C API | 真实 H.264/H.265 硬/软解码、低延迟音频播放、GPU 纹理渲染 |
 | **L3 媒体中枢与协议** | `iot-media-hub v0.2`, `gb28181`, `webrtc-lite`, `rtsp`, `lin-link` | `media`, `tls`, `gm`, `erasure`, `smart-mqtt`, `lin-s3`, `lin-redis` | 推拉流调度、RTP/RTMP/FLV 协议核、弱网 FEC、国标 SIP+PS、WHIP/WHEP RTC、录像归档 |
 | **L2 容器/编解码/播放核** | `media`, `video`, `media-player`, `audio`, `mp3`, `audio-mixer` | `bytes`, `net-pkt`, `tls`, `image` | MP4/TS/fMP4/PS 容器封装、编解码与 A/V 同步核心 |
 | **L1 纯核底座** | `net-pkt`, `erasure`, `bytes`, `xml`, `gm`, `asn1`, `lz4` | 0 外部依赖 | 校验和、RS FEC、XML（ONVIF/GB28181 Catalog）、国密认证 |

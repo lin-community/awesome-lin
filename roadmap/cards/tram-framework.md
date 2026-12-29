@@ -65,7 +65,7 @@
 
 - **反哺主轴 1（微服务云原生）**：直接验证 `db.ConnectionPool`、`migrate`、`service-kit`、`nacos`、`otel`、`lin-s3` 与 `cbor`/`webauthn` 在真实业务切片中的端到端组合体验；
 - **联动主轴 6（办公与报表）**：后台切片直接消费 `chart` + `svg` + `icons` + `report` + `xlsx` v0.2 实现企业报表与百万行导出，反推 `loom-ui` 表单/表格/权限组件迭代；
-- **联动主轴 2（虚拟化与部署）**：输出 `<6 MB` 零 libc 单二进制在 `lin-ctr`/`lin-vmm` MicroVM 中实测冷启与多租户隔离；
+- **联动主轴 2（虚拟化与部署）**：输出 `<6 MB` 零 libc 单二进制在 `oci-runtime`/`vmm` MicroVM 中实测冷启与多租户隔离；
 - **联动长尾孵化池**：真实驱动 `cbor`、`magic-mime`、`validator`、`job-queue`、`webhook`、`policy-auth`（三员分立/ABAC）由「按需孵化」毕业为 `A` 档。
 
 ## 6. 生产级 Gate 1–7 验收标准与开发者接入示例大纲

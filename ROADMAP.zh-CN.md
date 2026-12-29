@@ -4,6 +4,39 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 [English](ROADMAP.md) | 简体中文 | [生态清单](README.zh-CN.md) | [包索引](https://linlang-dev.github.io/packages/) | [贡献指南](CONTRIBUTING.md)
 
+## 路线图总览
+
+```mermaid
+flowchart LR
+    subgraph base["底座分层 (L0 → L3)"]
+        L0["L0 core/std"]
+        L1["L1 基础原语 (bytes/formats/crypto/compress)"]
+        L2["L2 核心引擎 (smart-socket/smart-http/tls/db/storage/gui-kit/vmm)"]
+        L3["L3 领域协议 (MQ/DB/云原生/工业/AI/办公)"]
+        L0 --> L1 --> L2 --> L3
+    end
+
+    subgraph active["L4 核心方向 (已本地建成 · 0.22.0 发布与真工具硬化)"]
+        D1["云原生 (edge/tram/bastion/lindb/lin-redis/lin-s3)"]
+        D2["OS/虚拟化 (lin-os/oci/vmm)"]
+        D3["工业物联网 (opcua/s7comm/energy/uds)"]
+        D4["音视频 (media-hub/gb28181/webrtc)"]
+        D5["游戏图形 (wgpu/window/raylib/sdl3)"]
+        D6["办公协同 (xlsx/docx/pptx/crdt/report)"]
+    end
+
+    subgraph planned["规划演进 (按需自下而上)"]
+        P2["L2 底座 (arrow/geo/tensor/orderbook)"]
+        P3["L3 引擎 (workflow/ledger/pcap/saml)"]
+        P4["L4 扩展系统 (lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu)"]
+        P2 --> P3 --> P4
+    end
+
+    L3 --> D1 & D2 & D3 & D4 & D5 & D6
+    L3 --> P2
+    D1 & D6 -.-> P4
+```
+
 ## 1. 自下而上生态分层总表
 
 依赖方向严格自上而下（`L4 → L3 → L2 → L1 → L0`），跨层扩展统一通过 Trait 注入。已退役旧仓不计入下表，独立系统与纯 Lin 库均以最终短命名列出。

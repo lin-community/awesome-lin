@@ -4,6 +4,39 @@ Bottom-up layer status and planned work across Lin community packages, standalon
 
 English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Index](https://linlang-dev.github.io/packages/) | [Contributing](CONTRIBUTING.md)
 
+## Roadmap Overview
+
+```mermaid
+flowchart LR
+    subgraph base["Foundation Layers (L0 → L3)"]
+        L0["L0 core/std"]
+        L1["L1 Primitives (bytes/formats/crypto/compress)"]
+        L2["L2 Engines (smart-socket/smart-http/tls/db/storage/gui-kit/vmm)"]
+        L3["L3 Protocols (MQ/DB/cloud/industrial/AI/office)"]
+        L0 --> L1 --> L2 --> L3
+    end
+
+    subgraph active["L4 Core Tracks (Built Locally · 0.22.0 Release & Live Hardening)"]
+        D1["Cloud (edge/tram/bastion/lindb/lin-redis/lin-s3)"]
+        D2["OS/Virt (lin-os/oci/vmm)"]
+        D3["Industrial IoT (opcua/s7comm/energy/uds)"]
+        D4["AV/RTC (media-hub/gb28181/webrtc)"]
+        D5["Games/GPU (wgpu/window/raylib/sdl3)"]
+        D6["Office/Collab (xlsx/docx/pptx/crdt/report)"]
+    end
+
+    subgraph planned["Planned Waves (Bottom-Up On Demand)"]
+        P2["L2 Base (arrow/geo/tensor/orderbook)"]
+        P3["L3 Engines (workflow/ledger/pcap/saml)"]
+        P4["L4 Systems (lin-olap/lin-tunnel/lin-mail/lin-drive/lin-emu)"]
+        P2 --> P3 --> P4
+    end
+
+    L3 --> D1 & D2 & D3 & D4 & D5 & D6
+    L3 --> P2
+    D1 & D6 -.-> P4
+```
+
 ## 1. Bottom-Up Ecosystem Layer Matrix
 
 Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cross-layer extensions injected via traits. Retired packages are excluded; standalone systems and pure-Lin libraries use their finalized short names.

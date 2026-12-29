@@ -153,7 +153,7 @@ Zero wheel reinvention — every new package and flagship builds upon 10 strictl
 | 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | Pillar 6 | `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` + GPU-accelerated `gui-kit` → open-source WPS/Office |
 | 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | Pillar 1 / All | Batch middleware upgrades: `kafka`/`mongo`/`k8s`/`s3`/`llm` (native TLS, zero `curl`)/`agent`/`git`/`db`/`orm` |
 | 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | All Wave 0 | Clear weak packages (`sysinfo`/`ansi`/`ffmpeg`, etc.) + L1 upgrades (`zip` ZIP64, `csv`/`uuid`/`semver`/`ulid`) |
-| 19 | [lin-on-rails-framework.md](roadmap/cards/lin-on-rails-framework.md) | Pillar 1 / All | New `lin-rails` full-stack framework (vertical slices + `@Embed` rolling migrations + dual views + `starter`/`pro`/`gov-pqc`) |
+| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | Pillar 1 / All | New `tram` full-stack framework (vertical slices + `@Embed` rolling migrations + dual views + `starter`/`pro`/`gov-pqc`) |
 
 ---
 

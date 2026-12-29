@@ -151,7 +151,7 @@ flowchart LR
 | 16 | [office-docx-pptx-crdt-diagram.md](roadmap/cards/office-docx-pptx-crdt-diagram.md) | 主轴 6 | `docx`/`pptx`/`crdt`/`diagram-kit`/`ime-core` + `gui-kit` GPU 桌面化 → 开源 WPS/Office |
 | 17 | [middleware-b-to-a-batch.md](roadmap/cards/middleware-b-to-a-batch.md) | 主轴 1 / 全轴 | 批量升级关键中间件：`kafka`/`mongo`/`k8s`/`s3`/`llm`(去 `curl` 换原生 TLS)/`agent`/`git`/`db`/`orm` |
 | 18 | [c-tier-clearance-and-l1-b-upgrade.md](roadmap/cards/c-tier-clearance-and-l1-b-upgrade.md) | 全轴 Wave 0 | 彻底清零生态短板仓（`sysinfo`/`ansi`/`ffmpeg` 等）+ L1 压缩/数据基础库（`zip` ZIP64、`csv`/`uuid`/`semver`/`ulid`）升级 |
-| 19 | [lin-on-rails-framework.md](roadmap/cards/lin-on-rails-framework.md) | 主轴 1 / 全轴 | 新建 `lin-rails` 全栈框架（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc`） |
+| 19 | [tram-framework.md](roadmap/cards/tram-framework.md) | 主轴 1 / 全轴 | 新建 `tram` 全栈框架（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc`） |
 
 ---
 

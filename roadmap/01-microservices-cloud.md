@@ -80,7 +80,7 @@ flowchart LR
 | **认证/观测/CBOR** | [auth-otel-cbor-stack.md](cards/auth-otel-cbor-stack.md) | `otel` OTLP/gRPC + Logs、独立 L1 `cbor` 解绑 `webauthn`、2FA/Passkey/OIDC 一站式打通 |
 | **下一代传输协议** | [quic-and-http3.md](cards/quic-and-http3.md) | 纯 Lin RFC 9000–9114 `quic` + HTTP/3（QPACK/0-RTT/连接迁移），反哺 `lin-edge` 与主轴 4 |
 | **中间件 B→A 批升** | [middleware-b-to-a-batch.md](cards/middleware-b-to-a-batch.md) | `kafka`/`mongo`/`k8s`/`s3`/`llm`/`agent`/`git`/`db`/`orm` 批量补齐生产短板 |
-| **全栈 Web 框架** | [lin-on-rails-framework.md](cards/lin-on-rails-framework.md) | `lin-rails`（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc` + 9 大护栏） |
+| **全栈 Web 框架** | [tram-framework.md](cards/tram-framework.md) | `tram`（AI-Native 纵向切片 + `@Embed` 滚动迁移 + 双模视图 + `starter`/`pro`/`gov-pqc` + 9 大护栏） |
 
 ---
 

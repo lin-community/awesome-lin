@@ -1,21 +1,21 @@
 [← 返回总蓝图](../../ROADMAP.zh-CN.md) · [English](../../ROADMAP.md) · [← 主轴 1](../01-microservices-cloud.md)
 
-# 设计卡 19：`lin-rails`（AI-Native 全栈 Web 框架 + 等保三级/国密/反量子 + `@Embed` 滚动迁移）
+# 设计卡 19：`tram`（AI-Native 全栈 Web 框架 + 等保三级/国密/反量子 + `@Embed` 滚动迁移）
 
 ## 1. 定位、LV 层级与目标定级
 
 | 维度 | 内容 |
 | :--- | :--- |
-| **包名 / 定位** | **`lin-rails`**（CLI 简称 `rail`）——对标 Ruby on Rails / Laravel / Django / Loco.rs / Phoenix 的 Lin 生态旗舰全栈应用框架 |
+| **包名 / 定位** | **`tram`**（CLI 同名 `tram`）——对标 Ruby on Rails / Laravel / Django / Loco.rs / Phoenix 的 Lin 生态旗舰全栈应用框架 |
 | **LV 层级** | **L4（全栈应用框架 / 脚手架系统）**（底层复用的 `migrate` 为 L3，`db` 连接池与 `loom-ui`/`service-kit` 为 L2，`cbor` 为 L1） |
 | **当前定级 → 目标定级** | **待新建** → **`S · 很强`**（开箱 10 分钟交付可上线的单二进制全栈系统，且原生支持 AI 协作与国内等保/密评/后量子演进） |
 | **核心差异化** | ① **纵向切片（Vertical Slice）架构**，AI 与人类零上下文爆炸；② **原生 `@Embed` 零 GC 滚动迁移**；③ **双模视图（`.html` 模板 + `loom-ui` 类型安全后台）**；④ **三档渐进 `[features]` 预设**（`starter` / `pro` / `gov-pqc`）；⑤ **9 大生产级工程护栏内置** |
 
 ## 2. 硬核竞品三维对比表
 
-| 维度 | `lin-rails`（目标态） | Ruby on Rails 8 / Django 5 | Laravel 11 | Loco.rs (Rust) / Phoenix (Elixir) |
+| 维度 | `tram`（目标态） | Ruby on Rails 8 / Django 5 | Laravel 11 | Loco.rs (Rust) / Phoenix (Elixir) |
 | :--- | :--- | :--- | :--- | :--- |
-| **功能覆盖** | 纵向切片 CRUD + RBAC/审计 + `@Embed` 滚动迁移 + 双模视图 + Outbox/幂等 + 可选 `gov-pqc`（国密/反量子/三员分立）+ AI `rail introspect --json` | 全家桶极成熟（ORM/迁移/模板/后台/队列），但缺原生等保/国密/PQC 与静态单文件嵌入 | 生态插件极丰富（Eloquent/Blade/Livewire/Horizon），偏重 PHP 运行时与外部服务 | Loco.rs 强单二进制但前端/迁移/等保较简；Phoenix LiveView 并发强但依赖 BEAM VM |
+| **功能覆盖** | 纵向切片 CRUD + RBAC/审计 + `@Embed` 滚动迁移 + 双模视图 + Outbox/幂等 + 可选 `gov-pqc`（国密/反量子/三员分立）+ AI `tram introspect --json` | 全家桶极成熟（ORM/迁移/模板/后台/队列），但缺原生等保/国密/PQC 与静态单文件嵌入 | 生态插件极丰富（Eloquent/Blade/Livewire/Horizon），偏重 PHP 运行时与外部服务 | Loco.rs 强单二进制但前端/迁移/等保较简；Phoenix LiveView 并发强但依赖 BEAM VM |
 | **性能吞吐与延迟** | 单核静态 ELF64，`~5 ms` 冷启、高并发 HTTP/1.1+H2、零 JIT 抖动、编译期 `.rodata` 静态资源与 SQL | 解释型运行时冷启数百 ms–秒级，内存高；高并发需多进程 Worker | PHP-FPM/Octane 依赖常驻 Swoole/RoadRunner，调优成本较高 | Loco.rs 吞吐强但编译慢；Phoenix 软实时强但单包体与 VM 占用高于零 libc ELF |
 | **体积与内存 RSS** | **`2–6 MB` 零 libc 静态单二进制**，空闲 RSS **`~5–12 MiB`**（`starter` 档零外部中间件直跑） | 容器镜像 `200–800 MB`，单进程常驻 `100–400 MB` | 容器镜像 `150–500 MB`，常驻 `80–250 MB` | Loco.rs `15–40 MB`；Phoenix Release `40–100 MB`（含 ERTS） |
 
@@ -23,11 +23,12 @@
 
 ### 3.1 核心必保（零样子货）
 
-1. **AI-Native 纵向切片架构**：统一目录 `app/modules/<name>/{schema,policy,service,handlers,jobs,*_test}.lin`，避免水平 MVC 跨 6 个目录来回跳转；内置 **`rail introspect --json`**（导出路由/Schema/策略/任务清单供 AI 零猜读写）、自动生成/更新 **`AGENTS.md`**、**`rail check --strict`**（一键校验权限漏挂、N+1、危险 DDL、配置缺失）。
-2. **`@Embed("migrations/**/*.sql")` 零 GC 滚动迁移**（基于 L3 `migrate`）：编译期将 SQL 打入 `.rodata` `core.embed.Fs`；运行时强制 **Advisory Lock 分布式锁 + SHA-256 Checksum 防篡改 + Dirty 状态自锁**；**`rail db check-rolling`** 静态阻断 `DROP/RENAME/ALTER TYPE/无 DEFAULT 的 NOT NULL/PG 非 CONCURRENTLY 建索引` 等破坏双版本滚动发布的危险 DDL。
+1. **AI-Native 纵向切片架构**：统一目录 `app/modules/<name>/{schema,policy,service,handlers,jobs,*_test}.lin`，避免水平 MVC 跨 6 个目录来回跳转；内置 **`tram introspect --json`**（导出路由/Schema/策略/任务清单供 AI 零猜读写）、自动生成/更新 **`AGENTS.md`**、**`tram check --strict`**（一键校验权限漏挂、N+1、危险 DDL、配置缺失）。
+2. **`@Embed("migrations/**/*.sql")` 零 GC 滚动迁移**（基于 L3 `migrate`）：编译期将 SQL 打入 `.rodata` `core.embed.Fs`；运行时强制 **Advisory Lock 分布式锁 + SHA-256 Checksum 防篡改 + Dirty 状态自锁**；**`tram db check-rolling`** 静态阻断 `DROP/RENAME/ALTER TYPE/无 DEFAULT 的 NOT NULL/PG 非 CONCURRENTLY 建索引` 等破坏双版本滚动发布的危险 DDL。
 3. **双模视图体系**：
-   - **模式 A（内容/SSR 门户）**：独立 `.html` 模板经 **`@Embed("views/**/*.html")`** 嵌入，复用 `grove.tmpl` 支持母版继承、局部块与自动 HTML 转义；
-   - **模式 B（类型安全后台/工作台）**：复用 **`loom-ui`**（Lin Cyan 暗/亮双主题、防 XSS/安全 URL）+ `chart`/`xlsx`/`report` 一键 BI 导出。
+   - **模式 A（内容/SSR 门户）**：独立 `.html` 模板经 **`@Embed("views/**/*.html")`** 嵌入，复用 `grove.tmpl` 支持母版继承、局部块与自动 HTML 转义；默认采用 **Mobile-First 响应式布局与 PWA viewport**（H5/企微/钉钉零 Node.js 直用）；
+   - **模式 B（类型安全后台/工作台）**：复用 **`loom-ui`**（Lin Cyan 暗/亮双主题、响应式移动端友好、防 XSS/安全 URL）+ `chart`/`xlsx`/`report` 一键 BI 导出；
+   - **移动端 / UniApp / Taro / 小程序一等支持**：双轨鉴权（浏览器 `HttpOnly + SameSite=Lax/Strict` Cookie + CSRF；App/小程序 `Authorization: Bearer` + `/api/v1/auth/refresh` 旋转）、小程序 WS/SSE 一次性短时 Ticket 鉴权、`multipart/form-data`（`uni.uploadFile`/`Taro.uploadFile` + `magic-mime`）、游标分页（`cursor` + `limit`）、`X-Platform`/`X-Client-Version` 审计元数据与 `/api/v1/meta/client`；内置 **`tram sdk gen --lang ts [--adapter fetch|uni|taro]`** 输出 2 份零依赖 TS 文件（`types.ts` + `client.ts`）与可选 ~20 行薄适配器（完整 UniApp/Taro/Vue/React Starter 独立存放于官网模板仓，不打入默认 `tram new`）。
 4. **三档渐进 `[features]` 预设**：
    - **`starter`**（默认）：单二进制 + 单库 CRUD + 审计日志，**四库无痛切换**（`lindb` / `postgres` / `mysql` / `sqlite`，复用 `db.ConnectionPool`）；
    - **`pro`**（按需勾选）：`redis`（缓存/分布式锁）、`s3`（对象存储）、`otel`（链路追踪）、`ck`（ClickHouse 分析）、`jobs`（异步任务）、`nacos`（服务发现/配置中心）；
@@ -43,7 +44,7 @@
 
 ## 4. L4 → L3 → L2 → L1 向下依赖树与 DIP Trait 契约
 
-- **L4（本框架与 CLI）**：`lin-rails`（`rail`）
+- **L4（本框架与 CLI）**：`tram`（`tram`）
 - **L3（按档位组合复用，严禁 L1/L2 反向依赖）**：
   - 核心：`migrate`（`@Embed` 滚动迁移）、`config`（Fail-Fast 多源热重载）、`auth-extra`（TOTP 2FA）、`jwt`、`prometheus`
   - `pro` 可选：`redis`、`s3`、`otel`、`nacos`/`etcd`、`clickhouse`、`job-queue`、`webhook`、`magic-mime`（L1）
@@ -64,11 +65,11 @@
 - **Gate 1–2（卫生与安全）**：`fmt --check .`、UTF-8 无 BOM + LF、零本机绝对路径、零硬编码密钥、RFC 9457 错误不泄堆栈、`magic-mime` 阻断伪造扩展名、Dev Toolbar 生产默认关闭、三员分立互斥测试；
 - **Gate 3–4（差分与跨目标）**：`test --no-cache` ×4（`none`/`size`/`speed`/`--race`）全绿；`native` + `x86_64-linux` `--no-libc` 零告警；`migrate` 纯核过 `wasm32-wasi`/`js-none`；
 - **Gate 5（`@Bench`）**：`BenchStarterCrudJson`、`BenchHtmlTemplateRender`、`BenchLoomUiAdminPage`、`BenchOutboxAndIdempotency`、`BenchGovPqcTlsHandshake`；
-- **Gate 6（零停机迁移演练）**：`rail db check-rolling` 阻断 5 类危险 DDL；模拟旧版/新版双进程在线滚动迁移 + `ChecksumMismatch` 拦截 + `DirtyDatabase` 自锁与 `ForceClean`；
+- **Gate 6（零停机迁移演练）**：`tram db check-rolling` 阻断 5 类危险 DDL；模拟旧版/新版双进程在线滚动迁移 + `ChecksumMismatch` 拦截 + `DirtyDatabase` 自锁与 `ForceClean`；
 - **Gate 7（真实外部互操作）**：`curl`/`wrk` 压测 + 真 `lindb`/`postgres`/`mysql`/`sqlite` 四库切换跑通同一业务切片；`gov-pqc` 档用 `openssl` 验证 TLCP / `X25519MLKEM768` + 浏览器 Passkey（`webauthn`+`cbor`）注册/登录闭环。
 
 **开发者 10 分钟接入大纲**：
-1. `rail new my-app --preset starter --db lindb` → 生成 `app/modules/users/` 与 `AGENTS.md`；
-2. `rail g slice orders --fields id:u64,amount:decimal,status:str` → 自动生成 `schema`/`policy`/`service`/`handlers`/`jobs`/`orders_test.lin` 与 `migrations/0002_orders.up.sql`；
-3. `rail db check-rolling && rail introspect --json` → 校验滚动安全并输出机器可读契约；
-4. `rail run`（内置 Dev Toolbar）→ 切换 `--features gov-pqc` 一键启用三员分立 + 2FA/Passkey + 国密 TLCP + 抗量子混合协商。
+1. `tram new my-app --preset starter --db lindb` → 生成 `app/modules/users/` 与 `AGENTS.md`；
+2. `tram g slice orders --fields id:u64,amount:decimal,status:str` → 自动生成 `schema`/`policy`/`service`/`handlers`/`jobs`/`orders_test.lin` 与 `migrations/0002_orders.up.sql`；
+3. `tram db check-rolling && tram introspect --json` → 校验滚动安全并输出机器可读契约；
+4. `tram run`（内置 Dev Toolbar）→ 切换 `--features gov-pqc` 一键启用三员分立 + 2FA/Passkey + 国密 TLCP + 抗量子混合协商。

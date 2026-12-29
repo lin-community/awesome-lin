@@ -35,9 +35,9 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 | Category | Available | Planned |
 | :--- | :--- | :--- |
 | Transport and Connections | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | — |
-| Storage and Data | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt` | `arrow`, `orderbook` |
-| Graphics, Font, and GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime` | `geo` |
-| 3D, Physics, and Compute | `gltf`, `render3d`, `physics2d`, `physics3d` | `tensor`, `pointcloud` |
+| Storage and Data | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt`, `arrow`, `orderbook` | — |
+| Graphics, Font, and GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime`, `geo` | — |
+| 3D, Physics, and Compute | `gltf`, `render3d`, `physics2d`, `physics3d`, `tensor`, `pointcloud` | — |
 | Audio and Video Core | `audio`, `audio-mixer`, `mp3`, `media`, `video`, `player` | — |
 | Bare-Metal, Kernel, and Locale | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | — |
 | Web and Mobile Bridges | `web`, `loom`, `loom-ui`, `grove`, `android-bridge`, `ios-bridge`, `ohos-bridge` | — |
@@ -88,9 +88,9 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 ## 2. Near-Term Priorities
 
-- All 237 active `lin-community/*` packages are now published on `linlang-dev/packages` for `Lin 0.22.0-rc.1` in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
+- All 242 active `lin-community/*` packages are now published on `linlang-dev/packages` for `Lin 0.22.0-rc.1` in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
 - Expand live interoperability testing against external tools and runtimes (`curl`, `psql`, `redis-cli`, `aws-cli`, `ffmpeg`, LibreOffice, QEMU/KVM/HVF, live GPU/window backends, and hardware peripherals).
-- Implement planned additions strictly bottom-up (`L2 → L3 → L4`), stabilizing columnar, spatial, tensor, and matching-engine contracts before building upper-layer protocols and standalone systems.
+- Implement remaining planned additions strictly bottom-up (`L3 → L4`), building upper-layer protocols and standalone systems on top of the completed L2 foundations.
 - Keep three distinct repository tracks cleanly separated — libraries, standalone systems, and showcases — with strict acyclic downward dependencies.
 - Build a unified documentation portal powered by `ssg` to host ecosystem layer indexes, API docs, and runnable examples.
 

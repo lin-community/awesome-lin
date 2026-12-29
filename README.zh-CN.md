@@ -44,13 +44,13 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`lint`、`audit`、`fix`、`spec`、`semver-check`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、`intellij-lin`、DWARF 调试与 VS Code 插件 | — |
 | [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（26 个纯 Lin 模块）、`web-kit`、`tram`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、`loom-ui`（响应式 Web UI 组件库）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
-| [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`、`barcode`、`gltf`、`render3d`、`physics3d`、`media`、`video`（VP8 与 H.264 解析）、`player`、`rtsp`、`gb28181`、`media-hub`、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`、`mp3`、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`、`ffmpeg`、`video-hw`、`godot`、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码器（H.264/VP9/AV1） |
+| [**游戏、图形与音频**](#游戏图形与音频) | 🟢 可用 | `--shared`/`--static`、零 JIT `.lbc` 热更、`std.ffi`、`std.gen`、`vecmath`、`draw2d`、`image`、`barcode`、`geo`、`gltf`、`render3d`、`physics3d`、`pointcloud`、`media`、`video`（VP8 与 H.264 解析）、`player`、`rtsp`、`gb28181`、`media-hub`、`ecs`、`physics2d`、`pathfinding`、`noise`、`tilemap`、`anim`、`input`、`replay`、`audio`、`mp3`、`audio-mixer`、`raylib`、`sdl3`、`wgpu`、`gfx-ffi`、`ffmpeg`、`video-hw`、`godot`、`webp`、`jpeg`、`openal`、`miniaudio`（见 `Parcel Shift`、`苔光防线`） | 纯 Lin 视频编解码器（H.264/VP9/AV1） |
 | [**嵌入式、物联网与裸机**](#嵌入式物联网与裸机) | 🟢 可用 | `bare` 模式、`core.*`、RV32/64 与 Cortex-M 固件、`draw2d`（`@NoGC`）、`mcu-hal`、`fs-bare`、`net-bare`、`rtos`、`vmm`、`kvm`/`hvf`（FFI）、`lin-os`、`mqtt`、`coap`、`modbus`、`can`、`opcua`、`s7comm`、`energy`、`nmea`、`uds`、`iso7816`、`pcsc`/`serial`/`ble`（FFI）、`tsdb-ring`（见 `edge-aiot-replay`、`LinScope`） | 纯 Lin BLE / 传感器驱动 |
 | [**安全与密码学**](#安全与密码学) | 🟢 可用 | 内置 `std.crypto`/`std.tls`/`std.hash`、`jwt`、`oauth2`、`auth-extra`、`authz`、`ldap`、`captcha`、`webauthn`、`argon2`、`keyring`、`asn1`、`rsa`、`gm`、`tlcp`、`pqc`、`tls`、`acme`、`bastion`（零信任堡垒机） | 第三方密码审计、HSM/PKCS#11 |
 | [**云原生与分布式系统**](#云原生与分布式系统) | 🟢 可用 | 零 libc `FROM scratch` Linux 单文件、M:N 并发、`std.log`、`prometheus`、`otel`、`nats`、`kafka`、`amqp`、`queue`、`cache`、`resilience`、`cron`、`smtp`、`imap`、`dns`、`ssh`、`raft`、`service`、`flags`、`erasure`、`net-pkt`、`oci`、`etcd`、`nacos`、`k8s`、`aws`、`fsnotify`、`supervisor`、`cmdkit`、`sysinfo`、`protobuf`、`grpc` | — |
 | [**移动应用开发**](#移动应用开发) | 🟡 早期 | 零 NDK/Xcode 直出 Android（16KB `.so`）、OHOS、iOS 与模拟器（`.a`/`.dylib`）、`bridge-core`、`android-bridge`（JNI/Kotlin）、`ios-bridge`（Swift/XCFramework）、`ohos-bridge`（ArkTS/NAPI）生成器与起始模板（见 `secure-core-multiplatform`） | 移动端 UI 绑定 / 应用示例 |
 | [**桌面应用与 GUI**](#桌面应用与-gui) | 🟡 早期 | 原生可执行文件、C FFI 宿主互操作、`grove.webview`、`grove-webview`（FFI 原生 WebView）、`window`（FFI）、`glfw`、`dialogs`、`gui`、`gui-kit`、`ime`、`svg`、`icons`、`diagram`、`font`、`text`（见 `local-ai-desk`、`星际打字员`） | 纯 Lin 原生窗口后端、复杂文本塑形 |
-| [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟢 可用 | `core.math`、`decimal`（BigInt 与 Decimal）、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`dataframe`（DataFrame/Series、CSV/NDJSON、Parquet Pro）、`chart`（SVG/PNG 图表）、`report`（声明式 BI 报表引擎）、`tiktoken`（BPE 分词器）、`vec-index`（Flat/HNSW/SQ8 RAG）、`expr`（安全规则引擎）、`mcp`（MCP SDK）、`agent`（AI Agent 编排）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | GPU 张量加速 |
+| [**数据、AI 与科学计算**](#数据ai-与科学计算) | 🟢 可用 | `core.math`、`decimal`（BigInt 与 Decimal）、`orderbook`（确定性 L2/L3 撮合引擎）、`linalg`（向量/矩阵/张量、LU/QR/Cholesky/特征值）、`tensor`（步长 N 维张量、GEMM、Safetensors/NPY）、`dataframe`（DataFrame/Series、CSV/NDJSON、Parquet Pro）、`arrow`（列式 IPC 与计算内核）、`chart`（SVG/PNG 图表）、`report`（声明式 BI 报表引擎）、`tiktoken`（BPE 分词器）、`vec-index`（Flat/HNSW/SQ8 RAG）、`expr`（安全规则引擎）、`mcp`（MCP SDK）、`agent`（AI Agent 编排）、`csv`、`std.json`、`std.rand`、`llm`（OpenAI 兼容客户端）、`llama`（`llama.cpp`）、`onnxruntime` | GPU 张量加速 |
 | [**数据库与存储**](#数据库与存储) | 🟢 可用 | `db`、`orm`、`storage`、`migrate`、`crdt`、`postgres`、`mysql`、`mongo`、`sqlite`（FFI）、`duckdb`（FFI）、`kv`、`lindb`、`sql-builder`、`redis`、`lin-redis`、`memcached`、`clickhouse`、`search`、`s3`、`lin-s3` | 纯 Lin DuckDB 客户端 |
 
 **图例**
@@ -78,8 +78,8 @@ L1  准标准纯底层（零/极简依赖、纯 Lin、优先 @NoGC、API 对齐 
 
 L2  核心引擎与统一抽象层（L3 唯一稳定依赖面，下层可热插拔 纯Lin / std / FFI）
     • 连接与传输引擎：smart-socket, smart-http, tls, tlcp, ws, grpc (HTTP/2), quic, rudp, smux, lin-link, webrtc
-    • 数据存储门面：storage, db (DbDriver 契约), sql-builder, orm, kv, vec-index, dataframe, crdt
-    • 多媒体/图形/UI 门面：image (ImageCodec 契约), audio (AudioCodec 契约), audio-mixer, media, mp3, video, player, draw2d, font, text, gui, gui-kit, svg, icons, diagram, ime, gltf, render3d, physics2d, physics3d
+    • 数据存储门面：storage, db (DbDriver 契约), sql-builder, orm, kv, vec-index, dataframe, crdt, arrow, orderbook
+    • 多媒体/图形/UI 门面：image (ImageCodec 契约), audio (AudioCodec 契约), audio-mixer, media, mp3, video, player, draw2d, font, text, gui, gui-kit, svg, icons, diagram, ime, geo, gltf, render3d, physics2d, physics3d, tensor, pointcloud
     • 裸机内核与语言：fs-bare, net-bare, rtos, vmm, i18n, pinyin
     • 前端与端侧桥接：web -> loom; loom-ui, ios-bridge, android-bridge, ohos-bridge (实现 bridge-core)
     • 开箱扩展套件：grove
@@ -329,11 +329,13 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - **`std.hot`** `(std)` — 零 JIT `.lbc` 混合热更新运行时钩子（`LoadPatch`、`OnReload`、`RevertAll`）。
 - **`std.ffi`** `(std)` — C ABI 互操作、`@Extern`、`@Export`、`@ReprC` 与 `GcHandle`。
 - [lin-community/vecmath](https://github.com/lin-community/vecmath) `(pkg)` — 纯 Lin 实现的 2D/3D/4D 向量、3x3/4x4 变换矩阵、四元数与包围盒几何数学库。`lin add lin-community/vecmath`
+- [lin-community/geo](https://github.com/lin-community/geo) `(pkg)` — 纯 Lin GIS 几何模型、WGS84 大地测量、计算几何算法、WKT/GeoJSON/WKB 编解码与 STR R-Tree 空间索引库。`lin add lin-community/geo`
 - [lin-community/image](https://github.com/lin-community/image) `(pkg)` — 纯 Lin 多格式图像编解码库（PNG、基线 JPEG 与无损 WebP VP8L）及 RGBA8 像素缓冲处理。`lin add lin-community/image`
 - [lin-community/barcode](https://github.com/lin-community/barcode) `(pkg)` — 零依赖纯 Lin ZXing 级二维码（V1-40）与 1D 条码（EAN/UPC/Code128/GS1-128/Code39/Code93/ITF/Codabar）编解码引擎，含 SIMD 自适应二值化、透视畸变定位纠错、业务载荷协议与安全 SVG/ASCII/RGBA 渲染器。`lin add lin-community/barcode`
 - [lin-community/gltf](https://github.com/lin-community/gltf) `(pkg)` — 纯 Lin 实现的 glTF 2.0 / GLB 加载器，内置安全上限、访问器解码、节点变换、材质纹理、骨骼蒙皮、关键帧动画、相机与 GPU 无关输出。`lin add lin-community/gltf`
 - [lin-community/render3d](https://github.com/lin-community/render3d) `(pkg)` — 纯 Lin 3D 场景图、glTF 蒙皮、BVH 射线拾取、2x2 Quad SIMD 软件光栅化器与 LWG3 WebGPU 二进制命令流编码器。`lin add lin-community/render3d`
 - [lin-community/physics3d](https://github.com/lin-community/physics3d) `(pkg)` — 纯 Lin 确定性 3D 刚体物理引擎：动态 SAH BVH 宽相、GJK+EPA 凸体窄相、4 点接触流形裁剪、`@NoGC` SoA 顺序冲量求解器、睡眠岛与空间查询。`lin add lin-community/physics3d`
+- [lin-community/pointcloud](https://github.com/lin-community/pointcloud) `(pkg)` — 纯 Lin 3D 点云处理库，内置 KD-Tree/Octree 空间索引、体素降采样、统计离群点去除、Jacobi 法线估计、RANSAC 平面拟合及 PLY/PCD/LAS 编解码器。`lin add lin-community/pointcloud`
 - [lin-community/media](https://github.com/lin-community/media) `(pkg)` — 纯 Lin 无 IO 媒体容器解复用/复用库（MP4、WebM、FLV、MPEG-TS、GIF、APNG），内置 SIMD 色彩空间互转（YUV420p/NV12/RGBA）与像素滤镜链。`lin add lin-community/media`
 - [lin-community/video](https://github.com/lin-community/video) `(pkg)` — 纯 Lin 零依赖视频编解码核心：IVF/Y4M/MJPEG、BT.601/709 YUV420p/RGBA 互转、RFC 6386 VP8 I/P 帧运动补偿编解码与 H.264 Annex-B NAL/SPS/PPS/Slice 解析器。`lin add lin-community/video`
 - [lin-community/player](https://github.com/lin-community/player) `(pkg)` — 纯 Lin 零依赖跨端音视频播放器核，定义 `VideoCodec`/`AudioCodec` 依赖倒置 Trait，内置音频主时钟音画同步、YUV420 转 RGBA8888、三段 EQ 与 LRC 歌词同步。`lin add lin-community/player`
@@ -408,8 +410,11 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 ### 已有
 
 - [lin-community/linalg](https://github.com/lin-community/linalg) `(pkg)` — 纯 Lin 实现的稠密向量、矩阵与多维张量线性代数库，支持 LU/QR/Cholesky 分解、线性方程组求解、最小二乘与特征值计算。`lin add lin-community/linalg`
+- [lin-community/tensor](https://github.com/lin-community/tensor) `(pkg)` — 纯 Lin 步长 N 维张量库，提供缓存分块 GEMM、神经网络算子与 Safetensors/NPY 编解码器。`lin add lin-community/tensor`
 - [lin-community/decimal](https://github.com/lin-community/decimal) `(pkg)` — 纯 Lin 零依赖任意精度 `BigInt` 与金融级 `Decimal` 算术库。`lin add lin-community/decimal`
+- [lin-community/orderbook](https://github.com/lin-community/orderbook) `(pkg)` — 纯 Lin 确定性整数 tick L2/L3 金融撮合引擎核心：价格-时间优先、GTC/IOC/FOK/PostOnly、防自成交（STP）、O(1) 撤单/改单、深度与 VWAP 冲击估算，以及二进制快照与事件日志确定性回放。`lin add lin-community/orderbook`
 - [lin-community/dataframe](https://github.com/lin-community/dataframe) `(pkg)` — 纯 Lin 实现的列式 `DataFrame`/`Series`、CSV/NDJSON 编解码器与 Apache Parquet Pro 读写库（`RLE_DICTIONARY`、`DATA_PAGE_V2`、RowGroup 统计与谓词下推、Snappy/Gzip/Zstd/LZ4_RAW）。`lin add lin-community/dataframe`
+- [lin-community/arrow](https://github.com/lin-community/arrow) `(pkg)` — 纯 Lin Apache Arrow 列式内存格式、零拷贝缓冲区与空值位图、强类型及嵌套数组、`RecordBatch`、Arrow IPC 流/文件编解码与向量化计算内核。`lin add lin-community/arrow`
 - [lin-community/chart](https://github.com/lin-community/chart) `(pkg)` — 纯 Lin 数据图表渲染库，支持矢量 SVG 与抗锯齿 PNG 双后端、折线/柱状/面积/散点/饼图、Nice-Number 自动刻度及三套现代主题。`lin add lin-community/chart`
 - [lin-community/tiktoken](https://github.com/lin-community/tiktoken) `(pkg)` — 纯 Lin 实现的 O(N log N) BPE 分词器，兼容 OpenAI `cl100k_base` 与 `o200k_base`。`lin add lin-community/tiktoken`
 - [lin-community/vec-index](https://github.com/lin-community/vec-index) `(pkg)` — 纯 Lin 嵌入式向量检索引擎，支持 Flat 精确检索、HNSW 图索引、SQ8 标量量化、元数据过滤与 CRC32 快照持久化。`lin add lin-community/vec-index`

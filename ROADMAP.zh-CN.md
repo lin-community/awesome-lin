@@ -35,9 +35,9 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 | 分类 | 已有 | 计划中 |
 | :--- | :--- | :--- |
 | 传输与连接 | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | — |
-| 存储与数据 | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt` | `arrow`, `orderbook` |
-| 图形、字体与 GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime` | `geo` |
-| 3D、物理与计算 | `gltf`, `render3d`, `physics2d`, `physics3d` | `tensor`, `pointcloud` |
+| 存储与数据 | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt`, `arrow`, `orderbook` | — |
+| 图形、字体与 GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime`, `geo` | — |
+| 3D、物理与计算 | `gltf`, `render3d`, `physics2d`, `physics3d`, `tensor`, `pointcloud` | — |
 | 音视频核心 | `audio`, `audio-mixer`, `mp3`, `media`, `video`, `player` | — |
 | 裸机内核与语言 | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | — |
 | Web 与多端桥接 | `web`, `loom`, `loom-ui`, `grove`, `android-bridge`, `ios-bridge`, `ohos-bridge` | — |
@@ -88,9 +88,9 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 ## 2. 近期工作重点
 
-- 全部 237 个活跃 `lin-community/*` 包已基于 `Lin 0.22.0-rc.1` 按依赖拓扑顺序发布并上架 `linlang-dev/packages`（先发底层 `dynload` 与基础库，再发上层协议与独立系统）；待 `Lin 0.22.0` 正式版发布后完成兼容性复验。
+- 全部 242 个活跃 `lin-community/*` 包已基于 `Lin 0.22.0-rc.1` 按依赖拓扑顺序发布并上架 `linlang-dev/packages`（先发底层 `dynload` 与基础库，再发上层协议与独立系统）；待 `Lin 0.22.0` 正式版发布后完成兼容性复验。
 - 补齐真实外部工具与运行环境互操作验证（`curl`、`psql`、`redis-cli`、`aws-cli`、`ffmpeg`、LibreOffice、QEMU/KVM/HVF、真实 GPU/窗口后端与硬件外设）。
-- 按 `L2 → L3 → L4` 顺序推进待建方向，先冻结列式、空间、张量与撮合等底层契约，再推进上层协议与独立系统。
+- 按 `L3 → L4` 顺序推进待建方向，基于已全部完成的 L2 核心契约构建上层协议与独立系统。
 - 落实三轨仓库分工约定：独立基础库、独立系统与 Showcase 职责分离，不混合发布边界，跨层依赖保持严格单向无环。
 - 基于 `ssg` 建设统一文档门户，集中托管生态分层索引、API 参考文档与示例说明。
 

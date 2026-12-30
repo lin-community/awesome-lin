@@ -173,6 +173,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/intellij-lin](https://github.com/lin-community/intellij-lin) `(tool)` — JetBrains IDE 的 Lin 与 Lin Spec（`.lins`）语言插件（原生语法与语法糖高亮、基于 LSP4IJ 的 `lin lsp` 集成、`lin.toml`/`import`/`@Embed`/`prelude` 跳转、已使用/未使用与 `var` 可变变量区分以及 Gutter 运行/测试/`lin spec verify` 入口）。
 - [lin-community/lin-audit](https://github.com/lin-community/lin-audit) `(pkg, tool)` — 纯 Lin 工作区清单、纯 Lin 边界、密钥泄漏与行为差分（`diff`）审计工具（支持 JSON/SARIF 输出）。`lin install lin-community/lin-audit`
 - [lin-community/cdp](https://github.com/lin-community/cdp) `(pkg)` — 纯 Lin Chrome DevTools Protocol（CDP）客户端，支持环回 HTTP Target 发现与 WebSocket JSON-RPC 通信。`lin add lin-community/cdp`
+- [lin-community/oakbox](https://github.com/lin-community/oakbox) `(pkg, tool)` — 100% 纯 Lin 确定性验证沙盒：BLAKE3+SHA-256 世界快照、零 FFI SQLite3+WAL 与 `bplist00` 差分、HTTP/TCP 故障代理、差分缩减与二分、19 工具 stdio MCP Server、`oakbox.toml` 编排、出站 Mesh 与[官方站点](https://lin-community.github.io/oakbox/)。`lin install lin-community/oakbox`
 
 ---
 

@@ -173,6 +173,7 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 - [lin-community/intellij-lin](https://github.com/lin-community/intellij-lin) `(tool)` — JetBrains IDE plugin for Lin and Lin Spec (`.lins`) (native syntax/sugar highlighting, `lin lsp` via LSP4IJ, `lin.toml`/`import`/`@Embed`/`prelude` navigation, used/unused & `var` mutability hints, and gutter run/test/`lin spec verify` actions).
 - [lin-community/lin-audit](https://github.com/lin-community/lin-audit) `(pkg, tool)` — Pure-Lin workspace manifest, pure-Lin boundary, secret-leak, and behavioral `diff` auditor (JSON/SARIF output). `lin install lin-community/lin-audit`
 - [lin-community/cdp](https://github.com/lin-community/cdp) `(pkg)` — Pure-Lin Chrome DevTools Protocol (CDP) client with loopback HTTP target discovery and WebSocket JSON-RPC. `lin add lin-community/cdp`
+- [lin-community/oakbox](https://github.com/lin-community/oakbox) `(pkg, tool)` — 100% Pure-Lin deterministic verification sandbox with BLAKE3+SHA-256 world snapshots, zero-FFI SQLite3+WAL and `bplist00` diff, HTTP/TCP fault proxy, delta-debug shrinking, bisect, 19-tool stdio MCP server, `oakbox.toml` fabric, outbound mesh, and [developer site](https://lin-community.github.io/oakbox/). `lin install lin-community/oakbox`
 
 ---
 

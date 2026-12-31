@@ -9,7 +9,15 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 ## Roadmap Overview
 
-<img src="roadmap/ecosystem-pyramid.en.svg" alt="Lin Ecosystem Layer Pyramid" width="100%">
+Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin foundations decoupled from C FFI and standalone applications:
+
+| Layer | Role | Dependency Rule | Key Focus |
+| :---: | :--- | :--- | :--- |
+| [**L4**](#l4-ffi-bindings-standalone-services-and-toolchain) | FFI Bindings, Standalone Services & Toolchain | May depend on `L0`–`L3`; isolates native/C FFI bindings | Native GPU/window/audio/DB bindings, standalone servers/CLIs, IDE plugins & showcases |
+| [**L3**](#l3-domain-protocols-and-middleware) | Domain Protocols & Middleware | Pure Lin; built on `L0`–`L2` traits & abstractions | DB/cache/MQ/cloud clients, auth/security, Web/doc/BI, industrial/IoT & AI SDKs |
+| [**L2**](#l2-core-engines-and-unified-abstractions) | Core Engines & Unified Abstractions | Pure Lin; stable trait boundary for `L3` | Transport (`smart-http`/TLS/QUIC/gRPC), storage/ORM, 2D/3D/GUI/media cores, bare-metal & web/mobile bridges |
+| [**L1**](#l1-primitives-and-pure-algorithms) | Primitives & Pure Algorithms | Zero/minimal deps, pure Lin, `@NoGC`-first | Bytes/encoding/regex/time, data formats, compression, crypto primitives, math & concurrency basics |
+| [**L0**](#l0-official-core-and-standard-library) | Official Core & Standard Library | Maintained by `linlang-dev/lin` | Compiler/runtime/CLI (`lin`), package index (`packages`), `core` (no-OS) & `std` |
 
 ## 1. Twelve Industry Domains: Key Needed Capabilities
 

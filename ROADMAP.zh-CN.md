@@ -9,54 +9,38 @@
 
 ## 路线图总览
 
-社区生态严格遵循自上而下单向分层依赖（`L4 → L3 → L2 → L1 → L0`），保持纯 Lin 底座与原生 FFI 绑定及独立上层应用清晰解耦：
+依赖严格单向向下（`L4 → L3 → L2 → L1 → L0`），纯 Lin 底座与 FFI 及上层应用解耦。
 
 ```mermaid
 flowchart TB
-    subgraph L4["L4 · FFI 绑定、独立服务与工具链"]
+    subgraph L4["L4 · FFI 绑定 · 独立服务 · 工具链"]
         direction LR
-        L4A["原生 FFI 绑定 · GPU / 窗口 / 音频 / 数据库 / 虚拟化"]
-        L4B["独立服务端与 CLI · 代理 / 数据库 / S3 / 缓存 / 归档"]
-        L4C["开发工具与 IDE · 脚手架 / 审计 / 编辑器插件"]
+        L4A["原生 FFI 绑定"]
+        L4B["独立服务与 CLI"]
+        L4C["工具与 IDE 插件"]
     end
 
     subgraph L3["L3 · 领域协议与中间件（纯 Lin）"]
         direction LR
-        L3A["数据、云原生与消息 · SQL / Redis / S3 / MQ / K8s / OTel"]
-        L3B["安全、Web 与文档 · JWT / OAuth2 / OpenAPI / Office 与 BI"]
-        L3C["工业、物联与 AI · Modbus / OPC-UA / CAN / LLM / MCP"]
+        L3A["数据 · 云 · 消息"]
+        L3B["安全 · Web · 文档"]
+        L3C["工业 · 物联 · AI"]
     end
 
     subgraph L2["L2 · 核心引擎与统一抽象（纯 Lin）"]
         direction LR
-        L2A["传输与存储核 · HTTP / TLS / QUIC / gRPC / ORM / KV"]
-        L2B["图形与音视频核 · 2D / 3D / 字体 / GUI / 音频 / 视频"]
-        L2C["裸机与多端桥接 · RTOS / VMM / Web 前端 / 移动桥接"]
+        L2A["传输与存储核"]
+        L2B["图形与音视频核"]
+        L2C["裸机与多端桥接"]
     end
 
-    subgraph L1["L1 · 基础原语与纯算法（零或极简依赖）"]
-        direction LR
-        L1A["文本与格式 · Bytes / 正则 / TOML / YAML / Protobuf"]
-        L1B["压缩与密码原语 · Zstd / Gzip / 国密 / 后量子 / BLAKE3"]
-        L1C["数学与并发基础 · Decimal / 线性代数 / Raft / 缓存"]
-    end
-
-    subgraph L0["L0 · 官方核心与标准库（linlang-dev/lin）"]
-        direction LR
-        L0A["编译器与工具链 · lin / lsp / fmt / test / bench / packages"]
-        L0B["核心与标准库 · core（零 OS）/ std（IO / 网络 / HTTP / 加密 / FFI）"]
-    end
+    L1["L1 · 基础原语与纯算法（文本 · 格式 · 压缩 · 密码）"]
+    L0["L0 · 官方核心与标准库（lin · core · std · packages）"]
 
     L4 --> L3 --> L2 --> L1 --> L0
 ```
 
-| 层级 | 定位 | 依赖边界 | 跳转 |
-| :---: | :--- | :--- | :---: |
-| **L4** | FFI 绑定、独立服务与工具链 | 可依赖 `L0`–`L3`；隔离所有 C / 原生 FFI 绑定 | [明细](#l4ffi-绑定独立服务与工具链) |
-| **L3** | 领域协议与中间件 | 纯 Lin；基于 `L0`–`L2` 稳定抽象与 Trait | [明细](#l3领域协议与中间件) |
-| **L2** | 核心引擎与统一抽象 | 纯 Lin；面向 `L3` 的稳定接口契约层 | [明细](#l2核心引擎与统一抽象) |
-| **L1** | 基础原语与纯算法 | 零/极简依赖、纯 Lin、优先 `@NoGC` | [明细](#l1基础原语与纯算法) |
-| **L0** | 官方核心与标准库 | 由 `linlang-dev/lin` 官方维护 | [明细](#l0官方核心与标准库) |
+**快速跳转**：[L4 绑定与服务](#l4ffi-绑定独立服务与工具链) · [L3 协议与中间件](#l3领域协议与中间件) · [L2 核心引擎](#l2核心引擎与统一抽象) · [L1 基础原语](#l1基础原语与纯算法) · [L0 官方底座](#l0官方核心与标准库)
 
 ## 1. 十二大行业领域：关键待补能力总览
 

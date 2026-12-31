@@ -9,54 +9,38 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 ## Roadmap Overview
 
-Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin foundations decoupled from C FFI and standalone applications:
+Dependencies flow strictly downward (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin cores decoupled from FFI and apps.
 
 ```mermaid
 flowchart TB
-    subgraph L4["L4 · FFI Bindings, Standalone Services & Toolchain"]
+    subgraph L4["L4 · FFI Bindings · Services · Toolchain"]
         direction LR
-        L4A["Native FFI · GPU / Window / Audio / DB / Hypervisor"]
-        L4B["Standalone Services · Proxy / DB / S3 / Cache / CLIs"]
-        L4C["Dev Tools · Scaffold / Audit / Editor Plugins"]
+        L4A["Native FFI"]
+        L4B["Services & CLIs"]
+        L4C["Tools & IDEs"]
     end
 
     subgraph L3["L3 · Domain Protocols & Middleware (Pure Lin)"]
         direction LR
-        L3A["Data & Cloud · SQL / Redis / S3 / MQ / K8s / OTel"]
-        L3B["Auth, Web & Docs · JWT / OAuth2 / OpenAPI / Office & BI"]
-        L3C["Industrial & AI · Modbus / OPC-UA / CAN / LLM / MCP"]
+        L3A["Data · Cloud · MQ"]
+        L3B["Auth · Web · Docs"]
+        L3C["IoT · Industrial · AI"]
     end
 
-    subgraph L2["L2 · Core Engines & Unified Abstractions (Pure Lin)"]
+    subgraph L2["L2 · Core Engines & Abstractions (Pure Lin)"]
         direction LR
-        L2A["Transport & Data · HTTP / TLS / QUIC / gRPC / ORM / KV"]
-        L2B["Graphics & Media · 2D / 3D / Font / GUI / Audio / Video"]
-        L2C["Bare-Metal & Bridges · RTOS / VMM / Web / Mobile Bridges"]
+        L2A["Net & Storage"]
+        L2B["Graphics & Media"]
+        L2C["Bare & Bridges"]
     end
 
-    subgraph L1["L1 · Primitives & Pure Algorithms (Minimal Deps)"]
-        direction LR
-        L1A["Text & Formats · Bytes / Regex / TOML / YAML / Protobuf"]
-        L1B["Compression & Crypto · Zstd / Gzip / GM / PQC / BLAKE3"]
-        L1C["Math & Concurrency · Decimal / LinAlg / Raft / Cache"]
-    end
-
-    subgraph L0["L0 · Official Core & Standard Library (linlang-dev/lin)"]
-        direction LR
-        L0A["Toolchain · lin / lsp / fmt / test / bench / packages"]
-        L0B["Standard Libs · core (no-OS) / std (IO / Net / HTTP / Crypto / FFI)"]
-    end
+    L1["L1 · Primitives & Pure Algorithms (Bytes · Formats · Compress · Crypto)"]
+    L0["L0 · Official Core & Stdlib (lin · core · std · packages)"]
 
     L4 --> L3 --> L2 --> L1 --> L0
 ```
 
-| Layer | Role | Dependency Rule | Jump |
-| :---: | :--- | :--- | :---: |
-| **L4** | FFI Bindings, Standalone Services & Toolchain | Depends on `L0`–`L3`; isolates native/C FFI bindings | [Details](#l4-ffi-bindings-standalone-services-and-toolchain) |
-| **L3** | Domain Protocols & Middleware | Pure Lin; built on `L0`–`L2` traits & abstractions | [Details](#l3-domain-protocols-and-middleware) |
-| **L2** | Core Engines & Unified Abstractions | Pure Lin; stable trait boundary for `L3` | [Details](#l2-core-engines-and-unified-abstractions) |
-| **L1** | Primitives & Pure Algorithms | Zero/minimal deps, pure Lin, `@NoGC`-first | [Details](#l1-primitives-and-pure-algorithms) |
-| **L0** | Official Core & Standard Library | Maintained by `linlang-dev/lin` | [Details](#l0-official-core-and-standard-library) |
+**Quick jump:** [L4 FFI & Services](#l4-ffi-bindings-standalone-services-and-toolchain) · [L3 Protocols](#l3-domain-protocols-and-middleware) · [L2 Core Engines](#l2-core-engines-and-unified-abstractions) · [L1 Primitives](#l1-primitives-and-pure-algorithms) · [L0 Official Core](#l0-official-core-and-standard-library)
 
 ## 1. Twelve Industry Domains: Key Needed Capabilities
 

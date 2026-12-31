@@ -83,14 +83,14 @@
     <tspan fill="#4338ca">L4</tspan><tspan fill="#818cf8"> · </tspan>独立系统与 FFI
   </text>
   <text x="710" y="153" text-anchor="middle" class="font-sans tier-body-sm">
-    <tspan class="tier-tag" fill="#4338ca">Core: </tspan>edge<tspan class="dot"> · </tspan>tram<tspan class="dot"> · </tspan>bastion<tspan class="dot"> · </tspan>lindb<tspan class="dot"> · </tspan>lin-redis<tspan class="dot"> · </tspan>lin-s3<tspan class="dot"> · </tspan>media-hub<tspan class="dot"> · </tspan>lin-os<tspan class="dot"> · </tspan>oci
+    <tspan class="tier-tag" fill="#4338ca">Core: </tspan>edge<tspan class="dot"> · </tspan>arbor<tspan class="dot"> · </tspan>bastion<tspan class="dot"> · </tspan>lindb<tspan class="dot"> · </tspan>lin-redis<tspan class="dot"> · </tspan>lin-s3<tspan class="dot"> · </tspan>media-hub<tspan class="dot"> · </tspan>acorn<tspan class="dot"> · </tspan>oakbox<tspan class="dot"> · </tspan>oci
   </text>
   <text x="710" y="178" text-anchor="middle" class="font-sans tier-body-sm">
     <tspan class="tier-tag" fill="#4338ca">FFI: </tspan>dynload<tspan class="dot"> · </tspan>wgpu<tspan class="dot"> · </tspan>window<tspan class="dot"> · </tspan>raylib<tspan class="dot"> · </tspan>sdl3<tspan class="dot"> · </tspan>ffmpeg<tspan class="dot"> · </tspan>kvm<tspan class="dot"> · </tspan>hvf
   </text>
-  <rect x="400" y="192" width="620" height="38" rx="9" fill="#ffffff" fill-opacity="0.9" stroke="#a5b4fc" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="370" y="192" width="680" height="38" rx="9" fill="#ffffff" fill-opacity="0.9" stroke="#a5b4fc" stroke-width="1.4" stroke-dasharray="6 4"/>
   <text x="710" y="216.5" text-anchor="middle" class="font-sans planned-txt">
-    <tspan class="planned-lbl" fill="#4338ca">规划中: </tspan>lin-olap<tspan class="dot"> · </tspan>lin-tunnel<tspan class="dot"> · </tspan>lin-mail<tspan class="dot"> · </tspan>lin-drive<tspan class="dot"> · </tspan>lin-emu
+    <tspan class="planned-lbl" fill="#4338ca">待补能力: </tspan>在线剖析<tspan class="dot"> · </tspan>列式 OLAP<tspan class="dot"> · </tspan>隧道代理<tspan class="dot"> · </tspan>邮件/网盘<tspan class="dot"> · </tspan>真机硬件验证
   </text>
 
   <!-- Connector 1: L4 -> L3 -->
@@ -112,9 +112,9 @@
   <text x="710" y="358" text-anchor="middle" class="font-sans tier-body">
     鉴权安全<tspan class="dot"> · </tspan>工业 PLC / 能源 / 车控<tspan class="dot"> · </tspan>Office / AI
   </text>
-  <rect x="365" y="372" width="690" height="38" rx="9" fill="#ffffff" fill-opacity="0.9" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="330" y="372" width="760" height="38" rx="9" fill="#ffffff" fill-opacity="0.9" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 4"/>
   <text x="710" y="396.5" text-anchor="middle" class="font-sans planned-txt">
-    <tspan class="planned-lbl" fill="#2563eb">规划中: </tspan>saml<tspan class="dot"> · </tspan>workflow<tspan class="dot"> · </tspan>ledger<tspan class="dot"> · </tspan>pcap<tspan class="dot"> · </tspan>robotics<tspan class="dot"> · </tspan>agent-harness
+    <tspan class="planned-lbl" fill="#2563eb">待补能力: </tspan>SAML 2.0<tspan class="dot"> · </tspan>工作流编排<tspan class="dot"> · </tspan>抓包/mDNS<tspan class="dot"> · </tspan>工业点表<tspan class="dot"> · </tspan>纯 Lin 视频编解码
   </text>
 
   <!-- Connector 2: L3 -> L2 -->

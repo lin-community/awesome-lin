@@ -11,33 +11,32 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 Dependencies flow strictly downward (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin cores decoupled from FFI and apps.
 
-```mermaid
-flowchart TB
-    subgraph L4["L4 · FFI Bindings · Services · Toolchain"]
-        direction LR
-        L4A["Native FFI"]
-        L4B["Services & CLIs"]
-        L4C["Tools & IDEs"]
-    end
-
-    subgraph L3["L3 · Domain Protocols & Middleware (Pure Lin)"]
-        direction LR
-        L3A["Data · Cloud · MQ"]
-        L3B["Auth · Web · Docs"]
-        L3C["IoT · Industrial · AI"]
-    end
-
-    subgraph L2["L2 · Core Engines & Abstractions (Pure Lin)"]
-        direction LR
-        L2A["Net & Storage"]
-        L2B["Graphics & Media"]
-        L2C["Bare & Bridges"]
-    end
-
-    L1["L1 · Primitives & Pure Algorithms (Bytes · Formats · Compress · Crypto)"]
-    L0["L0 · Official Core & Stdlib (lin · core · std · packages)"]
-
-    L4 --> L3 --> L2 --> L1 --> L0
+```text
+┌── L4 · FFI Bindings, Standalone Services & Toolchain
+│  Native FFI      ·  GPU / Window / Audio / DB / Hypervisor
+│  Services & CLI  ·  Proxy / DB / S3 / Cache / Archiver / Sandbox
+│  Tools & IDEs    ·  Scaffold / Audit / LSP & Editor Plugins
+└──────────────────────────┬────────────────────────────────────────
+                           ▼
+┌── L3 · Domain Protocols & Middleware (Pure Lin)
+│  Data & Cloud    ·  SQL / Redis / S3 / MQ / K8s / OTel
+│  Auth & Docs     ·  JWT / OAuth2 / OpenAPI / Office & BI
+│  IoT & AI        ·  Modbus / OPC-UA / CAN / LLM / MCP / Agent
+└──────────────────────────┬────────────────────────────────────────
+                           ▼
+┌── L2 · Core Engines & Unified Abstractions (Pure Lin)
+│  Net & Storage   ·  HTTP / TLS / QUIC / gRPC / ORM / KV
+│  Graphics & AV   ·  2D / 3D / Font / GUI / Audio / Video
+│  Bare & Bridges  ·  RTOS / VMM / Web & Mobile Bridges
+└──────────────────────────┬────────────────────────────────────────
+                           ▼
+┌── L1 · Primitives & Pure Algorithms (Zero / Minimal Deps)
+│  Bytes & Text · Formats · Compression · Crypto · Math & Concurrency
+└──────────────────────────┬────────────────────────────────────────
+                           ▼
+┌── L0 · Official Core & Standard Library (linlang-dev/lin)
+│  lin Toolchain · packages Index · core (no-OS) · std Library
+└───────────────────────────────────────────────────────────────────
 ```
 
 **Quick jump:** [L4 FFI & Services](#l4-ffi-bindings-standalone-services-and-toolchain) · [L3 Protocols](#l3-domain-protocols-and-middleware) · [L2 Core Engines](#l2-core-engines-and-unified-abstractions) · [L1 Primitives](#l1-primitives-and-pure-algorithms) · [L0 Official Core](#l0-official-core-and-standard-library)

@@ -8,16 +8,6 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 <img src="roadmap/ecosystem-pyramid.en.svg" alt="Lin Ecosystem Layer Pyramid" width="100%">
 
-## 0. Maintenance Strategy: Foundation + Focused Flagships + Community Blueprints
-
-Rather than spreading core effort thin across every vertical domain, Lin follows a three-tier ecosystem model — existing verticals are an open discovery map, not a core-team monopoly:
-
-| Tier | Scope | Core Team Strategy |
-| :--- | :--- | :--- |
-| **1. Shared Foundation** | `lin` toolchain + ~15–20 core bases (`bytes`, `blake3`, `zstd-pure`, `tls`/`tlcp`, `smart-socket`, `smart-http`, `quic`, `storage`, `erasure`, `raft`, `sysinfo`, `ssh`, `vmm`, `lin-os`, `window`/`wgpu`/`gui`) | **Core-maintained** — performance, security, and API stability come first. |
-| **2. Focused Flagships (1–2 at a time)** | Short-term cloud-edge/dev proofs (`arbor`, `edge`, `breeze`, `acorn`, `oakbox`) and long-term minimal vertical `EveronOS` bring-up | **Depth-first** — concentrate real-world benchmarks and live hardware validation here before broadening scope. |
-| **3. Community Blueprints ("Rough Shells")** | Remaining ~6 vertical domains & ~200 reference repos (Industrial/IoT, AV/RTC, Games/3D, Office/BI, long-tail apps) | **Open for ownership** — keep CI healthy as compilable blueprints; community contributors are invited to adopt, extend, or build independent competing packages. |
-
 ## 1. Bottom-Up Ecosystem Layer Matrix
 
 Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cross-layer extensions injected via traits. Retired packages are excluded; standalone systems and pure-Lin libraries use their finalized short names.
@@ -79,9 +69,7 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 ### L4: Standalone Systems and Services
 
-> **Note:** Entries under *Community Ideas / Open Proposals* are **not** core-team commitments — they are open directions for community teams to build, fork, or reimagine.
-
-| Category | Available | Community Ideas / Open Proposals |
+| Category | Available | Planned |
 | :--- | :--- | :--- |
 | Gateway, Framework, and Security | `edge`, `arbor`, `bastion`, `breeze` | `lin-tunnel`, `lin-router` |
 | Database, Cache, and Object Storage | `lindb`, `lin-redis`, `lin-s3` | `lin-olap`, `lin-compute` |
@@ -98,12 +86,22 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 | Maintained Showcases | `api-gateway-example`, `ruoyi-lin`, `local-ai-desk`, `ops-tui`, `grove-pulse`, `secure-core-multiplatform`, `edge-aiot-replay`, `voxel-craft`, `stage3d-sandbox`, `iron-bastion`, `jump-quest`, `media-pdf-studio`, `neon-survivor-2d` | — |
 | External Showcases | `arena`, `synth`, `pixel`, `lin-godot`, `tower`, `scope`, `rv32`, `type` | — |
 
-## 2. Near-Term Priorities
+## 2. Ecosystem Capability Gaps & How to Fill Them
 
-- All **243+ active `lin-community/*` packages** are now published on `linlang-dev/packages` on the **`Lin 0.22.0-rc.2`** baseline in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
-- **Depth-first focus**: keep shared foundations rock-solid, and push **1–2 focused flagship tracks** at a time through live benchmarks, real-world workloads, and hardware/VM bring-up (e.g. `smart-http`/`arbor`/`edge`/`breeze`, `acorn`/`oakbox`, and minimal `EveronOS` bring-up) rather than polishing all 8 verticals in parallel.
-- **Open the rest as community blueprints**: leave the remaining vertical repos cleanly building and open for community adoption, forks, or brand-new independent alternatives (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-- Keep three distinct repository tracks cleanly separated — libraries, standalone systems, and showcases — with strict acyclic downward dependencies.
+Over 243 active community packages are published on `linlang-dev/packages` against the `Lin 0.22.0-rc.2` baseline. To move from "compiles and passes unit tests" to real-world production maturity, the community still has concrete capability gaps across four areas:
+
+| Area | Concrete Missing Capabilities | Suggested Ways to Contribute |
+| :--- | :--- | :--- |
+| **Runtime, Profiling & Bare-Metal** | Online CPU/heap/coroutine profiler (`pprof`-equivalent), DWARF crash symbolication, non-GC page-aligned `mmap`/hugepage bindings, real hardware/QEMU/KVM/HVF boot & interrupt validation, TB-scale crash-safe filesystem, full TCP congestion control in bare-metal stacks | Build standalone profiler/diagnostics packages, add QEMU/KVM/HVF hardware smoke tests, or file minimal compiler/runtime RFCs upstream in `linlang-dev/lin` |
+| **Cloud-Native, Web & Enterprise CRUD Delivery** | Production real-client TCK & 24h chaos benchmarks (`h2load`/`psql`/`redis-cli`/`aws-cli`), Kubernetes Gateway API / xDS control-plane adapters, ACME live cert hot-reload, turnkey CRUD delivery patterns (migrations, RBAC/audit, job scheduling, OpenAPI/admin templates), pure-Lin DuckDB client | Contribute reproducible interop/chaos test suites, K8s/xDS adapters, CRUD starter kits, or pure-Lin protocol clients |
+| **Desktop, GUI, Graphics & Games** | Hardware GPU SwapChain (Metal/Vulkan/DX12/WebGPU) wired end-to-end into GUI/3D, cross-platform native IME (macOS/Windows/Wayland) & A11y, complex text shaping + GPU MSDF fonts, lock-free zero-GC real-time audio verification, KTX2/BCn texture compression, glTF skeletal animation, physics CCD/joints, pure-Lin video codecs (H.264/VP9/AV1) | Wire real GPU/window backends, add native IME/shaping/MSDF modules, submit live Godot/wgpu examples, or implement pure-Lin codecs |
+| **Embedded, IoT & Industrial** | Real MCU flashing & hardware-in-the-loop tests (STM32/ESP32/CH32V/RP2040/RK3588), hardware DMA & RS-485 DE/RE timing, configurable point-table / thing-model engine, offline Store-and-Forward sync, full OPC-UA X.509 security channel, pure-Lin BLE/sensor drivers, brick-proof A/B OTA bootloader | Contribute board startup/DMA drivers, point-table & Store-and-Forward packages, real PLC/simulator HIL suites, or pure-Lin sensor drivers |
+
+**How to contribute:**
+1. Pick a gap above or open/claim a [Wanted / Roadmap Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) (co-maintaining existing repos and publishing independent competing packages are equally welcome).
+2. Build on downward-only layer dependencies (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin code free of C FFI and isolating native bindings behind L2 traits.
+3. Pass `lin fmt --check`, `lin check --deny-warnings`, `lin test --no-cache` (plus `--race` and real external interop checks where applicable).
+4. Publish via `lin publish` to [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) and open a PR updating `README.md` and `README.zh-CN.md` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## 3. Detailed Docs and Contributing
 

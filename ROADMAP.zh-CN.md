@@ -8,16 +8,6 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 <img src="roadmap/ecosystem-pyramid.zh-CN.svg" alt="Lin 生态分层金字塔" width="100%">
 
-## 0. 演进策略：打牢地基 + 精装核心标杆 + 其余毛坯交社区
-
-为了避免核心团队精力被分散到全部垂直领域，Lin 社区采用清晰的三层生态策略——已有八条主线是开放导航地图，而非生态上限或官方包办清单：
-
-| 层级 | 范围 | 核心维护策略 |
-| :--- | :--- | :--- |
-| **1. 共享地基（Foundation）** | `lin` 工具链 + 约 15–20 个核心底座（`bytes`、`blake3`、`zstd-pure`、`tls`/`tlcp`、`smart-socket`、`smart-http`、`quic`、`storage`、`erasure`、`raft`、`sysinfo`、`ssh`、`vmm`、`lin-os`、`window`/`wgpu`/`gui`） | **官方长期死保**——优先保障性能、安全与 API 稳定性。 |
-| **2. 精装核心标杆（每次 1–2 个）** | 短期云边/开发者工具标杆（`arbor`、`edge`、`breeze`、`acorn`、`oakbox`）与长期 `EveronOS` 最小垂直内核/MicroVM 破冰 | **先深度、再广度**——集中资源打穿真实压测与真机/实测闭环，不做面面俱到的浅层铺开。 |
-| **3. 社区「毛坯房」/ 参考样板** | 其余约 6 条垂直主线与 ~200 个参考仓（工业/IoT、音视频/RTC、游戏/3D、Office/BI、长尾应用） | **开放认领**——仅维持基础编译与 CI 绿灯，欢迎社区直接接盘维护、二开或独立重写更好的替代品。 |
-
 ## 1. 自下而上生态分层总表
 
 依赖方向严格自上而下（`L4 → L3 → L2 → L1 → L0`），跨层扩展统一通过 Trait 注入。已退役旧仓不计入下表，独立系统与纯 Lin 库均以最终短命名列出。
@@ -79,9 +69,7 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 
 ### L4：独立系统与服务
 
-> **说明**：下方「社区创意 / 开放提案」列**并非**官方承诺交付清单，而是向社区开放探索、认领或自由重构的方向。
-
-| 分类 | 已有 | 社区创意 / 开放提案 |
+| 分类 | 已有 | 计划中 |
 | :--- | :--- | :--- |
 | 网关、应用框架与安全 | `edge`, `arbor`, `bastion`, `breeze` | `lin-tunnel`, `lin-router` |
 | 数据库、缓存与对象存储 | `lindb`, `lin-redis`, `lin-s3` | `lin-olap`, `lin-compute` |
@@ -98,12 +86,22 @@ Lin 社区包、独立系统与工具链的自下而上分层现状与规划。
 | 社区自维护 Showcase | `api-gateway-example`, `ruoyi-lin`, `local-ai-desk`, `ops-tui`, `grove-pulse`, `secure-core-multiplatform`, `edge-aiot-replay`, `voxel-craft`, `stage3d-sandbox`, `iron-bastion`, `jump-quest`, `media-pdf-studio`, `neon-survivor-2d` | — |
 | 外部 Showcase | `arena`, `synth`, `pixel`, `lin-godot`, `tower`, `scope`, `rv32`, `type` | — |
 
-## 2. 近期工作重点
+## 2. 当前生态关键缺口与补全指南
 
-- 全部 **243+ 个活跃 `lin-community/*` 包**已基于 **`Lin 0.22.0-rc.2`** 基线按依赖拓扑顺序发布并上架 `linlang-dev/packages`（先发底层 `dynload` 与基础库，再发上层协议与独立系统）；待 `Lin 0.22.0` 正式版发布后完成兼容性复验。
-- **聚焦深度、收敛战线**：保持共享地基稳固，同一时期集中打穿 **1–2 个精装核心方向**的真实压测与真机/实测闭环（如 `smart-http`/`arbor`/`edge`/`breeze`、`acorn`/`oakbox` 与 `EveronOS` 最小垂直启动），不再并行精装全部 8 条垂直主线。
-- **毛坯参考仓全面交社区**：其余垂直领域的参考仓保持基础可编译与 CI 健康，欢迎社区认领维护、二开或独立发布全新竞品（见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
-- 落实三轨仓库分工约定：独立基础库、独立系统与 Showcase 职责分离，不混合发布边界，跨层依赖保持严格单向无环。
+目前已有 243+ 个活跃社区包基于 `Lin 0.22.0-rc.2` 基线发布在 `linlang-dev/packages`。从「能编译、过单测」迈向真实生产可用，整个生态在以下四个方向仍存在明确的能力缺口：
+
+| 方向 | 当前具体缺口（按行业通用能力） | 建议补全方式 |
+| :--- | :--- | :--- |
+| **运行时、剖析与裸机底层** | 生产级在线 CPU/堆内存/协程剖析器（`pprof` 级）、DWARF 崩溃堆栈符号化、非 GC 页对齐 `mmap`/大页绑定、真实硬件/QEMU/KVM/HVF 引导与中断实测、大容量崩溃一致文件系统、裸机完整 TCP 拥塞控制 | 开发独立剖析/诊断包、补齐 QEMU/KVM/HVF 真机冒烟，或向上游 `linlang-dev/lin` 提交最小 RFC/PR |
+| **云原生、Web 与企业 CRUD 交付** | 真实外部客户端 TCK 与 24h 混沌压测（`h2load`/`psql`/`redis-cli`/`aws-cli`）、Kubernetes Gateway API / Envoy xDS 控制面适配器、ACME 实网证书热轮换、开箱即用 CRUD 业务交付套（迁移/RBAC/审计/任务调度/OpenAPI 脚手架）、纯 Lin DuckDB 客户端 | 补齐可复现互操作与混沌测试套、开发 K8s/xDS 适配器、沉淀 CRUD 工程模板或纯 Lin 协议客户端 |
+| **桌面、GUI、图形与游戏** | 硬件 GPU SwapChain（Metal/Vulkan/DX12/WebGPU）端到端接入 GUI 与 3D、三端原生中文 IME（macOS/Windows/Wayland）与无障碍 A11y、复杂文本塑形 + GPU MSDF 锐利字体、零 GC 无锁实时音频验证、KTX2/BCn 纹理压缩、glTF 骨骼动画、物理 CCD/关节、纯 Lin 视频编解码（H.264/VP9/AV1） | 接通真实 GPU/窗口后端、补齐 IME/塑形/MSDF 模块、贡献 Godot/wgpu 实机案例或纯 Lin 编解码器 |
+| **嵌入式、物联网与工业** | 真实 MCU 实板烧录与硬件在环测试（STM32/ESP32/CH32V/RP2040/RK3588）、硬件 DMA 与 RS-485 DE/RE 精确时序、配置化点表/物模型引擎、断网本地缓存与断点续传（Store-and-Forward）、OPC-UA 完整 X.509 加密信道、纯 Lin BLE/传感器驱动、防变砖 A/B OTA Bootloader | 贡献芯片启动与 DMA 驱动、开发点表与断点续传包、对接真实 PLC/仿真从站 HIL 回归或纯 Lin 传感器驱动 |
+
+**参与补全步骤：**
+1. 从上表或 [缺失项 / 认领 Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml) 挑选切入点（协同维护已有仓库与发布独立替代方案同样欢迎）。
+2. 遵循自上而下单向分层依赖（`L4 → L3 → L2 → L1 → L0`），保持纯 Lin 包零 C FFI，原生绑定通过 L2 Trait 隔离。
+3. 通过 `lin fmt --check`、`lin check --deny-warnings`、`lin test --no-cache`（适用时加 `--race` 及真实外部工具互操作验证）。
+4. 通过 `lin publish` 发布至 [`linlang-dev/packages`](https://linlang-dev.github.io/packages/)，并提 PR 同步更新 `README.md` 与 `README.zh-CN.md`（见 [CONTRIBUTING.md](CONTRIBUTING.md)）。
 
 ## 3. 详细设计文档与参与
 

@@ -1,17 +1,38 @@
 # Lin Ecosystem Roadmap
 
-Bottom-up layer status and **open capability gaps** across the Lin community ecosystem.
+Aligned with all **12 standard industry domains** in [README.md](README.md), tracking bottom-up layer status and **objective capability gaps** across the Lin community ecosystem.
 
 English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Index](https://linlang-dev.github.io/packages/) | [Contributing](CONTRIBUTING.md)
 
-> **Naming rule (matching [README.md](README.md)):**
-> The **Needed Capabilities** column lists only **generic industry capabilities** — never pre-claimed package names. Concrete package names are listed under **Available** only after an implementation is built and published to [`linlang-dev/packages`](https://linlang-dev.github.io/packages/).
+> **Inclusion rule (matching [README.md](README.md)):**
+> **Needed Capabilities** uses only **generic industry terminology** — never pre-claimed package names and never private OS-distribution roadmaps. Concrete package names are listed under **Available** only after an implementation is built and published to [`linlang-dev/packages`](https://linlang-dev.github.io/packages/).
 
 ## Roadmap Overview
 
 <img src="roadmap/ecosystem-pyramid.en.svg" alt="Lin Ecosystem Layer Pyramid" width="100%">
 
-## 1. Bottom-Up Ecosystem Layer Matrix
+## 1. Twelve Industry Domains: Key Needed Capabilities
+
+Mapped 1:1 to the 12 industry domains in [README.md](README.md), summarizing capabilities currently missing or lacking live production/hardware validation:
+
+| Industry Domain | Needed Capabilities (Generic Terminology) |
+| :--- | :--- |
+| **1. CLI & Developer Tools** | Cross-platform packaging/completion conventions, long-running large-TUI performance benchmarks |
+| **2. Editors & Toolchain** | Production online profiler (`pprof`-class CPU/heap/coroutine sampling), DWARF crash symbolication, MCU SWD/JTAG/OpenOCD flash helpers |
+| **3. Web & Backend Services** | Turnkey enterprise CRUD & migration/audit templates, ACME live cert hot-reload, 24h external-client (`h2load`/`curl`) chaos & protocol TCK benchmarks |
+| **4. Databases & Storage** | Pure-Lin DuckDB client, open table-catalog protocol (Iceberg/Catalog), time-series storage engine, columnar OLAP engine, real client (`psql`/`redis-cli`/`aws-cli`) compatibility TCKs |
+| **5. Cloud Native & Distributed Systems** | Kubernetes Gateway API / Envoy xDS control-plane adapters, Linux namespace/seccomp container isolation runtime, packet capture (PCAP), mDNS discovery, distributed workflow orchestration, reverse tunneling daemon, programmable software router |
+| **6. Web Frontend & WebAssembly** | Full-scale SPA routing/state/SSR showcase apps, interactive browser WebGPU demos |
+| **7. Mobile Development** | Native Android / iOS / OpenHarmony UI bindings and end-to-end mobile app demos |
+| **8. Desktop & GUI** | Pure-Lin native window backends, cross-platform native IME (macOS/Windows/Wayland), A11y focus tree, complex text shaping (HarfBuzz-class), GPU MSDF crisp fonts, end-to-end hardware GPU SwapChain integration |
+| **9. Games, Graphics & Audio** | Pure-Lin video codecs (H.264/VP9/AV1), KTX2/BCn/ASTC texture compression, glTF skeletal rigging, physics CCD & joints, live frame profiler HUD, asset hot-reloading, lock-free zero-GC real-time audio stress checks, live Godot 4 scene verification |
+| **10. Embedded, IoT & Industrial** | Pure-Lin BLE & common sensor drivers, configurable point-table / thing-model engine, offline Store-and-Forward sync, full OPC-UA X.509 security channel, RS-485 DE/RE timing & hardware DMA, real MCU/PLC hardware-in-the-loop (HIL) validation |
+| **11. Data, AI & Scientific Computing** | GPU tensor acceleration, distributed batch/stream compute engine, financial FIX protocol, double-entry accounting ledger, agent evaluation harness |
+| **12. Security & Cryptography** | Third-party cryptographic audits, HSM / PKCS#11 hardware security interface, SAML 2.0 |
+
+---
+
+## 2. Bottom-Up Ecosystem Layer Matrix (`L0`–`L4`)
 
 Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cross-layer extensions injected via traits. Retired packages are excluded.
 
@@ -19,8 +40,8 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 | Category | Available | Needed Capabilities |
 | :--- | :--- | :--- |
-| Compiler and Toolchain | `lin` (compiler, runtime, `lsp`, `fmt`, `test`, `bench`, `doc`), `packages` (index) | Online CPU/heap/coroutine profiling (`pprof`-class), DWARF crash symbolication, bare-metal linker/interrupt ergonomics |
-| Core and Stdlib | `core` (no-OS primitives), `std` (IO, net, HTTP, JSON, crypto, concurrency, FFI, codegen) | Linux sharded `epoll`/`io_uring`/`sendfile`, non-GC page-aligned `mmap`/hugepages, GC memory backpressure |
+| Compiler and Toolchain | `lin` (compiler, runtime, `lsp`, `fmt`, `test`, `bench`, `doc`), `packages` (index) | Online CPU/heap/coroutine profiling (`pprof`-class), DWARF crash symbolication |
+| Core and Stdlib | `core` (no-OS primitives), `std` (IO, net, HTTP, JSON, crypto, concurrency, FFI, codegen) | Linux sharded `epoll`/`io_uring`/`sendfile`, GC memory backpressure |
 
 ### L1: Primitives and Pure Algorithms
 
@@ -37,12 +58,12 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 | Category | Available | Needed Capabilities |
 | :--- | :--- | :--- |
-| Transport and Connections | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | Live 24h chaos & external client TCK suites (`h2load`/`curl`) |
+| Transport and Connections | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | Live 24h external-client chaos & protocol TCK suites |
 | Storage and Data | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt`, `arrow`, `orderbook` | — |
 | Graphics, Font, and GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime`, `geo` | Complex text shaping (HarfBuzz-class), GPU MSDF fonts, A11y focus tree, hardware GPU SwapChain integration |
 | 3D, Physics, and Compute | `gltf`, `render3d`, `physics2d`, `physics3d`, `tensor`, `pointcloud` | KTX2/BCn/ASTC texture compression, glTF skeletal rigging, physics CCD & joints, GPU tensor acceleration |
 | Audio and Video Core | `audio`, `audio-mixer`, `mp3`, `media`, `video`, `player` | Pure-Lin video codecs (H.264/VP9/AV1), zero-GC lock-free live audio stress verification |
-| Bare-Metal, Kernel, and Locale | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | Crash-safe TB-scale COW filesystem, bare-metal TCP congestion control (Window Scale/SACK/BBR), non-GC `mmap` guest RAM |
+| Embedded and Locale Foundations | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | Embedded TCP congestion control, live MCU hardware timer & interrupt validation |
 | Web and Mobile Bridges | `web`, `loom`, `loom-ui`, `grove`, `android-bridge`, `ios-bridge`, `ohos-bridge` | Mobile native UI bindings & end-to-end app demos |
 
 ### L3: Domain Protocols and Middleware
@@ -54,48 +75,27 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 | Microservices, Cloud, and Networking | `service`, `config`, `flags`, `etcd`, `nacos`, `k8s`, `aws`, `prometheus`, `otel`, `dns`, `smtp`, `imap`, `ssh`, `acme`, `git`, `fsnotify`, `cmdkit`, `sysinfo`, `mmdb`, `cdp`, `dotenv` | Kubernetes Gateway API / xDS adapter, packet capture (PCAP), mDNS discovery, distributed workflow orchestration |
 | Identity and Security | `jwt`, `oauth2`, `auth-extra`, `webauthn`, `authz`, `ldap`, `keyring`, `captcha` | SAML 2.0 |
 | Web Frameworks and Documents | `web-kit`, `openapi`, `graphql`, `markdown`, `highlight`, `ssg`, `pdf`, `pdf-gen`, `xlsx`, `docx`, `pptx`, `chart`, `report`, `barcode` | Double-entry accounting ledger, turnkey CRUD admin & audit templates |
-| Industrial, IoT, and Hardware Protocols | `coap`, `modbus`, `can`, `tsdb-ring`, `mcu-hal`, `opcua`, `s7comm`, `energy`, `nmea`, `uds`, `iso7816` | Configurable point-table / thing-model engine, offline Store-and-Forward sync, full OPC-UA X.509 channel, pure-Lin BLE & sensor drivers, robotics / fieldbus HIL suites |
+| Industrial, IoT, and Hardware Protocols | `coap`, `modbus`, `can`, `tsdb-ring`, `mcu-hal`, `opcua`, `s7comm`, `energy`, `nmea`, `uds`, `iso7816` | Configurable point-table / thing-model engine, offline Store-and-Forward sync, full OPC-UA X.509 channel, pure-Lin BLE & sensor drivers, industrial HIL suites |
 | AI, Rules, and Finance Protocols | `llm`, `mcp`, `agent`, `tiktoken`, `expr` | Financial FIX protocol, agent evaluation harness |
 | CLI, TUI, and Codegen | `ansi`, `prompt`, `tui`, `repl`, `faker`, `cli-gen`, `derive` | — |
 | Game Utilities | `anim`, `input`, `tilemap`, `replay` | Live frame profiler HUD, asset hot-reloader |
 
-### L4: FFI Bindings
+### L4: FFI Bindings, Standalone Services, and Toolchain
 
 | Category | Available | Needed Capabilities |
 | :--- | :--- | :--- |
-| Dynamic Loading, DB, and Compression | `dynload`, `sqlite`, `duckdb`, `zstd` | — |
-| Graphics, Window, and Audio | `window`, `glfw`, `dialogs`, `grove-webview`, `wgpu`, `gfx-ffi`, `raylib`, `sdl3`, `openal`, `miniaudio` | Pure-Lin native window backends, cross-platform native IME (macOS/Windows/Wayland) |
-| Media and Image Codecs | `ffmpeg`, `video-hw`, `jpeg`, `webp` | — |
-| Game Engine and AI Inference | `godot`, `llama`, `onnxruntime` | Live Godot 4 GDExtension scene verification |
-| Virtualization and Hardware Peripherals | `kvm`, `hvf`, `pcsc`, `serial`, `ble` | Real `/dev/kvm` & signed Apple HVF boot CI, RS-485 DE/RE timing & hardware DMA |
-| External Community Bindings | `lin-tls`, `lin-grpc` | — |
+| FFI: DB, Compression, and Dynload | `dynload`, `sqlite`, `duckdb`, `zstd` | — |
+| FFI: Graphics, Window, and Audio | `window`, `glfw`, `dialogs`, `grove-webview`, `wgpu`, `gfx-ffi`, `raylib`, `sdl3`, `openal`, `miniaudio` | Pure-Lin native window backends, cross-platform native IME (macOS/Windows/Wayland) |
+| FFI: Media, Engine, and Inference | `ffmpeg`, `video-hw`, `jpeg`, `webp`, `godot`, `llama`, `onnxruntime` | Live Godot 4 GDExtension scene verification |
+| FFI: Virtualization and Peripherals | `kvm`, `hvf`, `pcsc`, `serial`, `ble`, `lin-tls`, `lin-grpc` | RS-485 DE/RE timing & hardware DMA, live hardware CI verification |
+| Standalone Services and Tools | `edge`, `arbor`, `bastion`, `breeze`, `lindb`, `lin-redis`, `lin-s3`, `media-hub`, `acorn`, `oakbox`, `oci` | Reverse tunneling daemon, programmable software router, columnar OLAP engine, distributed batch/stream compute, Linux namespace/seccomp runtime, self-hosted mail/drive servers |
+| Dev Tools, IDEs, and Showcases | `create-lin`, `bindgen`, `dts`, `lin-audit`, `vite-plugin-lin`, `tree-sitter-lin`, `zed-lin`, `intellij-lin`, `lin.nvim`, `lin-pkg-template`, `skills`, `awesome-lin`, and community showcases | Production profiling CLI, MCU flash/debug helpers |
 
-### L4: Standalone Systems and Services
+---
 
-| Category | Available | Needed Capabilities |
-| :--- | :--- | :--- |
-| Gateway, Framework, and Security | `edge`, `arbor`, `bastion`, `breeze` | Reverse tunneling / NAT traversal daemon, programmable software router |
-| Database, Cache, and Object Storage | `lindb`, `lin-redis`, `lin-s3` | Columnar OLAP engine, distributed batch/stream compute engine |
-| Media, Archive, and Sandbox Tools | `media-hub`, `acorn`, `oakbox` | — |
-| Kernel and Container Runtime | `lin-os`, `oci` | Linux namespace/seccomp runtime, brick-proof A/B OTA bootloader, real hardware/QEMU boot |
-| Collaboration, Maps, and Client Apps | — | Self-hosted mail/drive servers, offline map/routing engine, web layout/browser engine |
-
-### Toolchain, IDE, and Showcase
-
-| Category | Available | Needed Capabilities |
-| :--- | :--- | :--- |
-| Dev Tools and Codegen | `create-lin`, `bindgen`, `dts`, `lin-audit`, `vite-plugin-lin` | Production profiling CLI (`pprof`-class), MCU SWD/JTAG/OpenOCD flash helper |
-| Editors, Templates, and Meta Repos | `tree-sitter-lin`, `zed-lin`, `intellij-lin`, `lin.nvim`, `lin-pkg-template`, `skills`, `awesome-lin` | — |
-| Community Showcases | `api-gateway-example`, `ruoyi-lin`, `local-ai-desk`, `ops-tui`, `grove-pulse`, `secure-core-multiplatform`, `edge-aiot-replay`, `voxel-craft`, `stage3d-sandbox`, `iron-bastion`, `jump-quest`, `media-pdf-studio`, `neon-survivor-2d` | — |
-| External Showcases | `arena`, `synth`, `pixel`, `lin-godot`, `tower`, `scope`, `rv32`, `type` | — |
-
-## 2. How to Fill a Gap
+## 3. How to Fill a Gap
 
 1. Pick any capability under **Needed Capabilities** above or open/claim a [Wanted / Roadmap Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml). Co-maintaining existing repos and publishing independent competing packages are equally welcome.
 2. Follow strict downward dependencies (`L4 → L3 → L2 → L1 → L0`): keep pure-Lin libraries free of C FFI, and isolate native bindings behind L2 traits.
 3. Pass `lin fmt --check`, `lin check --deny-warnings`, and `lin test --no-cache` (plus `--race` and real external tool/hardware interop tests where applicable).
-4. Publish to [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) via `lin publish`, then open a PR moving the fulfilled capability into **Available** in `README.md`, `README.zh-CN.md`, `ROADMAP.md`, and `ROADMAP.zh-CN.md` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-
-## 3. Links and Contributing
-
-- **Catalog & Contributing**: [README.md](README.md) · [README.zh-CN.md](README.zh-CN.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [Package Index](https://linlang-dev.github.io/packages/) · [Claim / Proposal Issue](https://github.com/lin-community/awesome-lin/issues/new?template=claim_roadmap.yml)
+4. Publish to [`linlang-dev/packages`](https://linlang-dev.github.io/packages/) via `lin publish`, then open a PR adding your package under **Available** in `README.md`, `README.zh-CN.md`, `ROADMAP.md`, and `ROADMAP.zh-CN.md` (see [CONTRIBUTING.md](CONTRIBUTING.md)).

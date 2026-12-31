@@ -25,10 +25,10 @@ English | [简体中文](README.zh-CN.md)
 
 Lin is positioned as **one concise language for full-stack native development**: GC + value semantics by default, fast compilation, a single pure-Native backend, zero external toolchains, multi-target cross-compilation, with `unsafe` / `@NoGC` / `bare` / FFI as opt-in escape hatches. The domains and Wanted priorities in this list follow that positioning rather than chasing breadth for its own sake.
 
-- **End-to-end mainline**: a real full-stack path must work and be deployable in pure Lin — server-side HTTP gateway/API (`std.http`, `router`), frontend (`web`, `loom`), realtime connections (`ws`), databases (`postgres`, `mysql`, `mongo`, `redis`, `s3`), serialization (`std.json`, `protobuf`, `yaml`, `toml`, `csv`, `msgpack`), security & compression (`std.crypto`, `std.tls`, `jwt`, `gzip`, `tar`), and observability (`prometheus`, `otel`). Acceptance is a runnable end-to-end example, not just "the package compiles".
-- **Coverage aligned with strengths**: prioritize Wanted items directly tied to Lin's strengths (web/backend, databases, protocols, serialization, compression, observability, embedded, cross-platform bridges); avoid chasing every domain and avoid duplicating what `std` already provides.
-- **Consistent quality gate**: a usable package passes `lin fmt --check`, `lin check --deny-warnings`, and `lin test --no-cache`, respects the pure-Lin boundary (FFI packages keep the corresponding pure-Lin target listed), and ships a clear README, examples, and tests; versions and releases live in [`packages`](https://linlang-dev.github.io/packages/).
-- **Finish before expanding**: stabilize and publish packages that already cover a capability before adding new ones; prefer shared foundation packages over duplicate implementations.
+- **Shared foundation (`L0–L2` core)**: core maintainers prioritize the compiler/stdlib and ~15–20 shared building blocks (`bytes`, `blake3`, `zstd-pure`, `tls`/`tlcp`, `smart-socket`, `smart-http`, `quic`, `storage`, `erasure`, `raft`, `sysinfo`, `ssh`, `vmm`, `lin-os`, `window`/`wgpu`/`gui`).
+- **1–2 focused core flagships**: concentrate core depth on a few runnable, benchmarked flagship proofs (e.g. zero-libc cloud-edge/dev tools like `arbor`/`edge`/`acorn`/`oakbox` and minimal vertical `EveronOS` kernel/MicroVM bring-up) rather than polishing every vertical in-house.
+- **Community blueprints ("rough shells")**: existing vertical repos (Industrial/IoT, AV/RTC, Games/3D, Office/BI, long-tail tools) act as compilable reference blueprints open for community maintainers to adopt, extend, or replace with independent packages on [`packages`](https://linlang-dev.github.io/packages/) — this catalog is an open map, not a fixed boundary.
+- **Consistent quality gate**: usable packages pass `lin fmt --check`, `lin check --deny-warnings`, `lin test --no-cache`, keep pure-Lin boundaries intact, and publish releases to [`packages`](https://linlang-dev.github.io/packages/).
 
 **Non-goals**: `std` stays a minimal set of general-purpose syscalls/APIs so pure Lin remains the default; Lin avoids HKT, type-level computation, macro systems, class inheritance, multi-track ownership, and RAII `Drop` (see [Lin design decisions](https://github.com/linlang-dev/lin/blob/main/docs/decisions.md)).
 
@@ -91,7 +91,7 @@ L3  Domain Protocols & Application Libraries (built strictly on L0 + L2 compatib
 
 L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for optional native acceleration)
     * FFI bindings (dynload-backed): dynload, bindgen, sqlite, duckdb, zstd, jpeg, webp, ffmpeg, video-hw, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, kvm, hvf, pcsc, serial, ble, dts, lin-tls, lin-grpc
-    * Standalone systems & services: edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, acorn, breeze, lin-os, oci
+    * Standalone systems & services: edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, acorn, breeze, lin-os, oci, oakbox
     * Tooling / IDE / ecosystem repos: tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
 

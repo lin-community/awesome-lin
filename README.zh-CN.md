@@ -25,10 +25,10 @@
 
 Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认 GC + 值语义、快编译、单一纯 Native 后端、零外部工具链、多目标交叉编译，并以 `unsafe` / `@NoGC` / `bare` / FFI 作为按需逃生舱。本清单的领域划分与缺失项优先级围绕这一目标组织，不追求语言能力面面俱到。
 
-- **主线可跑通**：能用纯 Lin 完成并部署一条真实全栈链路——服务端 HTTP 网关/API（`std.http`、`router`）、前端（`web`、`loom`）、实时连接（`ws`）、数据库（`postgres`、`mysql`、`mongo`、`redis`、`s3`）、序列化（`std.json`、`protobuf`、`yaml`、`toml`、`csv`、`msgpack`）、安全与压缩（`std.crypto`、`std.tls`、`jwt`、`gzip`、`tar`）、可观测性（`prometheus`、`otel`）。验收以可运行的端到端示例为准，而不是「包能编译」。
-- **覆盖对齐定位**：优先补全与 Lin 强项直接相关的缺失项（Web/后端、数据库、协议、序列化、压缩、可观测性、嵌入式、跨端桥接），不追求大而全，不重复 `std` 已提供的能力。
-- **质量门槛统一**：对外可用的包须通过 `lin fmt --check`、`lin check --deny-warnings`、`lin test --no-cache`，保持纯 Lin 边界（FFI 包同时保留对应纯 Lin 目标），并提供清晰的 README、示例与测试；版本与发布以 [`packages`](https://linlang-dev.github.io/packages/) 为准。
-- **先收尾再扩张**：已具备可用能力的包先完成发布与稳定化，再新增覆盖；优先复用共享基础包，避免重复实现。
+- **共享地基（`L0–L2` 核心底座）**：核心团队优先死保编译器/标准库与约 15–20 个全生态共用基石（`bytes`、`blake3`、`zstd-pure`、`tls`/`tlcp`、`smart-socket`、`smart-http`、`quic`、`storage`、`erasure`、`raft`、`sysinfo`、`ssh`、`vmm`、`lin-os`、`window`/`wgpu`/`gui`）。
+- **只精装 1–2 个核心产品**：集中主力把少数可运行、可实测的样板打透（例如零 libc 云边/开发工具 `arbor`/`edge`/`acorn`/`oakbox`，以及长期 `EveronOS` 最小垂直内核/MicroVM），不再试图由核心团队包揽所有垂直行业精装。
+- **其余垂类定位为「毛坯房 / 参考样板」**：已有的工业/IoT、音视频/RTC、游戏/3D、Office/BI 与长尾工具仓仅作为可编译参考蓝图，欢迎社区认领维护、二开或直接在 [`packages`](https://linlang-dev.github.io/packages/) 发布全新独立替代品——本清单是开放地图，而非生态边界。
+- **质量门槛统一**：对外可用的包须通过 `lin fmt --check`、`lin check --deny-warnings`、`lin test --no-cache`，保持纯 Lin 边界（FFI 包同时保留对应纯 Lin 目标），并将版本与发布托管在 [`packages`](https://linlang-dev.github.io/packages/)。
 
 **不做什么**：`std` 只保留足够通用、覆盖必要 syscall/API 的最小集合，让纯 Lin 成为主流；不引入 HKT、类型级计算、宏系统、类继承、多轨所有权或 RAII `Drop` 等复杂机制（见 [Lin 设计决策与否决记录](https://github.com/linlang-dev/lin/blob/main/docs/decisions.md)）。
 
@@ -91,7 +91,7 @@ L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
 
 L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait 供上层可选加速）
     • FFI 绑定（统一走 dynload）：dynload, bindgen, sqlite, duckdb, zstd, jpeg, webp, ffmpeg, video-hw, miniaudio, openal, raylib, sdl3, glfw, window, gfx-ffi, wgpu, dialogs, grove-webview, godot, llama, onnxruntime, kvm, hvf, pcsc, serial, ble, dts, lin-tls, lin-grpc
-    • 独立系统与服务：edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, acorn, breeze, lin-os, oci
+    • 独立系统与服务：edge, arbor, bastion, lindb, lin-redis, lin-s3, media-hub, acorn, breeze, lin-os, oci, oakbox
     • 工具/插件/生态仓：tree-sitter-lin, zed-lin, intellij-lin, lin.nvim, vite-plugin-lin, lin-audit, create-lin, lin-pkg-template, awesome-lin, skills, .github
 ```
 

@@ -8,6 +8,16 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 
 <img src="roadmap/ecosystem-pyramid.en.svg" alt="Lin Ecosystem Layer Pyramid" width="100%">
 
+## 0. Maintenance Strategy: Foundation + Focused Flagships + Community Blueprints
+
+Rather than spreading core effort thin across every vertical domain, Lin follows a three-tier ecosystem model — existing verticals are an open discovery map, not a core-team monopoly:
+
+| Tier | Scope | Core Team Strategy |
+| :--- | :--- | :--- |
+| **1. Shared Foundation** | `lin` toolchain + ~15–20 core bases (`bytes`, `blake3`, `zstd-pure`, `tls`/`tlcp`, `smart-socket`, `smart-http`, `quic`, `storage`, `erasure`, `raft`, `sysinfo`, `ssh`, `vmm`, `lin-os`, `window`/`wgpu`/`gui`) | **Core-maintained** — performance, security, and API stability come first. |
+| **2. Focused Flagships (1–2 at a time)** | Short-term cloud-edge/dev proofs (`arbor`, `edge`, `breeze`, `acorn`, `oakbox`) and long-term minimal vertical `EveronOS` bring-up | **Depth-first** — concentrate real-world benchmarks and live hardware validation here before broadening scope. |
+| **3. Community Blueprints ("Rough Shells")** | Remaining ~6 vertical domains & ~200 reference repos (Industrial/IoT, AV/RTC, Games/3D, Office/BI, long-tail apps) | **Open for ownership** — keep CI healthy as compilable blueprints; community contributors are invited to adopt, extend, or build independent competing packages. |
+
 ## 1. Bottom-Up Ecosystem Layer Matrix
 
 Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cross-layer extensions injected via traits. Retired packages are excluded; standalone systems and pure-Lin libraries use their finalized short names.
@@ -69,11 +79,13 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 ### L4: Standalone Systems and Services
 
-| Category | Available | Planned |
+> **Note:** Entries under *Community Ideas / Open Proposals* are **not** core-team commitments — they are open directions for community teams to build, fork, or reimagine.
+
+| Category | Available | Community Ideas / Open Proposals |
 | :--- | :--- | :--- |
-| Gateway, Framework, and Security | `edge`, `tram`, `bastion` | `lin-tunnel`, `lin-router` |
+| Gateway, Framework, and Security | `edge`, `arbor`, `bastion`, `breeze` | `lin-tunnel`, `lin-router` |
 | Database, Cache, and Object Storage | `lindb`, `lin-redis`, `lin-s3` | `lin-olap`, `lin-compute` |
-| Media and IoT Hub | `media-hub` | — |
+| Media, Archive, and Sandbox Tools | `media-hub`, `acorn`, `oakbox` | — |
 | Kernel and Container Runtime | `lin-os`, `oci` | — |
 | Collaboration, Maps, and Client Apps | — | `lin-mail`, `lin-drive`, `lin-maps-nav`, `lin-commerce-lbs`, `lin-emu`, `lin-browser-core` |
 
@@ -88,11 +100,10 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 ## 2. Near-Term Priorities
 
-- All 242 active `lin-community/*` packages are now published on `linlang-dev/packages` for `Lin 0.22.0-rc.1` in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
-- Expand live interoperability testing against external tools and runtimes (`curl`, `psql`, `redis-cli`, `aws-cli`, `ffmpeg`, LibreOffice, QEMU/KVM/HVF, live GPU/window backends, and hardware peripherals).
-- Implement remaining planned additions strictly bottom-up (`L3 → L4`), building upper-layer protocols and standalone systems on top of the completed L2 foundations.
+- All **243+ active `lin-community/*` packages** are now published on `linlang-dev/packages` on the **`Lin 0.22.0-rc.2`** baseline in topological order (`dynload` and lower-layer libraries before protocols and standalone systems); re-verify against final `Lin 0.22.0` upon GA.
+- **Depth-first focus**: keep shared foundations rock-solid, and push **1–2 focused flagship tracks** at a time through live benchmarks, real-world workloads, and hardware/VM bring-up (e.g. `smart-http`/`arbor`/`edge`/`breeze`, `acorn`/`oakbox`, and minimal `EveronOS` bring-up) rather than polishing all 8 verticals in parallel.
+- **Open the rest as community blueprints**: leave the remaining vertical repos cleanly building and open for community adoption, forks, or brand-new independent alternatives (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 - Keep three distinct repository tracks cleanly separated — libraries, standalone systems, and showcases — with strict acyclic downward dependencies.
-- Build a unified documentation portal powered by `ssg` to host ecosystem layer indexes, API docs, and runnable examples.
 
 ## 3. Detailed Docs and Contributing
 

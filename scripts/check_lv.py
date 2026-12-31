@@ -33,7 +33,6 @@ RETIRED_PKGS = {
     "png",
     "prop-test",
     "qr",
-    "rsa",
     "sprout",
     "web-api",
     "webui",
@@ -101,6 +100,12 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("tar", "bytes"),
     ("protobuf", "gen-kit"),
     ("gen-kit", "bytes"),
+    ("rsa", "asn1"),
+    ("sanitize", "url"),
+    ("sanitize", "bytes"),
+    ("validator", "regex"),
+    ("validator", "url"),
+    ("validator", "decimal"),
     # L2: higher-level engines -> lower-level engines/facades
     ("loom", "web"),
     ("orm", "db"),
@@ -115,9 +120,16 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("gui", "font"),
     ("gui", "text"),
     ("gui", "image"),
+    ("gui-kit", "gui"),
     ("draw2d", "image"),
     ("draw2d", "font"),
     ("text", "font"),
+    ("icons", "draw2d"),
+    ("svg", "draw2d"),
+    ("svg", "image"),
+    ("diagram", "svg"),
+    ("diagram", "draw2d"),
+    ("diagram", "icons"),
     ("render3d", "gltf"),
     ("render3d", "image"),
     ("render3d", "draw2d"),
@@ -129,14 +141,54 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("tlcp", "tls"),
     ("smux", "smart-socket"),
     ("smux", "tls"),
-    ("grove", "db"),
-    ("grove", "kv"),
-    ("grove", "ws"),
-    ("grove", "tls"),
-    ("grove", "smart-socket"),
+    ("quic", "tls"),
+    ("smart-http", "smart-socket"),
+    ("smart-http", "tls"),
+    ("smart-http", "tlcp"),
+    ("fs-bare", "storage"),
+    ("vmm", "fs-bare"),
+    ("vmm", "net-bare"),
     # L3: higher-level domain apps/protocols -> lower-level domain protocols
     ("acme", "jwt"),
     ("acme", "dns"),
+    ("acme", "grove"),
+    ("aws", "grove"),
+    ("cdp", "grove"),
+    ("clickhouse", "grove"),
+    ("k8s", "grove"),
+    ("keyring", "grove"),
+    ("nacos", "grove"),
+    ("search", "grove"),
+    ("ssg", "grove"),
+    ("web-kit", "grove"),
+    ("grove", "jwt"),
+    ("grove", "prometheus"),
+    ("grove", "otel"),
+    ("grove", "markdown"),
+    ("grove", "highlight"),
+    ("grove", "chart"),
+    ("authz", "expr"),
+    ("config", "dotenv"),
+    ("config", "fsnotify"),
+    ("docx", "chart"),
+    ("flags", "expr"),
+    ("flags", "config"),
+    ("gb28181", "rtsp"),
+    ("nmea", "can"),
+    ("pptx", "chart"),
+    ("queue", "redis"),
+    ("repl", "expr"),
+    ("repl", "ansi"),
+    ("report", "xlsx"),
+    ("report", "pdf-gen"),
+    ("report", "chart"),
+    ("report", "barcode"),
+    ("service", "config"),
+    ("service", "nacos"),
+    ("service", "etcd"),
+    ("service", "otel"),
+    ("service", "prometheus"),
+    ("uds", "can"),
     ("s3", "aws"),
     ("oauth2", "jwt"),
     ("auth-extra", "oauth2"),
@@ -182,6 +234,18 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("grove-webview", "dialogs"),
     ("gfx-ffi", "wgpu"),
     ("gfx-ffi", "window"),
+    ("ble", "dynload"),
+    ("duckdb", "dynload"),
+    ("hvf", "dynload"),
+    ("kvm", "dynload"),
+    ("pcsc", "dynload"),
+    ("serial", "dynload"),
+    ("video-hw", "dynload"),
+    ("arbor", "lindb"),
+    ("arbor", "sqlite"),
+    ("arbor", "dts"),
+    ("arbor", "llama"),
+    ("arbor", "onnxruntime"),
 }
 
 # Sections in README.zh-CN.md that hold catalog package/tool entries (not Showcase/Official).
@@ -274,11 +338,29 @@ def extract_github_links(text: str) -> Set[str]:
     return set(pat.findall(text))
 
 
-def parse_version_tuple(spec: str) -> Tuple[int, int, int] | None:
-    m = re.search(r"(\d+)\.(\d+)\.(\d+)", spec)
+def parse_semver(spec: str) -> Tuple[int, int, int, int, Tuple[Tuple[int, object], ...]] | None:
+    """Parse SemVer including prerelease tags so 0.22.0-rc.1 < 0.22.0-rc.2 < 0.22.0."""
+    m = re.search(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?", spec)
     if not m:
         return None
-    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+    major, minor, patch = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    pre_raw = m.group(4)
+    if not pre_raw:
+        return (major, minor, patch, 1, ())
+    pre_parts: List[Tuple[int, object]] = []
+    for tok in pre_raw.split("."):
+        if tok.isdigit():
+            pre_parts.append((0, int(tok)))
+        else:
+            pre_parts.append((1, tok))
+    return (major, minor, patch, 0, tuple(pre_parts))
+
+
+def parse_version_tuple(spec: str) -> Tuple[int, int, int] | None:
+    sv = parse_semver(spec)
+    if sv is None:
+        return None
+    return sv[0], sv[1], sv[2]
 
 
 def parse_lin_toml(path: Path) -> Dict[str, object]:
@@ -375,7 +457,7 @@ def repo_stage(repo: str, pkg_layers: Dict[str, List[str]]) -> str:
     if repo == "grove":
         return "grove"
     if repo in RETIRED_PKGS:
-        return "L1" if repo == "rsa" else "retired"
+        return "retired"
     layers = pkg_layers.get(repo, [])
     if len(layers) == 1 and layers[0] in ("L1", "L2", "L3", "L4"):
         return layers[0]
@@ -400,7 +482,7 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     args = parser.parse_args()
 
-    min_lin_tuple = parse_version_tuple(args.min_lin)
+    min_lin_tuple = parse_semver(args.min_lin)
     if min_lin_tuple is None:
         print(f"invalid --min-lin version: {args.min_lin}", file=sys.stderr)
         return 2
@@ -505,14 +587,14 @@ def main() -> int:
 
         # Rule 6: L4 dynload coverage & minimum lin version
         for repo in sorted(selected_repos):
-            if repo in RETIRED_PKGS and repo != "rsa":
+            if repo in RETIRED_PKGS:
                 continue
             layers = pkg_layers.get(repo, [])
             if "L4" in layers and repo in ffi_tagged and repo not in DYNLOAD_EXEMPTIONS:
                 if "dynload" not in graph.get(repo, []):
                     warnings["l4_missing_dynload"].append(repo)
             lin_req = str(meta[repo].get("lin", ""))
-            vt = parse_version_tuple(lin_req)
+            vt = parse_semver(lin_req)
             if vt is None or vt < min_lin_tuple:
                 warnings["lin_version_lag"].append(f"{repo} (lin={lin_req or '<missing>'})")
 

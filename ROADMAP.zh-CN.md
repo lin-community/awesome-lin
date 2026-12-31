@@ -113,10 +113,10 @@
 
 | 分类 | 已有 | 待补能力 |
 | :--- | :--- | :--- |
-| 文本、标识与时间 | `bytes`, `encoding`, `url`, `uuid`, `ulid`, `semver`, `glob`, `regex`, `diff`, `tzdb`, `cron`, `text-rope`, `ua`, `validator`, `sanitize`, `magic-mime` | — |
+| 文本、标识与时间 | `bytes`, `encoding`, `url`, `router`, `uuid`, `ulid`, `semver`, `glob`, `regex`, `diff`, `tzdb`, `cron`, `text-rope`, `ua`, `validator`, `sanitize`, `magic-mime` | — |
 | 数据格式与高性能 JSON | `toml`, `yaml`, `csv`, `xml`, `msgpack`, `protobuf`, `cbor`, `json-schema` | 免全量 DOM 路径查询与改写（JSONPath / JSON Patch / SIMD Tape）、O(1) 流式 NDJSON、JSON5/JSONC 解析 |
 | 压缩与归档 | `gzip`, `lz4`, `brotli`, `zstd-pure`, `tar`, `zip` | — |
-| 密码学原语 | `asn1`, `gm`, `pqc`, `argon2`, `blake3`, `hpke` | 第三方密码安全审计、HSM / PKCS#11 硬件安全接口 |
+| 密码学原语 | `asn1`, `gm`, `pqc`, `argon2`, `blake3`, `hpke`, `rsa` | 第三方密码安全审计、HSM / PKCS#11 硬件安全接口 |
 | 数学、网络与算法 | `decimal`, `vecmath`, `linalg`, `noise`, `pathfinding`, `ecs`, `ip-trie`, `erasure`, `net-pkt`, `raft` | 符号计算与有限元数值内核 |
 | 并发、终端与元编程 | `cache`, `resilience`, `supervisor`, `table`, `progress`, `vt100`, `gen-kit`, `bridge-core` | — |
 
@@ -124,13 +124,13 @@
 
 | 分类 | 已有 | 待补能力 |
 | :--- | :--- | :--- |
-| 传输与连接 | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | 真实外部客户端 24h 混沌压测与协议 TCK（`h2load`/`curl`） |
+| 传输与连接 | `smart-socket`, `smart-http`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | 真实外部客户端 24h 混沌压测与协议 TCK（`h2load`/`curl`） |
 | 存储与数据 | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt`, `arrow`, `orderbook` | — |
 | 图形、字体与 GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime`, `geo` | 复杂文本塑形（HarfBuzz 级）、GPU MSDF 锐利字体、无障碍 A11y 焦点树、硬件 GPU SwapChain 接入 |
 | 3D、物理与计算 | `gltf`, `render3d`, `physics2d`, `physics3d`, `tensor`, `pointcloud` | KTX2/BCn/ASTC 纹理压缩、glTF 骨骼动画、物理 CCD 与关节、GPU 张量加速、CAD/STEP 几何解析 |
 | 音视频核心 | `audio`, `audio-mixer`, `mp3`, `media`, `video`, `player` | 纯 Lin 视频编解码器（H.264/VP9/AV1）、零 GC 无锁实时音频压测、SRT/NDI 专业流传输 |
 | 嵌入式与本地化基础 | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | 大容量掉电一致 COW 文件系统、完整 TCP 拥塞控制、非 GC `mmap` 客户机内存、MCU 实板中断压测 |
-| Web 与多端桥接 | `web`, `loom`, `loom-ui`, `grove`, `android-bridge`, `ios-bridge`, `ohos-bridge` | 移动端原生 UI 绑定（Compose/SwiftUI/ArkUI）与端到端应用示例 |
+| Web 与多端桥接 | `web`, `loom`, `loom-ui`, `android-bridge`, `ios-bridge`, `ohos-bridge` | 移动端原生 UI 绑定（Compose/SwiftUI/ArkUI）与端到端应用示例 |
 
 ### L3：领域协议与中间件
 
@@ -140,7 +140,7 @@
 | 消息、同步与实时媒体 | `kafka`, `nats`, `amqp`, `mqtt`, `smart-mqtt`, `engine-io`, `socket-io`, `webhook`, `queue`, `rtsp`, `gb28181` | P2P 文件与状态同步协议、CalDAV/CardDAV 协同协议 |
 | 微服务、云原生与网络 | `service`, `config`, `flags`, `etcd`, `nacos`, `k8s`, `aws`, `prometheus`, `otel`, `dns`, `smtp`, `imap`, `ssh`, `acme`, `git`, `fsnotify`, `cmdkit`, `sysinfo`, `mmdb`, `cdp`, `dotenv` | Kubernetes Gateway API / xDS 适配、数据包捕获（PCAP）、mDNS 服务发现、分布式工作流编排、WAF 规则引擎 |
 | 身份与安全 | `jwt`, `oauth2`, `auth-extra`, `webauthn`, `authz`, `ldap`, `keyring`, `captcha` | SAML 2.0（SP Metadata/XML-DSig） |
-| Web 框架与文档报表 | `web-kit`, `openapi`, `graphql`, `markdown`, `highlight`, `ssg`, `pdf`, `pdf-gen`, `xlsx`, `docx`, `pptx`, `chart`, `report`, `barcode` | 开箱即用企业 CRUD 后台与迁移/审计模板 |
+| Web 框架与文档报表 | `grove`, `web-kit`, `openapi`, `graphql`, `markdown`, `highlight`, `ssg`, `pdf`, `pdf-gen`, `xlsx`, `docx`, `pptx`, `chart`, `report`, `barcode` | 开箱即用企业 CRUD 后台与迁移/审计模板 |
 | 工业、物联网与硬件协议 | `coap`, `modbus`, `can`, `tsdb-ring`, `mcu-hal`, `opcua`, `s7comm`, `energy`, `nmea`, `uds`, `iso7816` | 配置化点表/物模型引擎、断网断点续传（Store-and-Forward）、完整 OPC-UA X.509 安全信道、纯 Lin BLE 与传感器驱动、工业 HIL 与总线抓包诊断台 |
 | AI、金融、机器人与垂直协议 | `llm`, `mcp`, `agent`, `tiktoken`, `expr` | 金融 FIX/SBE 协议、复式记账引擎、Agent 评测框架、机器人运动学与 ROS2/DDS、医疗 HL7/FHIR/DICOM |
 | CLI、TUI 与代码生成 | `ansi`, `prompt`, `tui`, `repl`, `faker`, `cli-gen`, `derive` | — |

@@ -113,10 +113,10 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 | Category | Available | Needed Capabilities |
 | :--- | :--- | :--- |
-| Text, IDs, and Time | `bytes`, `encoding`, `url`, `uuid`, `ulid`, `semver`, `glob`, `regex`, `diff`, `tzdb`, `cron`, `text-rope`, `ua`, `validator`, `sanitize`, `magic-mime` | — |
+| Text, IDs, and Time | `bytes`, `encoding`, `url`, `router`, `uuid`, `ulid`, `semver`, `glob`, `regex`, `diff`, `tzdb`, `cron`, `text-rope`, `ua`, `validator`, `sanitize`, `magic-mime` | — |
 | Data Formats & Fast JSON | `toml`, `yaml`, `csv`, `xml`, `msgpack`, `protobuf`, `cbor`, `json-schema` | Zero-DOM JSON path query & patching (JSONPath / JSON Patch / SIMD Tape), O(1) streaming NDJSON, JSON5/JSONC |
 | Compression and Archive | `gzip`, `lz4`, `brotli`, `zstd-pure`, `tar`, `zip` | — |
-| Cryptography Primitives | `asn1`, `gm`, `pqc`, `argon2`, `blake3`, `hpke` | Third-party security audits, HSM / PKCS#11 hardware security interface |
+| Cryptography Primitives | `asn1`, `gm`, `pqc`, `argon2`, `blake3`, `hpke`, `rsa` | Third-party security audits, HSM / PKCS#11 hardware security interface |
 | Math, Net, and Algorithms | `decimal`, `vecmath`, `linalg`, `noise`, `pathfinding`, `ecs`, `ip-trie`, `erasure`, `net-pkt`, `raft` | Symbolic math & finite-element numerical kernels |
 | Concurrency, TUI, and Codegen | `cache`, `resilience`, `supervisor`, `table`, `progress`, `vt100`, `gen-kit`, `bridge-core` | — |
 
@@ -124,13 +124,13 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 
 | Category | Available | Needed Capabilities |
 | :--- | :--- | :--- |
-| Transport and Connections | `smart-socket`, `smart-http`, `router`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | Live 24h external-client chaos & protocol TCK suites (`h2load`/`curl`) |
+| Transport and Connections | `smart-socket`, `smart-http`, `tls`, `tlcp`, `ws`, `grpc`, `quic`, `rudp`, `smux`, `lin-link`, `webrtc` | Live 24h external-client chaos & protocol TCK suites (`h2load`/`curl`) |
 | Storage and Data | `storage`, `db`, `sql-builder`, `orm`, `kv`, `vec-index`, `dataframe`, `crdt`, `arrow`, `orderbook` | — |
 | Graphics, Font, and GUI | `draw2d`, `image`, `font`, `text`, `gui`, `gui-kit`, `svg`, `icons`, `diagram`, `ime`, `geo` | Complex text shaping (HarfBuzz-class), GPU MSDF crisp fonts, A11y focus tree, hardware GPU SwapChain integration |
 | 3D, Physics, and Compute | `gltf`, `render3d`, `physics2d`, `physics3d`, `tensor`, `pointcloud` | KTX2/BCn/ASTC texture compression, glTF skeletal rigging, physics CCD & joints, GPU tensor acceleration, CAD/STEP geometry parsing |
 | Audio and Video Core | `audio`, `audio-mixer`, `mp3`, `media`, `video`, `player` | Pure-Lin video codecs (H.264/VP9/AV1), zero-GC lock-free live audio stress verification, SRT/NDI broadcast streaming |
 | Embedded and Locale Foundations | `fs-bare`, `net-bare`, `rtos`, `vmm`, `i18n`, `pinyin` | Crash-safe large COW filesystem, embedded TCP congestion control, non-GC `mmap` guest RAM, live MCU interrupt stress checks |
-| Web and Mobile Bridges | `web`, `loom`, `loom-ui`, `grove`, `android-bridge`, `ios-bridge`, `ohos-bridge` | Mobile native UI bindings (Compose/SwiftUI/ArkUI) & end-to-end app demos |
+| Web and Mobile Bridges | `web`, `loom`, `loom-ui`, `android-bridge`, `ios-bridge`, `ohos-bridge` | Mobile native UI bindings (Compose/SwiftUI/ArkUI) & end-to-end app demos |
 
 ### L3: Domain Protocols and Middleware
 
@@ -140,7 +140,7 @@ Dependencies strictly flow downward (`L4 → L3 → L2 → L1 → L0`), with cro
 | Messaging, Sync, and Realtime Media | `kafka`, `nats`, `amqp`, `mqtt`, `smart-mqtt`, `engine-io`, `socket-io`, `webhook`, `queue`, `rtsp`, `gb28181` | P2P file/state sync protocol, CalDAV/CardDAV collaboration protocols |
 | Microservices, Cloud, and Networking | `service`, `config`, `flags`, `etcd`, `nacos`, `k8s`, `aws`, `prometheus`, `otel`, `dns`, `smtp`, `imap`, `ssh`, `acme`, `git`, `fsnotify`, `cmdkit`, `sysinfo`, `mmdb`, `cdp`, `dotenv` | Kubernetes Gateway API / xDS adapter, packet capture (PCAP), mDNS discovery, distributed workflow orchestration, WAF rule engine |
 | Identity and Security | `jwt`, `oauth2`, `auth-extra`, `webauthn`, `authz`, `ldap`, `keyring`, `captcha` | SAML 2.0 (SP Metadata/XML-DSig) |
-| Web Frameworks and Documents | `web-kit`, `openapi`, `graphql`, `markdown`, `highlight`, `ssg`, `pdf`, `pdf-gen`, `xlsx`, `docx`, `pptx`, `chart`, `report`, `barcode` | Turnkey enterprise CRUD admin & migration/audit templates |
+| Web Frameworks and Documents | `grove`, `web-kit`, `openapi`, `graphql`, `markdown`, `highlight`, `ssg`, `pdf`, `pdf-gen`, `xlsx`, `docx`, `pptx`, `chart`, `report`, `barcode` | Turnkey enterprise CRUD admin & migration/audit templates |
 | Industrial, IoT, and Hardware Protocols | `coap`, `modbus`, `can`, `tsdb-ring`, `mcu-hal`, `opcua`, `s7comm`, `energy`, `nmea`, `uds`, `iso7816` | Configurable point-table / thing-model engine, offline Store-and-Forward sync, full OPC-UA X.509 channel, pure-Lin BLE & sensor drivers, industrial HIL & bus sniffer |
 | AI, Finance, Robotics, and Verticals | `llm`, `mcp`, `agent`, `tiktoken`, `expr` | Financial FIX/SBE protocols, double-entry accounting ledger, agent evaluation harness, robotics kinematics & ROS2/DDS, healthcare HL7/FHIR/DICOM |
 | CLI, TUI, and Codegen | `ansi`, `prompt`, `tui`, `repl`, `faker`, `cli-gen`, `derive` | — |

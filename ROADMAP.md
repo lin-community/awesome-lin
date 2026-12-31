@@ -12,31 +12,43 @@ English | [简体中文](ROADMAP.zh-CN.md) | [Catalog](README.md) | [Package Ind
 Dependencies flow strictly downward (`L4 → L3 → L2 → L1 → L0`), keeping pure-Lin cores decoupled from FFI and apps.
 
 ```text
-┌── L4 · FFI Bindings, Standalone Services & Toolchain
-│  Native FFI      ·  GPU / Window / Audio / DB / Hypervisor
-│  Services & CLI  ·  Proxy / DB / S3 / Cache / Archiver / Sandbox
-│  Tools & IDEs    ·  Scaffold / Audit / LSP & Editor Plugins
-└──────────────────────────┬────────────────────────────────────────
-                           ▼
-┌── L3 · Domain Protocols & Middleware (Pure Lin)
-│  Data & Cloud    ·  SQL / Redis / S3 / MQ / K8s / OTel
-│  Auth & Docs     ·  JWT / OAuth2 / OpenAPI / Office & BI
-│  IoT & AI        ·  Modbus / OPC-UA / CAN / LLM / MCP / Agent
-└──────────────────────────┬────────────────────────────────────────
-                           ▼
-┌── L2 · Core Engines & Unified Abstractions (Pure Lin)
-│  Net & Storage   ·  HTTP / TLS / QUIC / gRPC / ORM / KV
-│  Graphics & AV   ·  2D / 3D / Font / GUI / Audio / Video
-│  Bare & Bridges  ·  RTOS / VMM / Web & Mobile Bridges
-└──────────────────────────┬────────────────────────────────────────
-                           ▼
-┌── L1 · Primitives & Pure Algorithms (Zero / Minimal Deps)
-│  Bytes & Text · Formats · Compression · Crypto · Math & Concurrency
-└──────────────────────────┬────────────────────────────────────────
-                           ▼
-┌── L0 · Official Core & Standard Library (linlang-dev/lin)
-│  lin Toolchain · packages Index · core (no-OS) · std Library
-└───────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────┐
+│          L4 · FFI Bindings · Standalone Services · Toolchain          │
+├───────────────────────┬───────────────────────┬───────────────────────┤
+│      Native FFI       │    Services & CLIs    │     Tools & IDEs      │
+│ GPU / Window / Audio  │    Proxy / DB / S3    │   Scaffold / Audit    │
+│    DB / KVM & HVF     │    Cache / Archive    │   LSP / IDE Plugins   │
+└───────────┬───────────┴───────────┬───────────┴───────────┬───────────┘
+            │                       │                       │
+            ▼                       ▼                       ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│             L3 · Domain Protocols & Middleware (Pure Lin)             │
+├───────────────────────┬───────────────────────┬───────────────────────┤
+│     Data & Cloud      │   Auth, Web & Docs    │     IoT & AI SDKs     │
+│   SQL / Redis / S3    │  JWT / OAuth2 / RBAC  │    Modbus / OPC-UA    │
+│    MQ / K8s / OTel    │   OpenAPI / Office    │   LLM / MCP / Agent   │
+└───────────┬───────────┴───────────┬───────────┴───────────┬───────────┘
+            │                       │                       │
+            ▼                       ▼                       ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│          L2 · Core Engines & Unified Abstractions (Pure Lin)          │
+├───────────────────────┬───────────────────────┬───────────────────────┤
+│     Net & Storage     │   Graphics & Media    │    Bare & Bridges     │
+│   HTTP / TLS / QUIC   │    2D / 3D / Font     │   RTOS / VMM / Bare   │
+│    gRPC / ORM / KV    │  GUI / Audio / Video  │  Web / Mobile Bridge  │
+└───────────┬───────────┴───────────┬───────────┴───────────┬───────────┘
+            │                       │                       │
+            ▼                       ▼                       ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│       L1 · Primitives & Pure Algorithms (Minimal Deps · @NoGC)        │
+│       Bytes & Text · Formats · Compress · Crypto · Math · Cache       │
+└───────────────────────────────────┬───────────────────────────────────┘
+                                    │
+                                    ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│        L0 · Official Core & Standard Library (linlang-dev/lin)        │
+│          lin Toolchain · packages Index · core (no-OS) · std          │
+└───────────────────────────────────────────────────────────────────────┘
 ```
 
 **Quick jump:** [L4 FFI & Services](#l4-ffi-bindings-standalone-services-and-toolchain) · [L3 Protocols](#l3-domain-protocols-and-middleware) · [L2 Core Engines](#l2-core-engines-and-unified-abstractions) · [L1 Primitives](#l1-primitives-and-pure-algorithms) · [L0 Official Core](#l0-official-core-and-standard-library)

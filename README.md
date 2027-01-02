@@ -40,7 +40,7 @@ Rated conservatively by **ecosystem maturity** (not just compiler target support
 
 | Industry Domain | Status | What Works Today | Key Missing Pieces |
 | :--- | :---: | :--- | :--- |
-| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `tui`, `vt100`, `repl`, `git`, `acorn`, `create-lin`, `ssg`, `faker`, `dotenv`, `config`, `toml`, `yaml`, `csv`, `cbor`, `glob`, `regex`, `semver`, `uuid`, `ulid` | — |
+| [**CLI & Developer Tools**](#cli--developer-tools) | 🟢 Usable | Standalone binaries, `std.cli`/`fs`/`path`/`json`/`log`, `stdio`, `console`, `cli-gen`, `ansi`, `table`, `progress`, `prompt`, `tui`, `vt100`, `repl`, `git`, `acorn`, `create-lin`, `ssg`, `faker`, `dotenv`, `config`, `toml`, `yaml`, `csv`, `cbor`, `glob`, `regex`, `semver`, `uuid`, `ulid` | — |
 | [**IDE, Editors & Toolchain**](#editors--tooling) | 🟢 Usable | Built-in `lin lsp`, `fmt`, `test`, `bench`, `doc`, `lint`, `audit`, `fix`, `spec`, `semver-check`, `toolchain`, `self update`, `packages` (`--pure`), `derive`, `gen-kit`, `bridge-core`, `bindgen`, `lin-audit`, `cdp`, `tree-sitter-lin`, `lin-pkg-template`, `skills`, `lin.nvim`, `zed-lin`, `intellij-lin`, DWARF debugging, VS Code extension | — |
 | [**Web & Backend Services**](#web--backend-services) | 🟢 Usable | `std.http`/`net`/`tls` (native HTTPS/SSE/Hijack), M:N coroutines, IOCP/epoll/kqueue, zero-libc static Linux, `router`, `url`, `ws`, `engine-io`, `socket-io`, `rudp`, `smart-socket`, `smart-http`, `smart-mqtt`, `quic`, `webrtc`, `lin-link`, `ua`, `webhook`, `jwt`, `grove` (32 pure-Lin modules), `web-kit`, `arbor`, `edge`, `openapi`, `graphql`, `tls` (pure-Lin TLS 1.3), `grpc` (pure-Lin HTTP/2 & gRPC), `lin-tls` / `lin-grpc` (FFI) | — |
 | [**Web Frontend & WebAssembly**](#web-frontend--webassembly) | 🟢 Usable | WASM32 & ES Module JS (`.mjs`) outputs, `vite-plugin-lin`, `dts` (TypeScript `.d.ts` generator), `web` (DOM/Canvas/Fetch/Audio + SSR), `loom` (zero-VDOM Vapor-style reactive UI framework + `.loom` SFC), `loom-ui` (responsive Web UI components), live demos (`Lin Arena`, `Lin Synth`, `Pixel Studio`) | — |
@@ -71,7 +71,7 @@ L0  Official Foundation (core / std)
     === Compatibility Trait Wall (std.io.Reader/Writer, Codec, DbDriver, ImageCodec, Compressor) ===
 
 L1  Quasi-Standard Pure Foundations (zero/minimal deps, pure-Lin, @NoGC-first, std-aligned APIs)
-    * Identifiers / numeric / time / text: url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, vt100, json-schema, text-rope, ua, validator, sanitize, magic-mime
+    * Identifiers / numeric / time / text: url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, stdio, table, progress, vt100, json-schema, text-rope, ua, validator, sanitize, magic-mime
     * Data formats & compression: toml, yaml, csv, xml, msgpack, protobuf, cbor, gzip, lz4, brotli, zstd-pure, tar, zip
     * Crypto extensions & core algorithms: asn1, pqc, argon2, gm, blake3, hpke, rsa, ip-trie, erasure, net-pkt, raft, vecmath, linalg, noise, pathfinding, ecs
     * Concurrency & metaprogramming core: cache, resilience, supervisor, gen-kit, bridge-core
@@ -85,7 +85,7 @@ L2  Core Engines & Unified Abstraction Facades (stable surface for L3; swappable
 
 L3  Domain Protocols & Application Libraries (built strictly on L0 + L2 compatible interfaces)
     * Databases / messaging / cloud: redis, postgres, mysql, mongo, memcached, clickhouse, migrate, kafka, nats, mqtt, amqp, queue, webhook, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, ssh, acme, git, service, config, flags, oauth2, jwt, webauthn, auth-extra, authz, ldap, captcha, keyring, otel, prometheus, cdp, coap, modbus, can, opcua, s7comm, energy, nmea, uds, iso7816, rtsp, gb28181, graphql, engine-io, socket-io, mmdb
-    * Docs / terminal / AI / web apps: markdown, highlight, ssg, xlsx, docx, pptx, pdf, pdf-gen, barcode, chart, report, ansi, prompt, tui, repl, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
+    * Docs / terminal / AI / web apps: markdown, highlight, ssg, xlsx, docx, pptx, pdf, pdf-gen, barcode, chart, report, ansi, prompt, console, tui, repl, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
     * Games / edge / standalone services: anim, input, tilemap, replay, tsdb-ring, mcu-hal, smart-mqtt
     * Batteries-included suite (unified facade): grove
 
@@ -143,6 +143,8 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 
 - **`std.cli`** `(std)` — Built-in command-line argument parsing.
 - **`std.log`** `(std)` — Built-in structured logging.
+- [lin-community/stdio](https://github.com/lin-community/stdio) `(pkg)` — Zero-dependency pure-Lin ergonomic console I/O library with streaming `Scanner`, type-safe `Formatter`, buffered `Writer`, and mockable interactive prompts. `lin add lin-community/stdio`
+- [lin-community/console](https://github.com/lin-community/console) `(pkg)` — Pure-Lin unified rich terminal facade combining `stdio`, `ansi`, `prompt`, `table`, and `progress` with automatic `NO_COLOR`/TTY adaptation and headless `Memory` testing. `lin add lin-community/console`
 - [lin-community/ansi](https://github.com/lin-community/ansi) `(pkg)` — Zero-dependency ANSI terminal colors, 24-bit TrueColor, and escape-sequence stripping. `lin add lin-community/ansi`
 - [lin-community/table](https://github.com/lin-community/table) `(pkg)` — Zero-dependency terminal table formatter with ANSI-aware CJK visual width alignment and multiple border styles. `lin add lin-community/table`
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — Zero-dependency terminal progress bars, smooth Unicode bars, throughput/ETA estimators, and CLI spinners. `lin add lin-community/progress`
@@ -270,7 +272,7 @@ L4  FFI Bindings & Tooling/IDE (isolated from pure-Lin; implement L2 traits for 
 - [lin-community/cmdkit](https://github.com/lin-community/cmdkit) `(pkg)` — Zero-dependency pure-Lin command runner (argv-safe, allowlist, mockable), port discovery/readiness, Sans-IO listener parsers, and local service lifecycle helpers. `lin add lin-community/cmdkit`
 - [lin-community/sysinfo](https://github.com/lin-community/sysinfo) `(pkg)` — Zero-dependency pure-Lin system monitoring library with bounded Sans-IO `/proc` parsers and honest macOS/Windows fallbacks. `lin add lin-community/sysinfo`
 - [lin-community/raft](https://github.com/lin-community/raft) `(pkg)` — Pure-Lin zero-dependency Sans-IO Raft consensus engine with PreVote, fast conflict backtracking, snapshots, single-server membership changes, `ReadIndex`, and CRC32C binary RPC codec. `lin add lin-community/raft`
-- [lin-community/ssh](https://github.com/lin-community/ssh) `(pkg)` — Pure-Lin RFC 4251-4254 SSH-2 client with `curve25519-sha256`, AEAD transport, fail-closed `known_hosts`, multiplexed session channels, and SFTP v3. `lin add lin-community/ssh`
+- [lin-community/ssh](https://github.com/lin-community/ssh) `(pkg)` — Pure-Lin RFC 4251-4254 SSH-2 client with `mlkem768x25519-sha256` hybrid post-quantum KEX and `curve25519-sha256`, AEAD transport, fail-closed `known_hosts`, multiplexed session channels, and SFTP v3. `lin add lin-community/ssh`
 - [lin-community/service](https://github.com/lin-community/service) `(pkg)` — Pure-Lin unified microservices runtime backbone providing `ServiceChassis` lifecycle, Nacos/etcd discovery and load balancing, circuit breaker/rate-limit/retry governance, Prometheus/OTel observability, and mTLS policies. `lin add lin-community/service`
 - [lin-community/flags](https://github.com/lin-community/flags) `(pkg)` — Pure-Lin deterministic feature flag engine with `expr` targeting rules, `blake3` sticky percentage/A-B rollouts, prerequisite cycle detection, `config` snapshots, and audit reasons. `lin add lin-community/flags`
 - [lin-community/queue](https://github.com/lin-community/queue) `(pkg)` — Pure-Lin distributed background job queue with `JobBroker` DIP (Memory/Redis/SQL), priority queues, delayed and cron jobs, `UniqueKey` deduplication, exponential backoff retry, DLQ, bounded worker pool, and Prometheus stats. `lin add lin-community/queue`

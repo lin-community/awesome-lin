@@ -40,7 +40,7 @@ Lin 的定位是**「一套简洁语言，通吃全栈原生开发」**：默认
 
 | 行业领域 | 状态 | 当前可用 | 关键缺失 |
 | :--- | :---: | :--- | :--- |
-| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`acorn`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
+| [**CLI 与开发工具**](#cli-与开发工具) | 🟢 可用 | 单文件原生可执行文件、`std.cli`/`fs`/`path`/`json`/`log`、`stdio`、`console`、`cli-gen`、`ansi`、`table`、`progress`、`prompt`、`tui`、`vt100`、`repl`、`git`、`acorn`、`create-lin`、`ssg`、`faker`、`dotenv`、`config`、`toml`、`yaml`、`csv`、`cbor`、`glob`、`regex`、`semver`、`uuid`、`ulid` | — |
 | [**编辑器与工具链**](#编辑器与工具链) | 🟢 可用 | 内置 `lin lsp`、`fmt`、`test`、`bench`、`doc`、`lint`、`audit`、`fix`、`spec`、`semver-check`、`toolchain`、`self update`、`packages`（`--pure`）、`derive`、`gen-kit`、`bridge-core`、`bindgen`、`lin-audit`、`cdp`、`tree-sitter-lin`、`lin-pkg-template`、`skills`、`lin.nvim`、`zed-lin`、`intellij-lin`、DWARF 调试与 VS Code 插件 | — |
 | [**Web 与后端服务**](#web-与后端服务) | 🟢 可用 | `std.http`/`net`/`tls`（原生 HTTPS/SSE/Hijack）、M:N 协程、IOCP/epoll/kqueue、零 libc 静态 Linux、`router`、`url`、`ws`、`engine-io`、`socket-io`、`rudp`、`smart-socket`、`smart-http`、`smart-mqtt`、`quic`、`webrtc`、`lin-link`、`ua`、`webhook`、`jwt`、`grove`（32 个纯 Lin 模块）、`web-kit`、`arbor`、`edge`、`openapi`、`graphql`、`tls`（纯 Lin TLS 1.3）、`grpc`（纯 Lin HTTP/2 与 gRPC）、`lin-tls`/`lin-grpc`（FFI） | — |
 | [**Web 前端与 WebAssembly**](#web-前端与-webassembly) | 🟢 可用 | WASM32 与 ES Module JS（`.mjs`）产物直出、`vite-plugin-lin`、`dts`（TS `.d.ts` 生成器）、`web`（DOM/Canvas/Fetch/Audio 与无头 SSR）、`loom`（类 Vue 3 Vapor 零 VDOM 响应式 UI 框架与 `.loom` SFC）、`loom-ui`（响应式 Web UI 组件库）、在线案例（`Lin Arena`、`Lin Synth`、`Pixel Studio`） | — |
@@ -71,7 +71,7 @@ L0  官方底座（core / std）
     ═══ 兼容 Trait 契约墙（std.io.Reader/Writer、Codec、DbDriver、ImageCodec、Compressor）═══
 
 L1  准标准纯底层（零/极简依赖、纯 Lin、优先 @NoGC、API 对齐 std 风格）
-    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, table, progress, vt100, json-schema, text-rope, ua, validator, sanitize, magic-mime
+    • 标识/数值/时间/文本：url, uuid, ulid, semver, decimal, tzdb, cron, glob, regex, diff, encoding, bytes, router, stdio, table, progress, vt100, json-schema, text-rope, ua, validator, sanitize, magic-mime
     • 数据格式与压缩：toml, yaml, csv, xml, msgpack, protobuf, cbor, gzip, lz4, brotli, zstd-pure, tar, zip
     • 密码扩展与算法：asn1, pqc, argon2, gm, blake3, hpke, rsa, ip-trie, erasure, net-pkt, raft, vecmath, linalg, noise, pathfinding, ecs
     • 并发与元编程基础：cache, resilience, supervisor, gen-kit, bridge-core
@@ -85,7 +85,7 @@ L2  核心引擎与统一抽象层（L3 唯一稳定依赖面，下层可热插�
 
 L3  纯上层领域协议与应用库（严格基于 L0 + L2 兼容接口）
     • 数据库/中间件/云：redis, postgres, mysql, mongo, memcached, clickhouse, migrate, kafka, nats, mqtt, amqp, queue, webhook, etcd, k8s, nacos, aws, s3, search, smtp, imap, dns, ssh, acme, git, service, config, flags, oauth2, jwt, webauthn, auth-extra, authz, ldap, captcha, keyring, otel, prometheus, cdp, coap, modbus, can, opcua, s7comm, energy, nmea, uds, iso7816, rtsp, gb28181, graphql, engine-io, socket-io, mmdb
-    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, docx, pptx, pdf, pdf-gen, barcode, chart, report, ansi, prompt, tui, repl, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
+    • 文档/终端/AI/Web 应用：markdown, highlight, ssg, xlsx, docx, pptx, pdf, pdf-gen, barcode, chart, report, ansi, prompt, console, tui, repl, llm, mcp, agent, tiktoken, openapi, expr, faker, fsnotify, cmdkit, sysinfo, dotenv, cli-gen, derive, web-kit
     • 游戏/边缘与单机服务：anim, input, tilemap, replay, tsdb-ring, mcu-hal, smart-mqtt
     • 开箱扩展套件（统一门面）：grove
 
@@ -143,6 +143,8 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 
 - **`std.cli`** `(std)` — 内置命令行参数解析。
 - **`std.log`** `(std)` — 内置结构化日志。
+- [lin-community/stdio](https://github.com/lin-community/stdio) `(pkg)` — 零依赖纯 Lin 高人体工学控制台 I/O 库，提供流式 `Scanner`、类型安全 `Formatter`、缓冲 `Writer` 与可测试交互提示。`lin add lin-community/stdio`
+- [lin-community/console](https://github.com/lin-community/console) `(pkg)` — 纯 Lin 富终端统一输入输出门面：整合 `stdio`、`ansi`、`prompt`、`table` 与 `progress`，支持 `NO_COLOR`/非 TTY 自动降级与无头 `Memory` 单测。`lin add lin-community/console`
 - [lin-community/ansi](https://github.com/lin-community/ansi) `(pkg)` — 零依赖 ANSI 终端颜色、24 位真彩色与转义序列剥离。`lin add lin-community/ansi`
 - [lin-community/table](https://github.com/lin-community/table) `(pkg)` — 零依赖终端表格与列对齐排版库，支持 ANSI 颜色序列、中日韩宽字符对齐与多种边框样式。`lin add lin-community/table`
 - [lin-community/progress](https://github.com/lin-community/progress) `(pkg)` — 零依赖终端进度条、高精度平滑进度渲染、吞吐率/剩余时间估算与加载动画（Spinner）库。`lin add lin-community/progress`
@@ -270,7 +272,7 @@ L4  FFI 底层绑定 & 工具链/IDE（与纯 Lin 严格隔离，实现 L2 Trait
 - [lin-community/cmdkit](https://github.com/lin-community/cmdkit) `(pkg)` — 零依赖纯 Lin 命令执行器（参数数组防注入、白名单与 Mock）、端口探测/就绪等待、Sans-IO 监听解析与本地服务启停辅助库。`lin add lin-community/cmdkit`
 - [lin-community/sysinfo](https://github.com/lin-community/sysinfo) `(pkg)` — 零依赖纯 Lin 系统监控库，提供有界 Sans-IO `/proc` 解析器与 macOS/Windows 诚实降级。`lin add lin-community/sysinfo`
 - [lin-community/raft](https://github.com/lin-community/raft) `(pkg)` — 纯 Lin 零依赖 Sans-IO Raft 共识状态机引擎，支持 PreVote、快速冲突回退、快照压缩与安装、单节点成员变更、`ReadIndex` 与 CRC32C 二进制 RPC 编解码。`lin add lin-community/raft`
-- [lin-community/ssh](https://github.com/lin-community/ssh) `(pkg)` — 纯 Lin RFC 4251-4254 SSH-2 客户端库，支持 `curve25519-sha256`、AEAD 加密传输、默认 Fail-Closed `known_hosts`、多路复用会话通道与 SFTP v3。`lin add lin-community/ssh`
+- [lin-community/ssh](https://github.com/lin-community/ssh) `(pkg)` — 纯 Lin RFC 4251-4254 SSH-2 客户端库，支持 `mlkem768x25519-sha256` 混合后量子密钥交换与 `curve25519-sha256`、AEAD 加密传输、默认 Fail-Closed `known_hosts`、多路复用会话通道与 SFTP v3。`lin add lin-community/ssh`
 - [lin-community/service](https://github.com/lin-community/service) `(pkg)` — 纯 Lin 统一微服务运行时底座：提供 `ServiceChassis` 生命周期、Nacos/etcd 服务发现与客户端负载均衡、熔断/限流/重试治理、Prometheus/OTel 可观测性与零信任 mTLS 策略。`lin add lin-community/service`
 - [lin-community/flags](https://github.com/lin-community/flags) `(pkg)` — 纯 Lin 确定性特性开关引擎：集成 `expr` 规则求值、`blake3` 一致性百分比/AB 分桶、前置依赖环检测、`config` 快照与完整求值审计原因。`lin add lin-community/flags`
 - [lin-community/queue](https://github.com/lin-community/queue) `(pkg)` — 纯 Lin 分布式后台任务队列：提供 `JobBroker` DIP（Memory/Redis/SQL）、优先级调度、延迟与 Cron 任务、`UniqueKey` 去重、指数退避重试、死信队列、有界工作池与 Prometheus 指标。`lin add lin-community/queue`

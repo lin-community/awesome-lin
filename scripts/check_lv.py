@@ -179,6 +179,8 @@ ALLOWED_INTRA_LAYER_EDGES: Set[Tuple[str, str]] = {
     ("queue", "redis"),
     ("repl", "expr"),
     ("repl", "ansi"),
+    ("console", "ansi"),
+    ("console", "prompt"),
     ("report", "xlsx"),
     ("report", "pdf-gen"),
     ("report", "chart"),
